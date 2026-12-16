@@ -1,0 +1,25 @@
+{
+  "name": "super-youssef",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/*.test.js",
+    "beta": "node scripts/serve-beta.mjs",
+    "branding": "node scripts/branding.mjs",
+    "build:pages": "vite build --mode github-pages",
+    "audit:pages": "node scripts/pages-package.mjs --audit",
+    "prepare:pages": "node scripts/pages-package.mjs",
+    "test:pages": "node qa/github-pages/pwa-check.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.1",
+    "@playwright/test": "1.57.0"
+  }
+}

@@ -1,0 +1,2 @@
+import {catalog} from './domain.js';import gameplay from './gameplay-assets.json';
+export function loadFoodAssets(scene){const base=import.meta.env.BASE_URL,images=[...['kitchen','tummy-world','fridge-open','door-left','door-right','chew-mouth','mouth-open'].map(k=>[`game-${k}`,`gameplay/${k}.webp`]),...catalog.map(f=>[`food-${f.id}`,`gameplay/foods/${f.id}.webp`]),...gameplay.ui.map(k=>[`game-ui-${k}`,`gameplay/ui/${k}.webp`])];for(const[key,file]of images)if(!scene.textures.exists(key))scene.load.image(key,`${base}assets/${file}`);}

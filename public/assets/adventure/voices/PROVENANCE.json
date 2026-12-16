@@ -1,0 +1,22 @@
+{
+  "provider": "Microsoft Edge online speech, generated during asset preparation only",
+  "voice": "ar-EG-SalmaNeural",
+  "helper": "edge-tts 7.4.2",
+  "helperSource": "https://github.com/rany2/edge-tts",
+  "date": "2026-12-15",
+  "runtime": "Static local MP3 files; no remote speech requests during gameplay",
+  "inputs": "Generic fictional story text only; no photos, diary or private records",
+  "lines": {
+    "storyWelcome": "سامع يا يوسف؟ صاحبنا الصغير ورا النهر. يلا نسأل أصحابه ونساعده!",
+    "storyFriend": "أهلًا يا يوسف! صاحبنا ورا النهر. سلّم عليّا ونروح سوا!",
+    "storyHello": "أهلًا يا صاحبنا! يلا نلعب سوا!",
+    "storyRiver": "نعدّي النهر واحدة واحدة يا يوسف. العصفور هيورّينا مكان النطة!",
+    "storyTracks": "لقينا علامة يا يوسف! نتبع النجوم ونلاقي صاحبنا!",
+    "storyFollow": "لقيته يا يوسف! تعالى ورايا!",
+    "storyVines": "اسحب الكرمة اللي بتنور يا يوسف، أو المس النجمة. أنا معاك!",
+    "storyFreed": "فتحنا الكرمة! صاحبنا بقى حر يا يوسف. يلا نفرح سوا!",
+    "storyParty": "أحسنت يا يوسف! أنقذت صاحبك! والبيضة السحرية هتفضل معاك!",
+    "portalPreview": "صاحب جديد مستنّيك في جزيرة الديناصورات يا يوسف!",
+    "islandAssist": "أنا معاك يا يوسف! نجرب سوا!"
+  }
+}

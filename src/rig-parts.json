@@ -1,0 +1,428 @@
+{
+  "version": 3,
+  "parts": {
+    "torso": {
+      "size": [
+        478,
+        604
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ]
+    },
+    "palm": {
+      "size": [
+        400,
+        390
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.97
+      ]
+    },
+    "arm-left-upper": {
+      "size": [
+        208,
+        258
+      ],
+      "alpha": true,
+      "pivot": [
+        112.32000000000001,
+        18.899999999999977
+      ],
+      "sourceOffset": [
+        0,
+        158
+      ]
+    },
+    "arm-left-fore": {
+      "size": [
+        208,
+        212
+      ],
+      "alpha": true,
+      "pivot": [
+        110.24000000000001,
+        70.60000000000002
+      ],
+      "sourceOffset": [
+        0,
+        271
+      ]
+    },
+    "arm-left-hand": {
+      "size": [
+        208,
+        171
+      ],
+      "alpha": true,
+      "pivot": [
+        104.0,
+        17.279999999999973
+      ],
+      "sourceOffset": [
+        0,
+        439
+      ]
+    },
+    "arm-right-upper": {
+      "size": [
+        216,
+        258
+      ],
+      "alpha": true,
+      "pivot": [
+        116.64000000000001,
+        18.609999999999985
+      ],
+      "sourceOffset": [
+        0,
+        158
+      ]
+    },
+    "arm-right-fore": {
+      "size": [
+        216,
+        211
+      ],
+      "alpha": true,
+      "pivot": [
+        114.48,
+        70.04000000000002
+      ],
+      "sourceOffset": [
+        0,
+        271
+      ]
+    },
+    "arm-right-hand": {
+      "size": [
+        216,
+        171
+      ],
+      "alpha": true,
+      "pivot": [
+        108.0,
+        17.531999999999982
+      ],
+      "sourceOffset": [
+        0,
+        438
+      ]
+    },
+    "left-thigh": {
+      "size": [
+        241,
+        326
+      ],
+      "alpha": true,
+      "pivot": [
+        135,
+        25
+      ],
+      "sourceOffset": [
+        305,
+        935
+      ],
+      "sourcePivot": [
+        440,
+        960
+      ],
+      "sourceEnd": [
+        390,
+        1265
+      ]
+    },
+    "left-shin": {
+      "size": [
+        194,
+        173
+      ],
+      "alpha": true,
+      "pivot": [
+        100,
+        17
+      ],
+      "sourceOffset": [
+        290,
+        1248
+      ],
+      "sourcePivot": [
+        390,
+        1265
+      ],
+      "sourceEnd": [
+        368,
+        1398
+      ]
+    },
+    "right-thigh": {
+      "size": [
+        214,
+        326
+      ],
+      "alpha": true,
+      "pivot": [
+        113,
+        25
+      ],
+      "sourceOffset": [
+        520,
+        935
+      ],
+      "sourcePivot": [
+        633,
+        960
+      ],
+      "sourceEnd": [
+        643,
+        1270
+      ]
+    },
+    "right-shin": {
+      "size": [
+        233,
+        169
+      ],
+      "alpha": true,
+      "pivot": [
+        100,
+        18
+      ],
+      "sourceOffset": [
+        543,
+        1252
+      ],
+      "sourcePivot": [
+        643,
+        1270
+      ],
+      "sourceEnd": [
+        666,
+        1398
+      ]
+    },
+    "left-foot": {
+      "size": [
+        195,
+        151
+      ],
+      "alpha": true,
+      "pivot": [
+        104,
+        29
+      ],
+      "sourceOffset": [
+        264,
+        1369
+      ],
+      "sourcePivot": [
+        368,
+        1398
+      ],
+      "sourceEnd": [
+        368,
+        1520
+      ]
+    },
+    "right-foot": {
+      "size": [
+        262,
+        143
+      ],
+      "alpha": true,
+      "pivot": [
+        126,
+        29
+      ],
+      "sourceOffset": [
+        540,
+        1369
+      ],
+      "sourcePivot": [
+        666,
+        1398
+      ],
+      "sourceEnd": [
+        666,
+        1512
+      ]
+    },
+    "eyes-idle": {
+      "size": [
+        545,
+        515
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "regionLayer": true
+    },
+    "eyes-blink": {
+      "size": [
+        545,
+        515
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "regionLayer": true
+    },
+    "eyes-laugh": {
+      "size": [
+        545,
+        515
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "regionLayer": true
+    },
+    "eyes-cheer": {
+      "size": [
+        545,
+        515
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "regionLayer": true
+    },
+    "mouth-idle": {
+      "size": [
+        545,
+        515
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "regionLayer": true
+    },
+    "mouth-smile": {
+      "size": [
+        545,
+        515
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "regionLayer": true
+    },
+    "mouth-laugh": {
+      "size": [
+        545,
+        515
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "regionLayer": true
+    },
+    "mouth-cheer": {
+      "size": [
+        545,
+        515
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "regionLayer": true
+    },
+    "bird-head-idle": {
+      "size": [
+        400,
+        440
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "bird-body-idle": {
+      "size": [
+        400,
+        440
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "bird-head-blink": {
+      "size": [
+        400,
+        440
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "bird-body-blink": {
+      "size": [
+        400,
+        440
+      ],
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "source": "art/source/rig/torso-arms-original.png",
+  "generatedSource": "exec-621c2ee4-9bc4-4bca-9f89-c4626c970a9f.png",
+  "notes": "Head, facial regions and legs extracted from accepted v2 source. New torso/arm/hand atlas only fills missing animation layers. Native Phaser joint hierarchy and two-bone leg IK; no extra runtime dependencies.",
+  "leftArm": {
+    "scale": 0.88894019856846,
+    "shoulder": [
+      112.32000000000001,
+      176.89999999999998
+    ],
+    "elbow": [
+      110.24000000000001,
+      341.6
+    ],
+    "wrist": [
+      104.0,
+      456.28
+    ]
+  },
+  "rightArm": {
+    "scale": 0.8903998704872916,
+    "shoulder": [
+      116.64000000000001,
+      176.60999999999999
+    ],
+    "elbow": [
+      114.48,
+      341.04
+    ],
+    "wrist": [
+      108.0,
+      455.532
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+export const TOUCH=56,GAP=12;
+export function boundedTarget(rect,w,h,min=TOUCH){const width=Math.min(w,Math.max(min,rect.width)),height=Math.min(h,Math.max(min,rect.height));return{x:Math.max(0,Math.min(w-width,rect.x+(rect.width-width)/2)),y:Math.max(0,Math.min(h-height,rect.y+(rect.height-height)/2)),width,height};}
+export function roomZones(w,h){const top=h<560?156:168,bottom=h-104,span=bottom-top,lamp=top+28,bed=Math.max(lamp+136,top+span*.48),egg=(lamp+bed)/2,toy=bottom-28,left=Math.max(40,w*.105);return{top,bottom,span,left,right:w-left,lamp,bed,egg,toy};}
+export function kitchenZones(w,h,aspect){const height=Math.min(h-280,w*1.49),scale=height/1480,baseline=h-104,x=w-10-313*scale,fw=Math.max(188,Math.min(w*.58,(h-276)/aspect)),fh=fw*aspect,y=Math.max(156,Math.min(h*.235,h-124-fh));return{character:{x,baseline,scale,left:x-512*scale,top:baseline-1510*scale},fridge:{x:0,y,width:fw,height:fh},pagerY:Math.min(y+fh+12,h-(h<532?168:180))};}
+export function tummyZones(w,h){const top=232,bottom=h-196,span=Math.max(112,bottom-top);return{bird:{x:w*.25,y:top+span*.5},slots:[[w*.64,top+28],[Math.min(w-40,w*.88),top+28],[w*.64,Math.min(top+104,bottom-28)],[Math.min(w-40,w*.88),Math.min(top+104,bottom-28)]]};}
+// Reserve a 12px halo around each prop. Merge touching holes before applying
+// even-odd clipping, so overlapping halos cannot accidentally restore input.
+export function roomHitExclusions(w,h,egg=false){const z=roomZones(w,h),out=[];for(const x of[z.left,z.right]){const ys=[z.lamp,z.bed,z.toy,...(egg&&x===z.left?[z.egg]:[])].sort((a,b)=>a-b),spans=[];for(const y of ys){const prev=spans.at(-1);if(prev&&y-40<=prev[1])prev[1]=y+40;else spans.push([y-40,y+40]);}for(const[top,bottom]of spans)out.push({left:x-40,top,right:x+40,bottom});}return out;}
+export function exclusionPath(w,h,rects){const box=(l,t,r,b)=>`M${l} ${t}H${r}V${b}H${l}Z`;return `path(evenodd, '${box(0,0,w,h)}${rects.map(r=>box(r.left,r.top,r.right,r.bottom)).join('')}')`;}

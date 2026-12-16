@@ -1,0 +1,1352 @@
+[
+  {
+    "source": ".github/workflows/pages.yml",
+    "destination": ".github/workflows/pages.yml",
+    "sha256": "9a4c098750726785480954111999aeec0a9991c0df86584adf5266d54d86d76f"
+  },
+  {
+    "source": "deploy/github-pages/repository.gitignore",
+    "destination": ".gitignore",
+    "sha256": "06c81d9941233dbf07483b95918a5c5c9dece5b11ff4c82006db9537fa4c2188"
+  },
+  {
+    "source": "deploy/github-pages/README.public.md",
+    "destination": "deploy/github-pages/README.public.md",
+    "sha256": "8116299a4a4f4175459b14cef377658c01ff3c6f0c04711f9357ff25d949813c"
+  },
+  {
+    "source": "deploy/github-pages/repository.gitignore",
+    "destination": "deploy/github-pages/repository.gitignore",
+    "sha256": "06c81d9941233dbf07483b95918a5c5c9dece5b11ff4c82006db9537fa4c2188"
+  },
+  {
+    "source": "index.html",
+    "destination": "index.html",
+    "sha256": "8ed54db388ce696205ff247d45d803e734cf8ec5448a9c42882717c7c39142d3"
+  },
+  {
+    "source": "package-lock.json",
+    "destination": "package-lock.json",
+    "sha256": "2c8740849a280a5dce335c02a3fa6cf6df29dea0969be7773915951dab4ded5f"
+  },
+  {
+    "source": "package.json",
+    "destination": "package.json",
+    "sha256": "b8f71ca6f11cd5a074e493edae1e31971f307b66abaf297daf354d4a9efe74ea"
+  },
+  {
+    "source": "public/assets/adventure/assist.webp",
+    "destination": "public/assets/adventure/assist.webp",
+    "sha256": "ae2e9e5697c2780c7e4a3d8b44eba18c11ae393700da138b30c1ab610fc73ae5"
+  },
+  {
+    "source": "public/assets/adventure/baby.webp",
+    "destination": "public/assets/adventure/baby.webp",
+    "sha256": "d0394ce31315dc2a497878d4205c41190da8a423d18ce0a2a44df0f99dad065d"
+  },
+  {
+    "source": "public/assets/adventure/dino-happy.webp",
+    "destination": "public/assets/adventure/dino-happy.webp",
+    "sha256": "d3d265d91c38399ec155dd8b6d61ea562c8e9bc7ece8bad103e03edca81f6056"
+  },
+  {
+    "source": "public/assets/adventure/dino-idle.webp",
+    "destination": "public/assets/adventure/dino-idle.webp",
+    "sha256": "968afec6a1b7c0cc53bf5200d94ff627e82f84e13d38faf8c2690fc12c33327a"
+  },
+  {
+    "source": "public/assets/adventure/egg-0.webp",
+    "destination": "public/assets/adventure/egg-0.webp",
+    "sha256": "51ce4cafc6976365b4e843f147e2ef5396593d67cca414f03817c1843012c00b"
+  },
+  {
+    "source": "public/assets/adventure/egg-1.webp",
+    "destination": "public/assets/adventure/egg-1.webp",
+    "sha256": "0e15c65f76a46eb5c583423e52874d9176c5cbad73d4a22ae37b1a105578b220"
+  },
+  {
+    "source": "public/assets/adventure/egg-2.webp",
+    "destination": "public/assets/adventure/egg-2.webp",
+    "sha256": "5c99709a05f9815d0159b9b88e8f098ec9f9177faf8405ae428ef660ff45bedb"
+  },
+  {
+    "source": "public/assets/adventure/fern.webp",
+    "destination": "public/assets/adventure/fern.webp",
+    "sha256": "0e0dcc5004d9d4d7a28c3c455a0ad6fb36c38fb6cb54932f5173115122a194b5"
+  },
+  {
+    "source": "public/assets/adventure/ground.webp",
+    "destination": "public/assets/adventure/ground.webp",
+    "sha256": "d7a417aae82d9a6b3c739e2c6ee896aecb77140e162e442787cd58447dc6222d"
+  },
+  {
+    "source": "public/assets/adventure/jump.webp",
+    "destination": "public/assets/adventure/jump.webp",
+    "sha256": "0a073e629b87675c2adddcf40a319ebd02b64d617a18854faac937d2dca7b24a"
+  },
+  {
+    "source": "public/assets/adventure/jungle-music.wav",
+    "destination": "public/assets/adventure/jungle-music.wav",
+    "sha256": "b69d7a4e8a7a496300a3eb4ca87f4972dfbfe9042b538f3628cd61e5a4a46c19"
+  },
+  {
+    "source": "public/assets/adventure/left.webp",
+    "destination": "public/assets/adventure/left.webp",
+    "sha256": "1360e039b1e3971525d77b3ba99c11961fd64142e8ac4bf7fc48b402c96faa91"
+  },
+  {
+    "source": "public/assets/adventure/log.webp",
+    "destination": "public/assets/adventure/log.webp",
+    "sha256": "5e1ae323ee568effbc380450a8c593900c83a00f766dacf0746a4290d17e2b8f"
+  },
+  {
+    "source": "public/assets/adventure/palms.webp",
+    "destination": "public/assets/adventure/palms.webp",
+    "sha256": "c866a615c1df6a4b49f498af020b84dfe3aa7042dac16622e6441183ae0948bc"
+  },
+  {
+    "source": "public/assets/adventure/pause.webp",
+    "destination": "public/assets/adventure/pause.webp",
+    "sha256": "12cdeee7801a031dd719eae6ac6581ee72829b26fe4ee735e70bae35758ad5b7"
+  },
+  {
+    "source": "public/assets/adventure/portal.webp",
+    "destination": "public/assets/adventure/portal.webp",
+    "sha256": "fd39aeefb887f626f583abe87ddf6d07bc1d0a83991b48d711311078adc8df5d"
+  },
+  {
+    "source": "public/assets/adventure/right.webp",
+    "destination": "public/assets/adventure/right.webp",
+    "sha256": "4398042a8187274b871869878db6788dcd4940718e29392071a2f8c25c0a33e0"
+  },
+  {
+    "source": "public/assets/adventure/river.webp",
+    "destination": "public/assets/adventure/river.webp",
+    "sha256": "6e25ab635e0ac6d4a55f7435d48167c2720e49dcccaca2531b754ed9a616c857"
+  },
+  {
+    "source": "public/assets/adventure/touch.webp",
+    "destination": "public/assets/adventure/touch.webp",
+    "sha256": "4eaf8746d80feec10d12d3a0caa977e5078855237ce23e33f7717583e7d77f6a"
+  },
+  {
+    "source": "public/assets/adventure/vines.webp",
+    "destination": "public/assets/adventure/vines.webp",
+    "sha256": "131a13042dc29cd49e2ddaec62f1bd4058700932a9c47199b2ecfd4569e6fef9"
+  },
+  {
+    "source": "public/assets/adventure/voices/islandAssist.mp3",
+    "destination": "public/assets/adventure/voices/islandAssist.mp3",
+    "sha256": "cd3fbf1d3bf460884f50fa7a9db2651eb6de5fd8f29dc339c9814a454b507726"
+  },
+  {
+    "source": "public/assets/adventure/voices/portalPreview.mp3",
+    "destination": "public/assets/adventure/voices/portalPreview.mp3",
+    "sha256": "484df2f8d775a8b005c76e4c60d2d7035605540148eb175fa32c9f4a70ad83e5"
+  },
+  {
+    "source": "public/assets/adventure/voices/PROVENANCE.json",
+    "destination": "public/assets/adventure/voices/PROVENANCE.json",
+    "sha256": "99048cc355c304139e90de5d3a505c77bd25f6b75e46a46d4ed0d52120d57bc3"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyFollow.mp3",
+    "destination": "public/assets/adventure/voices/storyFollow.mp3",
+    "sha256": "5335709038e7ebbc42b469d21f279782802f1f921c087907bc9f889543ff97e3"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyFreed.mp3",
+    "destination": "public/assets/adventure/voices/storyFreed.mp3",
+    "sha256": "d6e1c73115c41a8b6fa57c6e16a159fb21fc5a46ee07bd1a7f3ad436978c52b9"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyFriend.mp3",
+    "destination": "public/assets/adventure/voices/storyFriend.mp3",
+    "sha256": "8d96312b76dacbcfe945bdbfbec3958da71fc9e89df892c99ddfe01bb1cebf40"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyHello.mp3",
+    "destination": "public/assets/adventure/voices/storyHello.mp3",
+    "sha256": "db9f30e2efd2ad10ed4bdaa659acd7e494774e1a2953f430104508253c8f4aaa"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyParty.mp3",
+    "destination": "public/assets/adventure/voices/storyParty.mp3",
+    "sha256": "e101c8b515d4eea6bd38810c58021d6ffc2cf8ea46d3ea6bcd7d1de3a5f21565"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyRiver.mp3",
+    "destination": "public/assets/adventure/voices/storyRiver.mp3",
+    "sha256": "ec21ccef7c5e35ed8e06589f846f82abd3efef9ccd319c3f2f43e6e7b18a9daf"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyTracks.mp3",
+    "destination": "public/assets/adventure/voices/storyTracks.mp3",
+    "sha256": "053d0b77247321dbf20d172ee68eb074f33203abad32d701157ab154353cd375"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyVines.mp3",
+    "destination": "public/assets/adventure/voices/storyVines.mp3",
+    "sha256": "e3a528999032af9c55e693a1f15bcf589de0b72076f4350efbe464c8b571f041"
+  },
+  {
+    "source": "public/assets/adventure/voices/storyWelcome.mp3",
+    "destination": "public/assets/adventure/voices/storyWelcome.mp3",
+    "sha256": "7a5bb0e86033145c2ca85c72200aaa0d9ea0dd55a7bfd2ffd2ab6a1b3fc23b0f"
+  },
+  {
+    "source": "public/assets/arm-fix/connected-upper-body.png",
+    "destination": "public/assets/arm-fix/connected-upper-body.png",
+    "sha256": "1c2cfa305a9ba2739e0b45b74be180169812f42f7be7bf12b42658aec95a20d9"
+  },
+  {
+    "source": "public/assets/arm-fix/left-surface.png",
+    "destination": "public/assets/arm-fix/left-surface.png",
+    "sha256": "97a1f9a9266ca0daa4bad8817f1c87bdea5f545e0b59c8a0006bd0c9c81f7199"
+  },
+  {
+    "source": "public/assets/arm-fix/pinned-shirt.png",
+    "destination": "public/assets/arm-fix/pinned-shirt.png",
+    "sha256": "8917e9ca21a84858e11afff51175ab5eec893af620cc33de6e4658dc322b6228"
+  },
+  {
+    "source": "public/assets/arm-fix/right-surface.png",
+    "destination": "public/assets/arm-fix/right-surface.png",
+    "sha256": "90b47e909f73d40bd5da6deef5f477239dd9c7f8c9f0e560671debd6180130e3"
+  },
+  {
+    "source": "public/assets/bedroom.webp",
+    "destination": "public/assets/bedroom.webp",
+    "sha256": "92d71d5eb5c831320144cfc4dfac4d74a36041fe113069717b11ee4ec282ef7a"
+  },
+  {
+    "source": "public/assets/bird-fly.png",
+    "destination": "public/assets/bird-fly.png",
+    "sha256": "c9de15afb4c36b2d78e7224aa16a53e0114235f66edce50bd2e8705abc1ba8bd"
+  },
+  {
+    "source": "public/assets/bird-happy.png",
+    "destination": "public/assets/bird-happy.png",
+    "sha256": "e094d275f04a7d0f066ae610b697a6b1b8c31304ac49f8948b3202b2e72a4e97"
+  },
+  {
+    "source": "public/assets/bird-idle.png",
+    "destination": "public/assets/bird-idle.png",
+    "sha256": "5060cfdb46d56d5104ef83fd9f1598582e294b71f07665ef27bf05902f19bb49"
+  },
+  {
+    "source": "public/assets/bird-sleep.png",
+    "destination": "public/assets/bird-sleep.png",
+    "sha256": "2c1f0e1d89a627277e68ba20d08b877611e1ae49d977510a4b739ad5f150bdd2"
+  },
+  {
+    "source": "public/assets/celebrate.wav",
+    "destination": "public/assets/celebrate.wav",
+    "sha256": "bbd9a42477bb744fb1a5e4ce9efd6a6705b4d9e98fbbd3239b43c946ee34defb"
+  },
+  {
+    "source": "public/assets/chirp.wav",
+    "destination": "public/assets/chirp.wav",
+    "sha256": "408895ee20eaf58a5a408a049b1e63430ebd8ddd2f5b89b7a882f54e65b02813"
+  },
+  {
+    "source": "public/assets/frame-character/whole-000.webp",
+    "destination": "public/assets/frame-character/whole-000.webp",
+    "sha256": "4075b70a0e1634a314f9f1624504c6954adfdac932eb79dd093976634bd91422"
+  },
+  {
+    "source": "public/assets/frame-character/whole-001.webp",
+    "destination": "public/assets/frame-character/whole-001.webp",
+    "sha256": "8a02cb99da44d13a3c089d12448fc65daaf5b71a64280dfcdf426039599715e6"
+  },
+  {
+    "source": "public/assets/frame-character/whole-002.webp",
+    "destination": "public/assets/frame-character/whole-002.webp",
+    "sha256": "2d270236ec9908bf76e0d7522b7ab2ee90132a4e6fef024464428fe4434840d4"
+  },
+  {
+    "source": "public/assets/frame-character/whole-003.webp",
+    "destination": "public/assets/frame-character/whole-003.webp",
+    "sha256": "dcc4e1a42b1c88ff9be89b692479201ea8ec1bd99deebb1f4ae8a4412a86e00c"
+  },
+  {
+    "source": "public/assets/frame-character/whole-004.webp",
+    "destination": "public/assets/frame-character/whole-004.webp",
+    "sha256": "a2237552467c5fae0c9160979ca36b3be1bc8da384451bd42e8b894dd8f27dc1"
+  },
+  {
+    "source": "public/assets/frame-character/whole-005.webp",
+    "destination": "public/assets/frame-character/whole-005.webp",
+    "sha256": "a04f040c7f3bb388b2d727a19b1347e637289e0e5b73b5cb1f4b68b1a3dea9e4"
+  },
+  {
+    "source": "public/assets/frame-character/whole-006.webp",
+    "destination": "public/assets/frame-character/whole-006.webp",
+    "sha256": "489195239ab52c0f4f440fdd3a37d5caae8e8f7e727f3533859efce1aae38ce3"
+  },
+  {
+    "source": "public/assets/frame-character/whole-007.webp",
+    "destination": "public/assets/frame-character/whole-007.webp",
+    "sha256": "2217de6b182970c4110184954f7c17d8d68dfbdd9b4e09e52011283d30513e93"
+  },
+  {
+    "source": "public/assets/frame-character/whole-008.webp",
+    "destination": "public/assets/frame-character/whole-008.webp",
+    "sha256": "7dfb569e7b50a45e66150dde2b3e15004e2828d73174873f75c9f95e958af374"
+  },
+  {
+    "source": "public/assets/gameplay/chew-mouth.webp",
+    "destination": "public/assets/gameplay/chew-mouth.webp",
+    "sha256": "ba354e68b005194c31050e0163a0507c2b34bb492f7709e331573d0455cb8cb1"
+  },
+  {
+    "source": "public/assets/gameplay/door-left.webp",
+    "destination": "public/assets/gameplay/door-left.webp",
+    "sha256": "321c5f7ba65a89513e78d2afa4ff31767c68bc8513de73441d0399192efaa0ff"
+  },
+  {
+    "source": "public/assets/gameplay/door-right.webp",
+    "destination": "public/assets/gameplay/door-right.webp",
+    "sha256": "a9fab347f553d0a554bad02ed10390c705f129e3a7b831a42b200796a5b5c9ab"
+  },
+  {
+    "source": "public/assets/gameplay/foods/apple.webp",
+    "destination": "public/assets/gameplay/foods/apple.webp",
+    "sha256": "c98c743f306f64a2e4b94c1cda3e1e7a06dd379cce2051a22ca7f89074a0886d"
+  },
+  {
+    "source": "public/assets/gameplay/foods/banana.webp",
+    "destination": "public/assets/gameplay/foods/banana.webp",
+    "sha256": "88f33834c494b0f9b9a03606ea40e4f1e6473c75975580e3e62ea8ba9f754556"
+  },
+  {
+    "source": "public/assets/gameplay/foods/biscuits.webp",
+    "destination": "public/assets/gameplay/foods/biscuits.webp",
+    "sha256": "8901bd8fe4ab68c0c3c8160bd68c77fd7aab18b4cb4aadd08e1c74425b68812e"
+  },
+  {
+    "source": "public/assets/gameplay/foods/bread.webp",
+    "destination": "public/assets/gameplay/foods/bread.webp",
+    "sha256": "d61511b27ec61802dc2777acd98834e63c166d04fcf404b5206124cb1d67d3ab"
+  },
+  {
+    "source": "public/assets/gameplay/foods/broccoli.webp",
+    "destination": "public/assets/gameplay/foods/broccoli.webp",
+    "sha256": "c4ce7e3720d746cad12fc57baa9fe02e360a603db714705d24a065305cf1686b"
+  },
+  {
+    "source": "public/assets/gameplay/foods/burger.webp",
+    "destination": "public/assets/gameplay/foods/burger.webp",
+    "sha256": "b97b4130e7e1a4487738ec012d5cdcda6a3037dc48d80638522a92f52d5efbdb"
+  },
+  {
+    "source": "public/assets/gameplay/foods/cake.webp",
+    "destination": "public/assets/gameplay/foods/cake.webp",
+    "sha256": "06ccd22bec7c0c93380de19b17f7bda6c11c4f08a4aa2be6a7eadc2694057ee0"
+  },
+  {
+    "source": "public/assets/gameplay/foods/carrot.webp",
+    "destination": "public/assets/gameplay/foods/carrot.webp",
+    "sha256": "cb8944956e1e5c3e3f66d44422916b65da4279dfe8816004d6c3b9bd693e85cb"
+  },
+  {
+    "source": "public/assets/gameplay/foods/cheese.webp",
+    "destination": "public/assets/gameplay/foods/cheese.webp",
+    "sha256": "edd473f5c2c9db437f0d6b96dfc6f66f3fe1cc10d6f108a0947a347aef4aaf78"
+  },
+  {
+    "source": "public/assets/gameplay/foods/chicken.webp",
+    "destination": "public/assets/gameplay/foods/chicken.webp",
+    "sha256": "dd452602b4ebc0704bf514537ac364699c4ad566ceac2e93d3c17bd52cf1d19b"
+  },
+  {
+    "source": "public/assets/gameplay/foods/chips.webp",
+    "destination": "public/assets/gameplay/foods/chips.webp",
+    "sha256": "b483dfd0b47bdf476c2877095689e26fb2e46fc2470e0290dada741131fbd400"
+  },
+  {
+    "source": "public/assets/gameplay/foods/chocolate.webp",
+    "destination": "public/assets/gameplay/foods/chocolate.webp",
+    "sha256": "8c85ac53b7d647ef792755c68886c41b7cb756fdaac68562d2bef3118f4b1428"
+  },
+  {
+    "source": "public/assets/gameplay/foods/cucumber.webp",
+    "destination": "public/assets/gameplay/foods/cucumber.webp",
+    "sha256": "bc50ab4e739dac25b846b359be74127565b2c628d70b69cb643d6cf80deae498"
+  },
+  {
+    "source": "public/assets/gameplay/foods/eggs.webp",
+    "destination": "public/assets/gameplay/foods/eggs.webp",
+    "sha256": "7d61fcb2e8991f63e6c58789212cdaeaf34ba57a70a432eb157825b80e82e4dd"
+  },
+  {
+    "source": "public/assets/gameplay/foods/fish.webp",
+    "destination": "public/assets/gameplay/foods/fish.webp",
+    "sha256": "e1b1a7af48790e61091926cd3f328b0cf7ac3a426cb8dfc4c77532e3362cbead"
+  },
+  {
+    "source": "public/assets/gameplay/foods/fries.webp",
+    "destination": "public/assets/gameplay/foods/fries.webp",
+    "sha256": "46877073f0c61294ea7b97aefc05231d1b0572fbe7d3c2ba2e00e7dd93e8c72c"
+  },
+  {
+    "source": "public/assets/gameplay/foods/icecream.webp",
+    "destination": "public/assets/gameplay/foods/icecream.webp",
+    "sha256": "2f35c59ca151e264ab8fc23f8a5858db958205d6d6284e759dee0ecca6775175"
+  },
+  {
+    "source": "public/assets/gameplay/foods/juice.webp",
+    "destination": "public/assets/gameplay/foods/juice.webp",
+    "sha256": "e6e73a003f0fbae6b2bfb59f5b2cbfd039ead40e774b8ad12c72d645bf701891"
+  },
+  {
+    "source": "public/assets/gameplay/foods/mahshi.webp",
+    "destination": "public/assets/gameplay/foods/mahshi.webp",
+    "sha256": "b3da46974efdbc69d8e2cdb7252517cb26380332b0886403cf1ad30bc120a0ea"
+  },
+  {
+    "source": "public/assets/gameplay/foods/mango.webp",
+    "destination": "public/assets/gameplay/foods/mango.webp",
+    "sha256": "d27894edb677310b1f57a8741753cd8d016c07c4cc0c8316506e7381f1b09933"
+  },
+  {
+    "source": "public/assets/gameplay/foods/meat.webp",
+    "destination": "public/assets/gameplay/foods/meat.webp",
+    "sha256": "8cba5d1bb54f972f38a7c4923277caf07a3870c9beaad2d82af643cc7555224d"
+  },
+  {
+    "source": "public/assets/gameplay/foods/milk.webp",
+    "destination": "public/assets/gameplay/foods/milk.webp",
+    "sha256": "e70b26efc255295115300f3e87d86e10db5ba693c27dbc6d5a0cdd7e526795cd"
+  },
+  {
+    "source": "public/assets/gameplay/foods/molokhia.webp",
+    "destination": "public/assets/gameplay/foods/molokhia.webp",
+    "sha256": "3ea268fce684e1bd997e72d0b9a327daeabe01163d6f1a432f725832c451eb2f"
+  },
+  {
+    "source": "public/assets/gameplay/foods/orange.webp",
+    "destination": "public/assets/gameplay/foods/orange.webp",
+    "sha256": "2e5db61d35481066fa2049f6de985bbe8d4cb82544e9f3c74e81e3b494c2e7a3"
+  },
+  {
+    "source": "public/assets/gameplay/foods/pasta.webp",
+    "destination": "public/assets/gameplay/foods/pasta.webp",
+    "sha256": "73af3e7ab3507586b3d1a1b641c06abbd387b5b0ff3cf70a0cf372170d5e4487"
+  },
+  {
+    "source": "public/assets/gameplay/foods/pizza.webp",
+    "destination": "public/assets/gameplay/foods/pizza.webp",
+    "sha256": "593f6ed1bc6f2dc182be8a7d091e6cacde70871cbbc67844fda27e15ee1b1588"
+  },
+  {
+    "source": "public/assets/gameplay/foods/potato.webp",
+    "destination": "public/assets/gameplay/foods/potato.webp",
+    "sha256": "e9c27a6e543ecda955bd08606b9ade8b7fbed2e08a655f8c496ef64ffc25b84a"
+  },
+  {
+    "source": "public/assets/gameplay/foods/rice.webp",
+    "destination": "public/assets/gameplay/foods/rice.webp",
+    "sha256": "5a5b222abef402de98956bcb7eb77706c96471da90f54ade149c172b56bc6994"
+  },
+  {
+    "source": "public/assets/gameplay/foods/soda.webp",
+    "destination": "public/assets/gameplay/foods/soda.webp",
+    "sha256": "70ea6e8d0db879001089acb2afef679cdb253b003ad015351f81e39fd373f3f2"
+  },
+  {
+    "source": "public/assets/gameplay/foods/soup.webp",
+    "destination": "public/assets/gameplay/foods/soup.webp",
+    "sha256": "b0938cac007e8cc83e061829e942b6995aac54b260ead73b32b5365b0f526af4"
+  },
+  {
+    "source": "public/assets/gameplay/foods/strawberry.webp",
+    "destination": "public/assets/gameplay/foods/strawberry.webp",
+    "sha256": "e0459ed7f1281760d783ce3e0c58aa03c0d85099de5188e0f83989dabd8efb71"
+  },
+  {
+    "source": "public/assets/gameplay/foods/toast.webp",
+    "destination": "public/assets/gameplay/foods/toast.webp",
+    "sha256": "2d2edd612db2f8b0b372a6c30b5b82b8e187c42398b2c06d0e6713b380113dd7"
+  },
+  {
+    "source": "public/assets/gameplay/foods/tomato.webp",
+    "destination": "public/assets/gameplay/foods/tomato.webp",
+    "sha256": "a88cd395a64433263684c8f79b9cebf4dedef51b029b40ce685243865aa6da7e"
+  },
+  {
+    "source": "public/assets/gameplay/foods/water.webp",
+    "destination": "public/assets/gameplay/foods/water.webp",
+    "sha256": "c8afd1a4a95a934d131e5b51d2f156c3b7d2d3babc97a611e6942791ad6ac459"
+  },
+  {
+    "source": "public/assets/gameplay/foods/watermelon.webp",
+    "destination": "public/assets/gameplay/foods/watermelon.webp",
+    "sha256": "a7c9c72099cbadd6e4807ffe674907099be99489a657d01ed9b3332a1bb58230"
+  },
+  {
+    "source": "public/assets/gameplay/foods/yogurt.webp",
+    "destination": "public/assets/gameplay/foods/yogurt.webp",
+    "sha256": "275ed7def4cee558574ca5dac40490e8bc1390cf2b787416279afeea59dbadea"
+  },
+  {
+    "source": "public/assets/gameplay/fridge-open.webp",
+    "destination": "public/assets/gameplay/fridge-open.webp",
+    "sha256": "2525e7e2835974bfcbceb0143d241b80cad8dcb30460693161cf1f6097dc3ac7"
+  },
+  {
+    "source": "public/assets/gameplay/kitchen.webp",
+    "destination": "public/assets/gameplay/kitchen.webp",
+    "sha256": "40e32c4e9a816d0911a212d6e7f5f0cf8057fea5b04b5e296914e6352b88073f"
+  },
+  {
+    "source": "public/assets/gameplay/mouth-open.webp",
+    "destination": "public/assets/gameplay/mouth-open.webp",
+    "sha256": "ffce2852eb71eeaf0c5c8193e51d7bade7f71d780ac09d8614e552e05cb439c2"
+  },
+  {
+    "source": "public/assets/gameplay/tummy-world.webp",
+    "destination": "public/assets/gameplay/tummy-world.webp",
+    "sha256": "b35111fd29df1647e22321a459d967bbd119b2d2a29e82e82cdd0dcf31b285e7"
+  },
+  {
+    "source": "public/assets/gameplay/ui/button.webp",
+    "destination": "public/assets/gameplay/ui/button.webp",
+    "sha256": "b631473a2a015df61a7e614ac9f3c9ffaaf48f600d382d73711c39748152c87d"
+  },
+  {
+    "source": "public/assets/gameplay/ui/confirm.webp",
+    "destination": "public/assets/gameplay/ui/confirm.webp",
+    "sha256": "5b2502f9b41a7d6acbb0b8bc742378f8d7b8f027b52003b66b7d56caf3402dce"
+  },
+  {
+    "source": "public/assets/gameplay/ui/dairy.webp",
+    "destination": "public/assets/gameplay/ui/dairy.webp",
+    "sha256": "2fed6f1542693ccd7ced0a6c735bdfdff7a2e66a2c255c8931fc7f29c1ba804a"
+  },
+  {
+    "source": "public/assets/gameplay/ui/diary.webp",
+    "destination": "public/assets/gameplay/ui/diary.webp",
+    "sha256": "0d3dd1b2a659722eb013b74b430cf108124c78282b1b2365b111ec021c76a969"
+  },
+  {
+    "source": "public/assets/gameplay/ui/fridge.webp",
+    "destination": "public/assets/gameplay/ui/fridge.webp",
+    "sha256": "3e84ed24a7694cf8e64e596b9ac5c73fa69dcc80a2564a4f7f6bfc76de0ef532"
+  },
+  {
+    "source": "public/assets/gameplay/ui/fruit.webp",
+    "destination": "public/assets/gameplay/ui/fruit.webp",
+    "sha256": "50b26055112a9670c74a11dc89866bb550fe3db139c754413bbad615cd585138"
+  },
+  {
+    "source": "public/assets/gameplay/ui/grains.webp",
+    "destination": "public/assets/gameplay/ui/grains.webp",
+    "sha256": "f70485f62b69e6c6b7e0159967fb2448f1db074e560bd8d1c24ccca3be4d839a"
+  },
+  {
+    "source": "public/assets/gameplay/ui/protein.webp",
+    "destination": "public/assets/gameplay/ui/protein.webp",
+    "sha256": "72f98db432bf3a1eb6ae9a95197c1a827cd303e4cc9ff2174af00e9eaeb57962"
+  },
+  {
+    "source": "public/assets/gameplay/ui/tummy.webp",
+    "destination": "public/assets/gameplay/ui/tummy.webp",
+    "sha256": "f92f71083f501a97b4ead5646f45d77a079797f5b4b84c080b919e0450a8f39d"
+  },
+  {
+    "source": "public/assets/gameplay/ui/undo.webp",
+    "destination": "public/assets/gameplay/ui/undo.webp",
+    "sha256": "1297189fd683f30b6bc7434d528c157e3c0c0c0d9bb838c55fff7f3beba8777a"
+  },
+  {
+    "source": "public/assets/gameplay/ui/vegetables.webp",
+    "destination": "public/assets/gameplay/ui/vegetables.webp",
+    "sha256": "1aa49d83d79f3cc8059a8af6606013ecccaffecd5ae50c68e9ca2f956fd96079"
+  },
+  {
+    "source": "public/assets/gameplay/ui/water.webp",
+    "destination": "public/assets/gameplay/ui/water.webp",
+    "sha256": "b1b458e14eec79ac9f0022fc7160333a5ab41e4435490927ce1184f5106e95cd"
+  },
+  {
+    "source": "public/assets/hero-blink.png",
+    "destination": "public/assets/hero-blink.png",
+    "sha256": "66b4a8c845685388907057830751a148242628b881a4f0619f0e449743f013dc"
+  },
+  {
+    "source": "public/assets/hero-cheer.png",
+    "destination": "public/assets/hero-cheer.png",
+    "sha256": "2ff6f0ba5c1be3b9011b4a44cce373786bebc6f8aa67bdb25ec21ada32f26079"
+  },
+  {
+    "source": "public/assets/hero-eat.png",
+    "destination": "public/assets/hero-eat.png",
+    "sha256": "c91e204de4f78469bb768fbe269aad5f495286c9bef4150b7849a5b779ce6945"
+  },
+  {
+    "source": "public/assets/hero-idle.png",
+    "destination": "public/assets/hero-idle.png",
+    "sha256": "37a89a40f0eeadba1760cc33c9837520a0dbd5bf1269fe19ac4a6d0a60fada35"
+  },
+  {
+    "source": "public/assets/hero-run-0.png",
+    "destination": "public/assets/hero-run-0.png",
+    "sha256": "c8d2d12039684383a7ca8ea7bbdccd7e7caba120f5600fe1acc9fa1f67a2fbca"
+  },
+  {
+    "source": "public/assets/hero-run-1.png",
+    "destination": "public/assets/hero-run-1.png",
+    "sha256": "eda6b98995a63f0573bf1805a452320fd9fd11eb04156889cfda59b250a8e614"
+  },
+  {
+    "source": "public/assets/hero-run-2.png",
+    "destination": "public/assets/hero-run-2.png",
+    "sha256": "7dbf9197c98415c07595e0ec75fa5474206d2adb60ea794c58e1c6eee3d6307f"
+  },
+  {
+    "source": "public/assets/hero-run-3.png",
+    "destination": "public/assets/hero-run-3.png",
+    "sha256": "a45f74d549545be37b254c71eb0ffffd9fb0cebdfcbc5969cea4461873784a84"
+  },
+  {
+    "source": "public/assets/jungle.webp",
+    "destination": "public/assets/jungle.webp",
+    "sha256": "1836132e3155ea486537e56eafee91bb9e045d5b17139598f6297df9c1cd4ce8"
+  },
+  {
+    "source": "public/assets/overhaul/bed.png",
+    "destination": "public/assets/overhaul/bed.png",
+    "sha256": "df359240039ccf902fee080431b515d0bfef33757b1c4df4719e6bbc7bca5fa3"
+  },
+  {
+    "source": "public/assets/overhaul/bird-blink.png",
+    "destination": "public/assets/overhaul/bird-blink.png",
+    "sha256": "822723ad3f1b28f3ffccf7a6c44ee3200835f608c92854f2e118158ef28c8092"
+  },
+  {
+    "source": "public/assets/overhaul/bird-happy.png",
+    "destination": "public/assets/overhaul/bird-happy.png",
+    "sha256": "f02a72ef8c4ba3aef24d85f419b246bc72a9ea06dfcd0b63fc6cb8218d960cf8"
+  },
+  {
+    "source": "public/assets/overhaul/bird-idle.png",
+    "destination": "public/assets/overhaul/bird-idle.png",
+    "sha256": "9af4800e5a54249368a426d88070d72d0c52a7cebd7a7fc4f0275cac99383d1d"
+  },
+  {
+    "source": "public/assets/overhaul/bird-sleep.png",
+    "destination": "public/assets/overhaul/bird-sleep.png",
+    "sha256": "91f574a4aaa18009ef0cdc805b3587b4326f6be1c8f6ec0a86eaad7336f893ae"
+  },
+  {
+    "source": "public/assets/overhaul/boing.wav",
+    "destination": "public/assets/overhaul/boing.wav",
+    "sha256": "bfd172fc73f4c11cd10892a8f58caf39be3e693b3786f3b874945b22c80ba0c4"
+  },
+  {
+    "source": "public/assets/overhaul/cape.png",
+    "destination": "public/assets/overhaul/cape.png",
+    "sha256": "a7fdb01d595f7b345b2d3933d278f6bb2a2fc2050c7bb14d788ae7140b287287"
+  },
+  {
+    "source": "public/assets/overhaul/car-sound.wav",
+    "destination": "public/assets/overhaul/car-sound.wav",
+    "sha256": "7b0eb530e5e56db9745398b4dc2eb74fc9302818640239a10c7bd1cdd095b751"
+  },
+  {
+    "source": "public/assets/overhaul/car.png",
+    "destination": "public/assets/overhaul/car.png",
+    "sha256": "435dbc2d50df9c21a9c6241ea868ff9d4908761e239da3d9a07a5d8c456c4952"
+  },
+  {
+    "source": "public/assets/overhaul/chest.png",
+    "destination": "public/assets/overhaul/chest.png",
+    "sha256": "73289487f7742052647a47c9aa2c7c6b457665c085a955e9065875504e72be8d"
+  },
+  {
+    "source": "public/assets/overhaul/dialog.png",
+    "destination": "public/assets/overhaul/dialog.png",
+    "sha256": "a75e0a688c48e474791b6fdc4f3e32a2447a269ee33ab2a4c4ac80b134746cf3"
+  },
+  {
+    "source": "public/assets/overhaul/head-blink.png",
+    "destination": "public/assets/overhaul/head-blink.png",
+    "sha256": "6b9c51daba178522312bec67a5155be6587568f806701aae3804fb1ce0ffebe4"
+  },
+  {
+    "source": "public/assets/overhaul/head-cheer.png",
+    "destination": "public/assets/overhaul/head-cheer.png",
+    "sha256": "e18a675a7434d6a10608349b3604701e8f7580efa14bfcc107128cbff7198d5c"
+  },
+  {
+    "source": "public/assets/overhaul/head-idle.png",
+    "destination": "public/assets/overhaul/head-idle.png",
+    "sha256": "a5f85957ac323df33547d33f8cd29560d2b890b9478e21a2b45e5309f234c0de"
+  },
+  {
+    "source": "public/assets/overhaul/head-laugh.png",
+    "destination": "public/assets/overhaul/head-laugh.png",
+    "sha256": "04d8e050203cc0955682618ba5271d1a857e14bfbffcc5abd141341789ed316f"
+  },
+  {
+    "source": "public/assets/overhaul/head-smile.png",
+    "destination": "public/assets/overhaul/head-smile.png",
+    "sha256": "045cf1fdfef0ab2f67049a85f51ff6a0e3d401c9f7c55ea11c67b9290d254831"
+  },
+  {
+    "source": "public/assets/overhaul/hero-body.png",
+    "destination": "public/assets/overhaul/hero-body.png",
+    "sha256": "1376c04a8baf40a36bcb3073dd0d3145cd6992954b17693a2b8adefa87cdc257"
+  },
+  {
+    "source": "public/assets/overhaul/hero-full.png",
+    "destination": "public/assets/overhaul/hero-full.png",
+    "sha256": "b25618b03174f0270f3fc01cf62bc3bebbdc9b79537b43dee73c3aa226a58e24"
+  },
+  {
+    "source": "public/assets/overhaul/icon-back.png",
+    "destination": "public/assets/overhaul/icon-back.png",
+    "sha256": "0bf9848fc982e98a76a13fcf359bbed42c3f6a5bc13fb781f5cc67b83208e4b3"
+  },
+  {
+    "source": "public/assets/overhaul/icon-chest.png",
+    "destination": "public/assets/overhaul/icon-chest.png",
+    "sha256": "e645fe64f1f9f11cc5855279ebebc34c893252abe1c483c9ea8b7cfcd0598f77"
+  },
+  {
+    "source": "public/assets/overhaul/icon-close.png",
+    "destination": "public/assets/overhaul/icon-close.png",
+    "sha256": "0311c29c1a271ad7085d6462e355ef186446c664a8d0163f9b46ed4b7cc2e8e2"
+  },
+  {
+    "source": "public/assets/overhaul/icon-home.png",
+    "destination": "public/assets/overhaul/icon-home.png",
+    "sha256": "97ebcf48fbedd81ae4bf77a8879ab85db57a72ecbc63313b1711d211ab3ea673"
+  },
+  {
+    "source": "public/assets/overhaul/icon-muted.png",
+    "destination": "public/assets/overhaul/icon-muted.png",
+    "sha256": "cbf9a42965ab38e5d7635b6a31762cfe363f16f4ca53361a9066d6b63be2de7f"
+  },
+  {
+    "source": "public/assets/overhaul/icon-play.png",
+    "destination": "public/assets/overhaul/icon-play.png",
+    "sha256": "f295501fb2e3f689abcbc0b001f134aba84fa2b0376bdb2f5fe6f8094eb4bde9"
+  },
+  {
+    "source": "public/assets/overhaul/icon-settings.png",
+    "destination": "public/assets/overhaul/icon-settings.png",
+    "sha256": "caa54d966d759d703dae701f89027f59e713f2f8cae721ba9db27e08acb7259c"
+  },
+  {
+    "source": "public/assets/overhaul/icon-shield.png",
+    "destination": "public/assets/overhaul/icon-shield.png",
+    "sha256": "bb69050e131fbb0a98d59b28e1f3159d2e4c91e2ee8881c4e50d0c4da326d092"
+  },
+  {
+    "source": "public/assets/overhaul/icon-sleep.png",
+    "destination": "public/assets/overhaul/icon-sleep.png",
+    "sha256": "f0f90bf2154258e0b0a42cf0880a8059b92314b1827676ab4bf38415f7158ac7"
+  },
+  {
+    "source": "public/assets/overhaul/icon-sound.png",
+    "destination": "public/assets/overhaul/icon-sound.png",
+    "sha256": "ee2ea4178e1392918bd3a0d867c3c9393d1076cb39e76fdc30d8a89a66b30393"
+  },
+  {
+    "source": "public/assets/overhaul/icon-wardrobe.png",
+    "destination": "public/assets/overhaul/icon-wardrobe.png",
+    "sha256": "90a4ef6b47770faacab818844d2b392e6785d8a062e07507ceb0d797ecd0d457"
+  },
+  {
+    "source": "public/assets/overhaul/lamp.png",
+    "destination": "public/assets/overhaul/lamp.png",
+    "sha256": "e32d91a497c11981cd2d95e7828478a21387b91365da4577d91d72d6dc306e55"
+  },
+  {
+    "source": "public/assets/overhaul/laugh.wav",
+    "destination": "public/assets/overhaul/laugh.wav",
+    "sha256": "303404207d86993ed4bde7ca1a39d56a87722b282459f354945e0eb113a31274"
+  },
+  {
+    "source": "public/assets/overhaul/map-frame.png",
+    "destination": "public/assets/overhaul/map-frame.png",
+    "sha256": "ec32d376440c34b02b6a32440e7bc2e8594397aa1884b232bfa3fe5f5d777668"
+  },
+  {
+    "source": "public/assets/overhaul/nest.png",
+    "destination": "public/assets/overhaul/nest.png",
+    "sha256": "3eda2559e2efa3cbed3635d5354d2bb845a44e0d5a1c2bef59cff9092309ce25"
+  },
+  {
+    "source": "public/assets/overhaul/portal.png",
+    "destination": "public/assets/overhaul/portal.png",
+    "sha256": "150dbf6ff52274165228a333def487cf454cd1c01aeef9ef6a38e117a73f6699"
+  },
+  {
+    "source": "public/assets/overhaul/rest.wav",
+    "destination": "public/assets/overhaul/rest.wav",
+    "sha256": "d538e9d4fb54a345d88b1a327e1c953000207934558c44df90b5b4a664d96791"
+  },
+  {
+    "source": "public/assets/overhaul/room.webp",
+    "destination": "public/assets/overhaul/room.webp",
+    "sha256": "3658372f4e1b5c68ddd71769ba6477de9277ad48198e34049a3121c19ea91cc7"
+  },
+  {
+    "source": "public/assets/overhaul/star.png",
+    "destination": "public/assets/overhaul/star.png",
+    "sha256": "fc6613a510e81868fe6102ccf69165692c9cbfff0ebc934ab68f6d782c6409de"
+  },
+  {
+    "source": "public/assets/overhaul/train-sound.wav",
+    "destination": "public/assets/overhaul/train-sound.wav",
+    "sha256": "743c2302641a793f2d852319f4251da8fd5aba9c55af10b941c9bf3ad313fc27"
+  },
+  {
+    "source": "public/assets/overhaul/train.png",
+    "destination": "public/assets/overhaul/train.png",
+    "sha256": "a06029278cd78911a44fd6c39bb270ea14b403cf7830f0ca030f36c2631f8aaa"
+  },
+  {
+    "source": "public/assets/overhaul/wing-left.png",
+    "destination": "public/assets/overhaul/wing-left.png",
+    "sha256": "0f9a633265255abf1888614d435a71b9b28ca9b8df928325234de67e8085be2a"
+  },
+  {
+    "source": "public/assets/overhaul/wing-right.png",
+    "destination": "public/assets/overhaul/wing-right.png",
+    "sha256": "905aa23ce47660dbb52a52d5827d0e9b4243f23856c9e71ac7551da3e5cfbf34"
+  },
+  {
+    "source": "public/assets/pwa/icon-192.png",
+    "destination": "public/assets/pwa/icon-192.png",
+    "sha256": "a7969b550904ec6f933e29144189da8a662fc21b73e9c8819d66036cd255714c"
+  },
+  {
+    "source": "public/assets/pwa/icon-512.png",
+    "destination": "public/assets/pwa/icon-512.png",
+    "sha256": "3082fa64e0764b6bdcc305bd5326c177b3fd350e8b0e44a4ae63b277c301c079"
+  },
+  {
+    "source": "public/assets/pwa/icon-maskable-512.png",
+    "destination": "public/assets/pwa/icon-maskable-512.png",
+    "sha256": "e70c8ab9f7a97b181d33ca564c84fff4e6d8b198765aa96ab297dead32eeb776"
+  },
+  {
+    "source": "public/assets/pwa/splash.svg",
+    "destination": "public/assets/pwa/splash.svg",
+    "sha256": "08c7b427ab1bd9120fbb821fb7ce32dd310368b89ec025334d823ba3417115ea"
+  },
+  {
+    "source": "public/assets/rig/arm-left-fore.png",
+    "destination": "public/assets/rig/arm-left-fore.png",
+    "sha256": "efb81756c354b4564f6da393a7ceeea3b3bbfa87a16946022d0d5fed9121fb9a"
+  },
+  {
+    "source": "public/assets/rig/arm-left-hand.png",
+    "destination": "public/assets/rig/arm-left-hand.png",
+    "sha256": "3ffb7304756752c4cea2329bd541310c31d8ca3ef247ff877684dedf10034508"
+  },
+  {
+    "source": "public/assets/rig/arm-left-upper.png",
+    "destination": "public/assets/rig/arm-left-upper.png",
+    "sha256": "255cde3261ab3f7345163f9a3094e616f0bf730bcc1211b71bbfeb52ea949f8c"
+  },
+  {
+    "source": "public/assets/rig/arm-right-fore.png",
+    "destination": "public/assets/rig/arm-right-fore.png",
+    "sha256": "b88ec6420c442aa02d6fcc6a3c0964511850e314c1e4d5f198020e616d3433d4"
+  },
+  {
+    "source": "public/assets/rig/arm-right-hand.png",
+    "destination": "public/assets/rig/arm-right-hand.png",
+    "sha256": "79910805badc99f19bc1c223fc96a09a7804e68cfea6a0700108e614bc542f4b"
+  },
+  {
+    "source": "public/assets/rig/arm-right-upper.png",
+    "destination": "public/assets/rig/arm-right-upper.png",
+    "sha256": "eb20f113b947b678b7c916b6577e3f56c7ede45a3ed83858a0269931bb90d303"
+  },
+  {
+    "source": "public/assets/rig/bird-body-blink.png",
+    "destination": "public/assets/rig/bird-body-blink.png",
+    "sha256": "e84c85da0cfac56b203181158e4e4eedecdb47f4f72a9f95c160ce75463a5e5e"
+  },
+  {
+    "source": "public/assets/rig/bird-body-idle.png",
+    "destination": "public/assets/rig/bird-body-idle.png",
+    "sha256": "74e63c271a297450bc2b8f159fd54120e9a2fd113ce319f14525c2543448cabd"
+  },
+  {
+    "source": "public/assets/rig/bird-head-blink.png",
+    "destination": "public/assets/rig/bird-head-blink.png",
+    "sha256": "7deee9fc2b7ed369f07ff7cce092d032ffa17191cd72ecd81d83edd75ad50839"
+  },
+  {
+    "source": "public/assets/rig/bird-head-idle.png",
+    "destination": "public/assets/rig/bird-head-idle.png",
+    "sha256": "f4c69c7ba7619ee6589f4819d126ab2e7967c780b5f71295c073c6032fd28cb4"
+  },
+  {
+    "source": "public/assets/rig/eyes-blink.png",
+    "destination": "public/assets/rig/eyes-blink.png",
+    "sha256": "4c2a95dd9a4366c962280994ced4bfa5a075f60a836811d2649e8e0e12d0314a"
+  },
+  {
+    "source": "public/assets/rig/eyes-cheer.png",
+    "destination": "public/assets/rig/eyes-cheer.png",
+    "sha256": "fd3034bd7762a342df2a716e72f572ed5e8666412bbac6b726622aae53415444"
+  },
+  {
+    "source": "public/assets/rig/eyes-idle.png",
+    "destination": "public/assets/rig/eyes-idle.png",
+    "sha256": "5ad745deccdcfd571f2038958d3bbba5ff4417a61760230c5004da20c4e13e31"
+  },
+  {
+    "source": "public/assets/rig/eyes-laugh.png",
+    "destination": "public/assets/rig/eyes-laugh.png",
+    "sha256": "4c677e58a75fe5e4ae375d14f3b9d7b217388cb46ae8705003ce82187b6eb06a"
+  },
+  {
+    "source": "public/assets/rig/left-foot.png",
+    "destination": "public/assets/rig/left-foot.png",
+    "sha256": "b19cad0909d178fc5da606f1f861e281b114f0fb5230b0aa25a7756e22fa1b3a"
+  },
+  {
+    "source": "public/assets/rig/left-shin.png",
+    "destination": "public/assets/rig/left-shin.png",
+    "sha256": "41c8b4a05e01906d72ec3c376dbca7feed8943f483895615c86cf26de0293b8a"
+  },
+  {
+    "source": "public/assets/rig/left-thigh.png",
+    "destination": "public/assets/rig/left-thigh.png",
+    "sha256": "b63bab1ec39763a5497b662e878dd280d16d059a17162831c7903baa07be6771"
+  },
+  {
+    "source": "public/assets/rig/mouth-cheer.png",
+    "destination": "public/assets/rig/mouth-cheer.png",
+    "sha256": "baea6e8c88d9069b6045559413b6966c5640b65032d9e939c31304f18dad5a4e"
+  },
+  {
+    "source": "public/assets/rig/mouth-idle.png",
+    "destination": "public/assets/rig/mouth-idle.png",
+    "sha256": "f63bbd51364c34f7b3f319013e47272a15deff2269eda9399f0ccce4d662da5f"
+  },
+  {
+    "source": "public/assets/rig/mouth-laugh.png",
+    "destination": "public/assets/rig/mouth-laugh.png",
+    "sha256": "1b9f5fa290756955f0cb0f0a60fe290ebbc3c10dffa3dc4f11b25bd3247e5cc1"
+  },
+  {
+    "source": "public/assets/rig/mouth-smile.png",
+    "destination": "public/assets/rig/mouth-smile.png",
+    "sha256": "0b7a59144a712ac8557fc28cf3f24e3f57ce96d801b1eb9b366e3a26d9e7b537"
+  },
+  {
+    "source": "public/assets/rig/palm.png",
+    "destination": "public/assets/rig/palm.png",
+    "sha256": "d5d14c767054161fb111190f1a392fafb391747dce90c2a6c36e090f48e3159d"
+  },
+  {
+    "source": "public/assets/rig/right-foot.png",
+    "destination": "public/assets/rig/right-foot.png",
+    "sha256": "576f0559a1a0b112cf26f756db6a7d6ba1dc9f2815707ee8a7af094f57904324"
+  },
+  {
+    "source": "public/assets/rig/right-shin.png",
+    "destination": "public/assets/rig/right-shin.png",
+    "sha256": "3ba3cb46132e26ed212ad7dd176cecd2dbb5f4607be8407138bcf66852088f9f"
+  },
+  {
+    "source": "public/assets/rig/right-thigh.png",
+    "destination": "public/assets/rig/right-thigh.png",
+    "sha256": "580d0e4dbbb0a625875918e3d00f2a6a61824ae60d89e376bfd8b014ca69c13d"
+  },
+  {
+    "source": "public/assets/rig/torso.png",
+    "destination": "public/assets/rig/torso.png",
+    "sha256": "254cb951047efe4a4440532cb95095318e9c487a6cbbe7f4731745c378474831"
+  },
+  {
+    "source": "public/assets/tap.wav",
+    "destination": "public/assets/tap.wav",
+    "sha256": "30a35b790aafb042fb6d77ed6957373373fcb28ddd12ac3d5c3498fb86431e02"
+  },
+  {
+    "source": "public/assets/ui-chest.png",
+    "destination": "public/assets/ui-chest.png",
+    "sha256": "7dd1350fd68ac7b39ba669815b8308765e4570767e65a824f667f7fcd43875f1"
+  },
+  {
+    "source": "public/assets/ui-home.png",
+    "destination": "public/assets/ui-home.png",
+    "sha256": "6ad8be5490fe79bd2f76799b034cd1967310525f371db8645534af8229ec9c90"
+  },
+  {
+    "source": "public/assets/ui-play.png",
+    "destination": "public/assets/ui-play.png",
+    "sha256": "3901097bce25a0791da6c505d767470d6f6abae595f8d1401f24184673c12317"
+  },
+  {
+    "source": "public/assets/ui-settings.png",
+    "destination": "public/assets/ui-settings.png",
+    "sha256": "bf183b52c12ae5752c3a38da6093ff84971bbe268c3fd5a12a8f4be5c81ce98f"
+  },
+  {
+    "source": "public/assets/ui-star.png",
+    "destination": "public/assets/ui-star.png",
+    "sha256": "64ea972d5b5b6208a1ab443f9914267e29e8bad993a50e575dc29606cdeaf107"
+  },
+  {
+    "source": "public/assets/ui-wardrobe.png",
+    "destination": "public/assets/ui-wardrobe.png",
+    "sha256": "036a01405773b364647a7dd1d6d6cc31a8311890ff56d94f491d2e1ef300787a"
+  },
+  {
+    "source": "public/manifest.webmanifest",
+    "destination": "public/manifest.webmanifest",
+    "sha256": "a84ad889602d7a3d3d1dead6837dfc1ef71c1a1b35b372827cc12db361d2ed30"
+  },
+  {
+    "source": "qa/github-pages/pwa-check.mjs",
+    "destination": "qa/github-pages/pwa-check.mjs",
+    "sha256": "e7393ae3c74ad4680db31757f6aed6e11180833a74bed5e6dd561fe85f4387a4"
+  },
+  {
+    "source": "deploy/github-pages/README.public.md",
+    "destination": "README.md",
+    "sha256": "8116299a4a4f4175459b14cef377658c01ff3c6f0c04711f9357ff25d949813c"
+  },
+  {
+    "source": "scripts/branding.mjs",
+    "destination": "scripts/branding.mjs",
+    "sha256": "c017ffbcd346668d1fbb9aa6334b460d011f4566992565f59a2c11b74aa49d7e"
+  },
+  {
+    "source": "scripts/pages-package.mjs",
+    "destination": "scripts/pages-package.mjs",
+    "sha256": "30391770ae6d81cd30717ee3ca2a214d2076d1d7afe9ccc05f042f4dcddc4915"
+  },
+  {
+    "source": "scripts/pwa-plugin.js",
+    "destination": "scripts/pwa-plugin.js",
+    "sha256": "aa916a88b4596540e036a74e96a8a376e84236628f7dda441b8ba31b1cb98f51"
+  },
+  {
+    "source": "scripts/serve-beta.mjs",
+    "destination": "scripts/serve-beta.mjs",
+    "sha256": "68b73aa7832b663a8134c6bba928909354c969977cc4a544c7ad1466e74555c7"
+  },
+  {
+    "source": "scripts/sw-template.js",
+    "destination": "scripts/sw-template.js",
+    "sha256": "19fa7fe61ba08529ac869c90dc6654166e6ca7172b6f063cc6c3ca340a8c6028"
+  },
+  {
+    "source": "src/adventure-domain.js",
+    "destination": "src/adventure-domain.js",
+    "sha256": "cf1da1423038bfdf2cf4a53e465afdebe3c0a6e4932ee37552bf01ada81fb650"
+  },
+  {
+    "source": "src/adventure-scenes.js",
+    "destination": "src/adventure-scenes.js",
+    "sha256": "02af58f6894f36fbaf4b9f8cb50c1647ff640e2a2a5a565533228e8210301f8b"
+  },
+  {
+    "source": "src/adventure-story.css",
+    "destination": "src/adventure-story.css",
+    "sha256": "5d1a478cb3ff11e75f3968b3c473d0a5b3e89949327221867a500bb3040f592f"
+  },
+  {
+    "source": "src/adventure-story.js",
+    "destination": "src/adventure-story.js",
+    "sha256": "8b9ac328d120a3a36143c3a8035febefeb9b6cf07459d14607ca739b96f3495a"
+  },
+  {
+    "source": "src/adventure-ui.js",
+    "destination": "src/adventure-ui.js",
+    "sha256": "4d38c53068a923dee6f2d597e246eb69e939658e05daef08ed7ee349596f43b0"
+  },
+  {
+    "source": "src/adventure.css",
+    "destination": "src/adventure.css",
+    "sha256": "cfee6dcb523a3593c83c11eb84a0370e23d6e1e80fb1b0b87dc34a4e47bd206a"
+  },
+  {
+    "source": "src/arm-skinning.js",
+    "destination": "src/arm-skinning.js",
+    "sha256": "c8c1e6926fbf1577119e580891ee59e6a48164821b4e01d44ce08017589c01c0"
+  },
+  {
+    "source": "src/backup.js",
+    "destination": "src/backup.js",
+    "sha256": "3fe97148cf4ea3e00eb6cd3749e6d13f9bc92979b52bbef77d6b9906663d42ff"
+  },
+  {
+    "source": "src/character-hit-shapes.json",
+    "destination": "src/character-hit-shapes.json",
+    "sha256": "e47f10abfc0bb6e5de86a88a741c27342a53979be8752b94eef6e05bacb3f5b9"
+  },
+  {
+    "source": "src/character-motion.js",
+    "destination": "src/character-motion.js",
+    "sha256": "498c41ce4ff0d8c6372fb7df927005ffcb3b68586ea03a3a5b2e1cc7dd30b557"
+  },
+  {
+    "source": "src/continuous-arm-model.json",
+    "destination": "src/continuous-arm-model.json",
+    "sha256": "64b57308e963513cfa8ff1ccbf046010e6e7b718f9994ba009853deacad7f993"
+  },
+  {
+    "source": "src/continuous-upper-body.js",
+    "destination": "src/continuous-upper-body.js",
+    "sha256": "a0619f329a095663693187113cd0ad5454b345a0f934d2a9dc648ec30d819527"
+  },
+  {
+    "source": "src/domain.js",
+    "destination": "src/domain.js",
+    "sha256": "55d5c7469908234aa093b8370363d18f02c6e7d603c7f622a538b8b9d86e06c5"
+  },
+  {
+    "source": "src/feeding-layout.js",
+    "destination": "src/feeding-layout.js",
+    "sha256": "bb819ea50c0a2c4958604742e85d50b1cda4375930b8293d684b42ebf9b21e63"
+  },
+  {
+    "source": "src/feeding-play.js",
+    "destination": "src/feeding-play.js",
+    "sha256": "f63f381728a439fc10417984adef5be30cbe3c6d02e932a4d316f8f5c99fbbf4"
+  },
+  {
+    "source": "src/food-domain.js",
+    "destination": "src/food-domain.js",
+    "sha256": "b81ff48c3d1660fd4d11314939c44c38c68e2215071aea25854d7ee02dc97ff1"
+  },
+  {
+    "source": "src/food-ui.js",
+    "destination": "src/food-ui.js",
+    "sha256": "67881ea5bfe2ed52057d0ce9640dec2371bf985eae222771aaf7f503276196cf"
+  },
+  {
+    "source": "src/frame-character-manifest.json",
+    "destination": "src/frame-character-manifest.json",
+    "sha256": "96b16cc4d45e9c6a604d5beb00475450f7d13ba7291a1ecc94ea1c9bf391cbc1"
+  },
+  {
+    "source": "src/frame-character-timeline.js",
+    "destination": "src/frame-character-timeline.js",
+    "sha256": "08274fcdeeb8d438c5e4f36d911708e766dceb477e360c3421f8bb52563dcc3b"
+  },
+  {
+    "source": "src/frame-pet-renderer.js",
+    "destination": "src/frame-pet-renderer.js",
+    "sha256": "c41cbd97a15da3ab8bc6b2959867cef3999c27780c7fed69a89c3b31dfa5f457"
+  },
+  {
+    "source": "src/game.css",
+    "destination": "src/game.css",
+    "sha256": "9d68cff8385a713116d7835e0a7b4f5c434e117849a0db3d6c19f227cb2b7a06"
+  },
+  {
+    "source": "src/gameplay-assets.json",
+    "destination": "src/gameplay-assets.json",
+    "sha256": "f6049f8ba25800e91d95d2a02722dcd0c2a098a11f34e8f60edd0a96e432358a"
+  },
+  {
+    "source": "src/gameplay-scenes.js",
+    "destination": "src/gameplay-scenes.js",
+    "sha256": "31c4bddef2f767f8add522ab159d4be499d071110c787b321311cd35de612013"
+  },
+  {
+    "source": "src/gameplay.css",
+    "destination": "src/gameplay.css",
+    "sha256": "a508798a16c753c7563a68ebf1421c4555e1b69bef7af76ed0ae4a03b5e2ed9d"
+  },
+  {
+    "source": "src/gaze-pipeline.js",
+    "destination": "src/gaze-pipeline.js",
+    "sha256": "c9d6ac67b5dd1b0a0bed0f7481452998ce506c51b4f1d4f5366fa47d9af1a2df"
+  },
+  {
+    "source": "src/ids.js",
+    "destination": "src/ids.js",
+    "sha256": "23619519f9a288a83ceae0d9ba0ca618eead6cc5cc2c6672886547b28e78368e"
+  },
+  {
+    "source": "src/main.js",
+    "destination": "src/main.js",
+    "sha256": "0bb94b91b3c83f3bf3a2df680070a8a680fe61af86b3b80bb5dc5bd96521fcae"
+  },
+  {
+    "source": "src/mobile-beta-ui.js",
+    "destination": "src/mobile-beta-ui.js",
+    "sha256": "7f7282373003468e0aec46b5cadd27eb3c2857fb5012128829804cd032858ef6"
+  },
+  {
+    "source": "src/pet-layout.js",
+    "destination": "src/pet-layout.js",
+    "sha256": "c44017b3e702e44e699490955b85dd4cfdf0299c51e226f2f8ba6b33c8ef18f6"
+  },
+  {
+    "source": "src/pet-rig.js",
+    "destination": "src/pet-rig.js",
+    "sha256": "055d908066ceb6b8b3a4d2d9e1e6bebceb552e659f7ae5c48e2604d3f7f52755"
+  },
+  {
+    "source": "src/premium-scenes.js",
+    "destination": "src/premium-scenes.js",
+    "sha256": "d270e1d9041f610c31f28458c2d60531d51b59a495fee195b3cade892992a2f2"
+  },
+  {
+    "source": "src/premium.css",
+    "destination": "src/premium.css",
+    "sha256": "a5c3f9090972aa1177bc2ad4bedb568ac8a8fd7d028d7fd9eb8b8b41bb2f784e"
+  },
+  {
+    "source": "src/premium.js",
+    "destination": "src/premium.js",
+    "sha256": "8cc934e735a62eaaa350501294a8b8c3e6a67949638683a41682c7664da0a1cd"
+  },
+  {
+    "source": "src/pwa.js",
+    "destination": "src/pwa.js",
+    "sha256": "6714fbcc9b00e7ad636d36be778f428c33c13813e7cde5d90b042653bcf14dd0"
+  },
+  {
+    "source": "src/refined-food-station.js",
+    "destination": "src/refined-food-station.js",
+    "sha256": "68bbf2809a73cb867fd5a76fc23e277fe966be61d2abdd2f77d91d7f90b4275d"
+  },
+  {
+    "source": "src/refined-food-ui.js",
+    "destination": "src/refined-food-ui.js",
+    "sha256": "acaee924ac0d0ed8bc115ee000726dcf7449475690a13837b509e58b548c1b57"
+  },
+  {
+    "source": "src/refined-tummy-world.js",
+    "destination": "src/refined-tummy-world.js",
+    "sha256": "3c495cf55b2672d6653167f7edfab0ce03bcff9c13e25c305761da12e41895c4"
+  },
+  {
+    "source": "src/rig-parts.json",
+    "destination": "src/rig-parts.json",
+    "sha256": "ece17c3f8022e2a3a7d5880f1d959becd6bd6a9373546b2fb4ecc47e6afd066d"
+  },
+  {
+    "source": "src/scene-assets.js",
+    "destination": "src/scene-assets.js",
+    "sha256": "a82b379f02c6227141d860dc5f495143117669715621a66fe6c0efa68be184ec"
+  },
+  {
+    "source": "src/scenes.js",
+    "destination": "src/scenes.js",
+    "sha256": "07234b63a7925dffd690e5a5d801995644c3a8d10347aec4e1c59ffedb529faf"
+  },
+  {
+    "source": "src/skeletal-pet-rig.js",
+    "destination": "src/skeletal-pet-rig.js",
+    "sha256": "9d154b83ac69c2e211df4ebd944de70d006345ad105e42f6a25df9dd696fae83"
+  },
+  {
+    "source": "src/startup-recovery.js",
+    "destination": "src/startup-recovery.js",
+    "sha256": "b11e2d1686a923468893c53e5d99aae6370d8334d0bc289ba2b2a12a11a1d05a"
+  },
+  {
+    "source": "src/story-adventure-scenes.js",
+    "destination": "src/story-adventure-scenes.js",
+    "sha256": "4400776ae7f4f4f05062257309a0c0eab13f45b978682880ab64294aa8ed9909"
+  },
+  {
+    "source": "src/story-adventure-ui.js",
+    "destination": "src/story-adventure-ui.js",
+    "sha256": "500feeb09ff9a4c3e70773763cf3ef9602d8cbeb33f3532a41832a40a4091d60"
+  },
+  {
+    "source": "src/style.css",
+    "destination": "src/style.css",
+    "sha256": "00d31fe20faebfee8cdb10ad67861a7020444d771d04bcd92ea94ab69dc2ac03"
+  },
+  {
+    "source": "src/touch-ui.css",
+    "destination": "src/touch-ui.css",
+    "sha256": "073630c41903670676521e54b92c9f74de9e5d46b613b1dfc57372f3a82f01f8"
+  },
+  {
+    "source": "src/ui-layout.js",
+    "destination": "src/ui-layout.js",
+    "sha256": "1f67a38bcd74f6c2708dd1beb6d51d447287c263e0732ae532eae51243576412"
+  },
+  {
+    "source": "src/voice-lines.js",
+    "destination": "src/voice-lines.js",
+    "sha256": "1844dd6f1432399ed22db35d6f99b473748197c02efbf695aaa437929a37e56f"
+  },
+  {
+    "source": "tests/adventure-story.test.js",
+    "destination": "tests/adventure-story.test.js",
+    "sha256": "8275e719577226b167c20b548da8c875b18201460987079abac329ea42abff56"
+  },
+  {
+    "source": "tests/adventure.test.js",
+    "destination": "tests/adventure.test.js",
+    "sha256": "31ee8317b82314eefc5626c067c3b2764a625e405ae62b47d8762323369f68e3"
+  },
+  {
+    "source": "tests/android-beta.test.js",
+    "destination": "tests/android-beta.test.js",
+    "sha256": "f9f0ca0c2b8305c69f383c3f110ff20c959d8ed43c6a3ff6be23c53ac4f5ecfd"
+  },
+  {
+    "source": "tests/arm-skinning.test.js",
+    "destination": "tests/arm-skinning.test.js",
+    "sha256": "fe04f7d3189ab42bdd6b35d34c2e4e44cc7a9ca44e1bef16552594a28f9dd3ce"
+  },
+  {
+    "source": "tests/character-motion.test.js",
+    "destination": "tests/character-motion.test.js",
+    "sha256": "2983879d13c81d8f98c6660c42aa6dabe9f044f436016f9e34cf09dbbd78eb4e"
+  },
+  {
+    "source": "tests/domain.test.js",
+    "destination": "tests/domain.test.js",
+    "sha256": "c76142f0a8c5408ceb0e3435111d78be60d07d5a07e49a3eda64e5f0fdb4f1c8"
+  },
+  {
+    "source": "tests/feeding-play.test.js",
+    "destination": "tests/feeding-play.test.js",
+    "sha256": "bc1826d21494d047ede15f5f7772c3a59b21b1e676f9c6ed42ea8191477f0937"
+  },
+  {
+    "source": "tests/food-domain.test.js",
+    "destination": "tests/food-domain.test.js",
+    "sha256": "10cbcd2549f5356e3bc808263f18a89e5a5724252e09818661fbd667a68272d7"
+  },
+  {
+    "source": "tests/frame-character.test.js",
+    "destination": "tests/frame-character.test.js",
+    "sha256": "62f8c128f18971b8511b185a9524b85a970057de2298496a9c4a4161ec2b472d"
+  },
+  {
+    "source": "tests/github-pages.test.js",
+    "destination": "tests/github-pages.test.js",
+    "sha256": "69124819a9dd938dcf0e20e2862f3cdad75ef302b9b25678eb8ea5320b6c0293"
+  },
+  {
+    "source": "tests/local-voice.test.js",
+    "destination": "tests/local-voice.test.js",
+    "sha256": "d81e4fa42618be72a0e0ec7ffc2a01a07267d9417cbc0222a567acb83f729f79"
+  },
+  {
+    "source": "tests/ui-layout.test.js",
+    "destination": "tests/ui-layout.test.js",
+    "sha256": "d72d0c247d532582a63306ea83498074db3a54054ec9d22fa24b2febdf0efaf4"
+  },
+  {
+    "source": "vite.config.js",
+    "destination": "vite.config.js",
+    "sha256": "dfec1037e7a1b41caef6268dff048bf7f64d9222ff1cf9e3673802342c4280aa"
+  }
+]
