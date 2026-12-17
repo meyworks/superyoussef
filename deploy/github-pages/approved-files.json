@@ -7,17 +7,17 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": ".gitignore",
-    "sha256": "06c81d9941233dbf07483b95918a5c5c9dece5b11ff4c82006db9537fa4c2188"
+    "sha256": "5732b5de2916d84368637ec774148d09912836970b9e199fd3b5b20e5e5df033"
   },
   {
     "source": "deploy/github-pages/README.public.md",
     "destination": "deploy/github-pages/README.public.md",
-    "sha256": "8116299a4a4f4175459b14cef377658c01ff3c6f0c04711f9357ff25d949813c"
+    "sha256": "2cbc77d1a4cd57d05324adb7c9c9eb2baa17c8ae648c3d8bc3147074ee6ecaff"
   },
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": "deploy/github-pages/repository.gitignore",
-    "sha256": "06c81d9941233dbf07483b95918a5c5c9dece5b11ff4c82006db9537fa4c2188"
+    "sha256": "5732b5de2916d84368637ec774148d09912836970b9e199fd3b5b20e5e5df033"
   },
   {
     "source": "index.html",
@@ -27,12 +27,12 @@
   {
     "source": "package-lock.json",
     "destination": "package-lock.json",
-    "sha256": "2c8740849a280a5dce335c02a3fa6cf6df29dea0969be7773915951dab4ded5f"
+    "sha256": "f04b90034b7bd0e5aa299ea9f95e38e6ca5ffa138c994b639c516c20b7ee87ed"
   },
   {
     "source": "package.json",
     "destination": "package.json",
-    "sha256": "b8f71ca6f11cd5a074e493edae1e31971f307b66abaf297daf354d4a9efe74ea"
+    "sha256": "5f014d2bc3539f4ecf4f3d2787d83176eac3c0e3cab123e8b1e4dc9e1d073c3f"
   },
   {
     "source": "public/assets/adventure/assist.webp",
@@ -238,6 +238,61 @@
     "source": "public/assets/bird-sleep.png",
     "destination": "public/assets/bird-sleep.png",
     "sha256": "2c1f0e1d89a627277e68ba20d08b877611e1ae49d977510a4b739ad5f150bdd2"
+  },
+  {
+    "source": "public/assets/bird/voices/birdDairy.mp3",
+    "destination": "public/assets/bird/voices/birdDairy.mp3",
+    "sha256": "5670f824a71f812276babc2b0acae601063b0e4864d6c3c6348f82f0a50688c9"
+  },
+  {
+    "source": "public/assets/bird/voices/birdFruit.mp3",
+    "destination": "public/assets/bird/voices/birdFruit.mp3",
+    "sha256": "d0c1ad497929369e1b1c11ab7625d7c68f03f4dd0b5821bf871bf26e377b313c"
+  },
+  {
+    "source": "public/assets/bird/voices/birdGrains.mp3",
+    "destination": "public/assets/bird/voices/birdGrains.mp3",
+    "sha256": "7fba6b2638bbfb2b6412e8595486d5e06c83f61d2f83c1633095af4a370a935f"
+  },
+  {
+    "source": "public/assets/bird/voices/birdLow.mp3",
+    "destination": "public/assets/bird/voices/birdLow.mp3",
+    "sha256": "4b916667c9f534ab3913318b9e8895269c522a0d7947d9b8835bda3de72186a1"
+  },
+  {
+    "source": "public/assets/bird/voices/birdProtein.mp3",
+    "destination": "public/assets/bird/voices/birdProtein.mp3",
+    "sha256": "61526fc106d5f86bb8e48ef95872ae57971a8cd2effcf4dcd08c46e44262e4cf"
+  },
+  {
+    "source": "public/assets/bird/voices/birdRecover.mp3",
+    "destination": "public/assets/bird/voices/birdRecover.mp3",
+    "sha256": "e4e8e58fbd3346099c65e3c28b37efd53badfc511fc66fb2199192cda9cb440a"
+  },
+  {
+    "source": "public/assets/bird/voices/birdSuper.mp3",
+    "destination": "public/assets/bird/voices/birdSuper.mp3",
+    "sha256": "11f665afcdc91b05cd43847c8d3c662259b9e4fbe0515e31c91d640b1686714a"
+  },
+  {
+    "source": "public/assets/bird/voices/birdTreat.mp3",
+    "destination": "public/assets/bird/voices/birdTreat.mp3",
+    "sha256": "11549cfa30237baa05a4d0bd4ccb82638a6c32834a1204a457dfce6828474836"
+  },
+  {
+    "source": "public/assets/bird/voices/birdVegetables.mp3",
+    "destination": "public/assets/bird/voices/birdVegetables.mp3",
+    "sha256": "be59c1b7fa1f947e500596f0df6caeae5706fd985f9b34bd35c9accba2688f01"
+  },
+  {
+    "source": "public/assets/bird/voices/birdWater.mp3",
+    "destination": "public/assets/bird/voices/birdWater.mp3",
+    "sha256": "4978656410a1d471f1fcad2cbec9f000d253a53369b8528b8bb6cd3c0926c4b2"
+  },
+  {
+    "source": "public/assets/bird/voices/PROVENANCE.json",
+    "destination": "public/assets/bird/voices/PROVENANCE.json",
+    "sha256": "7a50580b70b1d834a83ce3f682ee83437791097c279f5922c4da93c9024ec504"
   },
   {
     "source": "public/assets/celebrate.wav",
@@ -1017,7 +1072,7 @@
   {
     "source": "deploy/github-pages/README.public.md",
     "destination": "README.md",
-    "sha256": "8116299a4a4f4175459b14cef377658c01ff3c6f0c04711f9357ff25d949813c"
+    "sha256": "2cbc77d1a4cd57d05324adb7c9c9eb2baa17c8ae648c3d8bc3147074ee6ecaff"
   },
   {
     "source": "scripts/branding.mjs",
@@ -1027,7 +1082,7 @@
   {
     "source": "scripts/pages-package.mjs",
     "destination": "scripts/pages-package.mjs",
-    "sha256": "30391770ae6d81cd30717ee3ca2a214d2076d1d7afe9ccc05f042f4dcddc4915"
+    "sha256": "8b44e8c36fb2933150429d4bf4434233361b905277e136b1ba568a4e7926175d"
   },
   {
     "source": "scripts/pwa-plugin.js",
@@ -1052,7 +1107,7 @@
   {
     "source": "src/adventure-scenes.js",
     "destination": "src/adventure-scenes.js",
-    "sha256": "02af58f6894f36fbaf4b9f8cb50c1647ff640e2a2a5a565533228e8210301f8b"
+    "sha256": "322f4a6d1d80b5dfdaea48c336aad490528faa146ad83b40d9d405d71884fa66"
   },
   {
     "source": "src/adventure-story.css",
@@ -1082,7 +1137,22 @@
   {
     "source": "src/backup.js",
     "destination": "src/backup.js",
-    "sha256": "3fe97148cf4ea3e00eb6cd3749e6d13f9bc92979b52bbef77d6b9906663d42ff"
+    "sha256": "d0a5455e578810e57489a9703993011dc16db692ac54e0955cc2c9cabe305a73"
+  },
+  {
+    "source": "src/bird-animation.js",
+    "destination": "src/bird-animation.js",
+    "sha256": "9e0ca1e851e9f573253c75db163c47bd34ee727633c3d6ef7703b4f889cc2d6d"
+  },
+  {
+    "source": "src/bird-mood.js",
+    "destination": "src/bird-mood.js",
+    "sha256": "866891d19a7e052b37b6e9b9ceb28fa59407c6242b8dd7a43e3cdfd4234cb55b"
+  },
+  {
+    "source": "src/bird-motion.js",
+    "destination": "src/bird-motion.js",
+    "sha256": "500f91e6afc9892c895138dfe2262f48584f7af8e3ecab4725d239cf3a139acf"
   },
   {
     "source": "src/character-hit-shapes.json",
@@ -1107,7 +1177,7 @@
   {
     "source": "src/domain.js",
     "destination": "src/domain.js",
-    "sha256": "55d5c7469908234aa093b8370363d18f02c6e7d603c7f622a538b8b9d86e06c5"
+    "sha256": "355961ddc833453ef70e279a11ee5bef25ad7b29e3ca12747dc2cc529bda9b87"
   },
   {
     "source": "src/feeding-layout.js",
@@ -1117,12 +1187,17 @@
   {
     "source": "src/feeding-play.js",
     "destination": "src/feeding-play.js",
-    "sha256": "f63f381728a439fc10417984adef5be30cbe3c6d02e932a4d316f8f5c99fbbf4"
+    "sha256": "da34616c113ccf10f63ef1bb62f3dc39f35c43ca839387b11313a18c40514d43"
   },
   {
     "source": "src/food-domain.js",
     "destination": "src/food-domain.js",
-    "sha256": "b81ff48c3d1660fd4d11314939c44c38c68e2215071aea25854d7ee02dc97ff1"
+    "sha256": "77b3e48eecafe32d16f8f92a9b203b5499337b4685273ddeb145cedbe99239a9"
+  },
+  {
+    "source": "src/food-nutrition.js",
+    "destination": "src/food-nutrition.js",
+    "sha256": "da4ee464f3a255c7e8193e6b3110566024c2b5f2246af345d6ddd2349a3ebd9e"
   },
   {
     "source": "src/food-ui.js",
@@ -1142,7 +1217,7 @@
   {
     "source": "src/frame-pet-renderer.js",
     "destination": "src/frame-pet-renderer.js",
-    "sha256": "c41cbd97a15da3ab8bc6b2959867cef3999c27780c7fed69a89c3b31dfa5f457"
+    "sha256": "a476d94f8a850851c8cc125a7c6376478b69fe7439868eb47417fb799a566fde"
   },
   {
     "source": "src/game.css",
@@ -1157,7 +1232,7 @@
   {
     "source": "src/gameplay-scenes.js",
     "destination": "src/gameplay-scenes.js",
-    "sha256": "31c4bddef2f767f8add522ab159d4be499d071110c787b321311cd35de612013"
+    "sha256": "7389477dca33bf9be1d0de366e8053dd7117336c0a55475e7de2684e3811aec9"
   },
   {
     "source": "src/gameplay.css",
@@ -1197,7 +1272,7 @@
   {
     "source": "src/premium-scenes.js",
     "destination": "src/premium-scenes.js",
-    "sha256": "d270e1d9041f610c31f28458c2d60531d51b59a495fee195b3cade892992a2f2"
+    "sha256": "f01ceffd8bb50fe5df20713fe2c4556bb6f26f841a6b8e3921e3fc6e8bce3cf0"
   },
   {
     "source": "src/premium.css",
@@ -1207,7 +1282,7 @@
   {
     "source": "src/premium.js",
     "destination": "src/premium.js",
-    "sha256": "8cc934e735a62eaaa350501294a8b8c3e6a67949638683a41682c7664da0a1cd"
+    "sha256": "ba8f068f640aa248649f4c789b1c28bf6ea97e733f40a0034daa48d513840c82"
   },
   {
     "source": "src/pwa.js",
@@ -1217,7 +1292,7 @@
   {
     "source": "src/refined-food-station.js",
     "destination": "src/refined-food-station.js",
-    "sha256": "68bbf2809a73cb867fd5a76fc23e277fe966be61d2abdd2f77d91d7f90b4275d"
+    "sha256": "95bc7e37eac8b51a0ba3516444a08953365abc6dad85c311cfd2d1fc24c7aaff"
   },
   {
     "source": "src/refined-food-ui.js",
@@ -1227,7 +1302,7 @@
   {
     "source": "src/refined-tummy-world.js",
     "destination": "src/refined-tummy-world.js",
-    "sha256": "3c495cf55b2672d6653167f7edfab0ce03bcff9c13e25c305761da12e41895c4"
+    "sha256": "1d3d27110529b46f1230d751e39ac3d585bf5a50954f9763170a0f3e650ceb13"
   },
   {
     "source": "src/rig-parts.json",
@@ -1247,7 +1322,7 @@
   {
     "source": "src/skeletal-pet-rig.js",
     "destination": "src/skeletal-pet-rig.js",
-    "sha256": "9d154b83ac69c2e211df4ebd944de70d006345ad105e42f6a25df9dd696fae83"
+    "sha256": "e219427b0cebc413aea859ca15bf2c4850a210a3f3fa1d43df571dcf823193f6"
   },
   {
     "source": "src/startup-recovery.js",
@@ -1282,7 +1357,7 @@
   {
     "source": "src/voice-lines.js",
     "destination": "src/voice-lines.js",
-    "sha256": "1844dd6f1432399ed22db35d6f99b473748197c02efbf695aaa437929a37e56f"
+    "sha256": "096d857186a8e6b5f73c11db0a4645f7b5c5526a7a695beb576be5686d93fd69"
   },
   {
     "source": "tests/adventure-story.test.js",
@@ -1305,6 +1380,16 @@
     "sha256": "fe04f7d3189ab42bdd6b35d34c2e4e44cc7a9ca44e1bef16552594a28f9dd3ce"
   },
   {
+    "source": "tests/bird-mood.test.js",
+    "destination": "tests/bird-mood.test.js",
+    "sha256": "cca3e9150f73ae75d6e5e8aea8b87a0c3e2bac994839df79105fce5c3bd061bd"
+  },
+  {
+    "source": "tests/bird-motion.test.js",
+    "destination": "tests/bird-motion.test.js",
+    "sha256": "5aa7cc69b21084a553e75712c96cfbde3cd4f8f543f60cab092bea1558f36fdf"
+  },
+  {
     "source": "tests/character-motion.test.js",
     "destination": "tests/character-motion.test.js",
     "sha256": "2983879d13c81d8f98c6660c42aa6dabe9f044f436016f9e34cf09dbbd78eb4e"
@@ -1322,7 +1407,7 @@
   {
     "source": "tests/food-domain.test.js",
     "destination": "tests/food-domain.test.js",
-    "sha256": "10cbcd2549f5356e3bc808263f18a89e5a5724252e09818661fbd667a68272d7"
+    "sha256": "735def45498410ec119fc966d1997d1fa29a4e7fcfe34603bc0141396066cc37"
   },
   {
     "source": "tests/frame-character.test.js",
@@ -1337,7 +1422,7 @@
   {
     "source": "tests/local-voice.test.js",
     "destination": "tests/local-voice.test.js",
-    "sha256": "d81e4fa42618be72a0e0ec7ffc2a01a07267d9417cbc0222a567acb83f729f79"
+    "sha256": "b7d7b756c7e17f3c6f09f58557341ff6ef6b318eaebcc8f79fd7c4997f0cfde2"
   },
   {
     "source": "tests/ui-layout.test.js",

@@ -1,0 +1,20 @@
+{
+  "provider": "Microsoft Edge speech; preparation only",
+  "voice": "ar-EG-SalmaNeural",
+  "helper": "edge-tts 7.4.2",
+  "date": "2026-12-17",
+  "inputs": "Generic fictional game lines only. No photos or food records.",
+  "runtime": "Same-origin static MP3, fully precached; no remote speech requests.",
+  "lines": {
+    "birdLow": "أنا محتاج طاقة عشان نلعب يا يوسف!",
+    "birdRecover": "النور بيرجع! يلا نلعب براحتنا يا يوسف!",
+    "birdSuper": "يا يوسف! سحر النهارده جاهز! نطير سوا؟",
+    "birdFruit": "سحر الفاكهة بيلمع يا يوسف!",
+    "birdVegetables": "الدرع الأخضر بيلمع يا يوسف!",
+    "birdProtein": "قوة البطل! نرفرف سوا يا يوسف!",
+    "birdGrains": "طاقة اللعب بتنور يا يوسف!",
+    "birdDairy": "لمعة سحرية جديدة يا يوسف!",
+    "birdWater": "مياه منعشة! فقاقيع سحرية يا يوسف!",
+    "birdTreat": "وصلت الأكلة الخيالية. نلعب سوا يا يوسف؟"
+  }
+}

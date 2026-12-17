@@ -9,6 +9,8 @@
 !/public/assets/adventure/
 !/public/assets/adventure/voices/
 !/public/assets/arm-fix/
+!/public/assets/bird/
+!/public/assets/bird/voices/
 !/public/assets/frame-character/
 !/public/assets/gameplay/
 !/public/assets/gameplay/foods/
@@ -71,6 +73,17 @@
 !/public/assets/bird-happy.png
 !/public/assets/bird-idle.png
 !/public/assets/bird-sleep.png
+!/public/assets/bird/voices/PROVENANCE.json
+!/public/assets/bird/voices/birdDairy.mp3
+!/public/assets/bird/voices/birdFruit.mp3
+!/public/assets/bird/voices/birdGrains.mp3
+!/public/assets/bird/voices/birdLow.mp3
+!/public/assets/bird/voices/birdProtein.mp3
+!/public/assets/bird/voices/birdRecover.mp3
+!/public/assets/bird/voices/birdSuper.mp3
+!/public/assets/bird/voices/birdTreat.mp3
+!/public/assets/bird/voices/birdVegetables.mp3
+!/public/assets/bird/voices/birdWater.mp3
 !/public/assets/celebrate.wav
 !/public/assets/chirp.wav
 !/public/assets/frame-character/whole-000.webp
@@ -239,6 +252,9 @@
 !/src/adventure.css
 !/src/arm-skinning.js
 !/src/backup.js
+!/src/bird-animation.js
+!/src/bird-mood.js
+!/src/bird-motion.js
 !/src/character-hit-shapes.json
 !/src/character-motion.js
 !/src/continuous-arm-model.json
@@ -247,6 +263,7 @@
 !/src/feeding-layout.js
 !/src/feeding-play.js
 !/src/food-domain.js
+!/src/food-nutrition.js
 !/src/food-ui.js
 !/src/frame-character-manifest.json
 !/src/frame-character-timeline.js
@@ -283,6 +300,8 @@
 !/tests/adventure.test.js
 !/tests/android-beta.test.js
 !/tests/arm-skinning.test.js
+!/tests/bird-mood.test.js
+!/tests/bird-motion.test.js
 !/tests/character-motion.test.js
 !/tests/domain.test.js
 !/tests/feeding-play.test.js

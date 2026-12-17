@@ -1,3 +1,5 @@
+import {foodMagic} from './bird-animation.js';
+import {feedingReaction} from './bird-mood.js';
 import {loadFoodAssets} from './scene-assets.js';
 import {tummyZones} from './ui-layout.js';
 import Phaser from 'phaser';
@@ -31,15 +33,15 @@ export class RefinedTummyWorld extends TummyWorld{
  reactBird(){
   const types=['chirp','curious','laugh','dance'],type=types[this.reactionIndex++%types.length];this.reaction={type,until:this.time.now+1600};this.reactingUntil=this.time.now+1600;
   const words={chirp:'أهلًا يا يوسف!',curious:'يا ترى إيه اللي على الرف؟',laugh:'ها ها! العصفور بيضحك!',dance:'يلا نرقص مع العصفور!'};
-  this.message(words[type]);this.app.effect(type==='dance'?'boing':'chirp');this.app.voice.play({chirp:'birdHello',curious:'birdCurious',laugh:'birdLaugh',dance:'birdDance'}[type]);
-  this.spark(this.bird.x,this.bird.y-35,5);
+  const state=this.app.birdState();this.message(state.state==='low-energy'?'نرتاح شوية ونلعب سوا يا يوسف':words[type]);this.app.effect(state.state==='low-energy'?'rest':type==='dance'?'boing':'chirp');this.app.birdVoice(state.state==='low-energy'?'birdLow':state.state==='super'?'birdSuper':{chirp:'birdHello',curious:'birdCurious',laugh:'birdLaugh',dance:'birdDance'}[type]);
+  if(!['low-energy','recovering'].includes(this.app.birdState().state))this.spark(this.bird.x,this.bird.y-35,5);
  }
  spark(x,y,count=5){if(this.app.save.settings.reducedMotion)return;for(let i=0;i<count;i++){const p=this.add.image(x,y,'v2-star').setDisplaySize(6,6).setDepth(25);this.tweens.add({targets:p,x:x+Math.cos(i/count*Math.PI*2)*25,y:y+Math.sin(i/count*Math.PI*2)*25-10,alpha:0,duration:550,onComplete:()=>p.destroy()});}}
- interactFood(node){
+ interactFood(node,{silent=false}={}){
   if(!node?.image.scene)return;
-  const name=this.app.save.catalog.find(f=>f.id===node.entry.foodId).nameAr;this.message(`العصفور بيلعب مع ${name}!`);this.app.effect('chirp');this.app.voice.play('birdCurious');this.reactingUntil=this.time.now+2000;
-  this.spark(node.x,node.y,5);
-  if(this.app.save.settings.reducedMotion||birdMood(this.app.save)==='sleepy')return;
+  const name=this.app.save.catalog.find(f=>f.id===node.entry.foodId).nameAr;if(!silent){this.message(`العصفور بيلعب مع ${name}!`);this.app.effect(this.app.birdState().state==='low-energy'?'rest':'chirp');}this.reactingUntil=this.time.now+2000;
+  if(!silent)this.showFoodReaction(node.entry,node.x,node.y);
+  if(this.app.save.settings.reducedMotion||birdMood(this.app.save)==='sleepy'||this.app.birdState().state==='low-energy')return;
   this.tweens.killTweensOf(this.bird);this.interaction={entryId:node.entry.id,phase:'flying',until:this.time.now+1900};
   this.tweens.add({targets:this.bird,x:Math.min(this.scale.width*.7,node.x-67),y:node.y+40,scaleX:this.home.scale*.84,scaleY:this.home.scale*.84,duration:500,ease:'Sine.inOut',onComplete:()=>{
    if(!this.interaction)return;this.interaction.phase='peck';this.time.delayedCall(650,()=>this.returnHome());
@@ -69,10 +71,10 @@ export class RefinedTummyWorld extends TummyWorld{
    this.app.saveNow();this.arrivalBusy=false;document.getElementById('shell').dataset.foodArrival='settled';
    if(current.confirmedArrivalIds?.length){this.time.delayedCall(150,()=>this.arrival());return;}
    const discovered=(current.pendingDiscoveryGroups||[]).filter(g=>powers(this.app.save).groups.includes(g));current.pendingDiscoveryGroups=[];
-   if(discovered.length){this.message(`يوسف اكتشف ${discovered.map(g=>powerNames[g]).join(' و ')}!`);this.app.voice.play('power');this.celebratingUntil=this.time.now+2000;this.spark(this.scale.width*.6,this.scale.height*.35,8);}
-   else this.message('وصل الأكل الخيالي! يلا نلعب مع العصفور.');
-   const day=dayKey(new Date(),this.app.save.settings.timezone);if(current.pendingCelebrationDay===day&&current.bonusDay!==day&&powers(this.app.save).celebrate){current.bonusDay=day;this.app.effect('celebrate');this.app.voice.play('celebrate');}
-   this.app.saveNow();if(lastNode&&!this.app.save.settings.reducedMotion)this.time.delayedCall(160,()=>this.interactFood(this.nodes.find(n=>n.entry.id===lastNode.entry.id)||lastNode));
+   if(discovered.length){this.message(`يوسف اكتشف ${discovered.map(g=>powerNames[g]).join(' و ')}!`);if(this.app.birdState().state==='super')this.app.birdVoice('birdSuper');this.celebratingUntil=this.time.now+2000;this.spark(this.scale.width*.6,this.scale.height*.35,8);}
+   else {const state=this.app.birdState();this.message(state.state==='low-energy'?'العصفور بيرتاح شوية. نلعب سوا يا يوسف!':state.state==='recovering'?'النور بيرجع والعيون بتصحصح!':state.source==='play'?'وصل الأكل الخيالي! يلا نلعب.':'سجل النهارده محفوظ. يلا نلعب!');}
+   const day=dayKey(new Date(),this.app.save.settings.timezone);if(current.pendingCelebrationDay===day&&current.bonusDay!==day&&powers(this.app.save).celebrate){current.bonusDay=day;this.app.effect('celebrate');this.app.birdVoice('birdSuper');}
+   this.app.saveNow();if(lastNode&&!this.app.save.settings.reducedMotion)this.time.delayedCall(160,()=>this.interactFood(this.nodes.find(n=>n.entry.id===lastNode.entry.id)||lastNode,{silent:true}));
   };
   queue.forEach((entry,i)=>{const node=this.nodes.find(n=>n.entry.id===entry.id);if(!node){complete(entry);return;}
    this.currentArrivals.add(entry.id);node.image.alpha=0;lastNode=node;
@@ -80,23 +82,23 @@ export class RefinedTummyWorld extends TummyWorld{
     document.getElementById('shell').dataset.foodArrival='arriving';
     const food=this.add.image(this.scale.width*.58,this.scale.height*.24,`food-${entry.foodId}`).setDisplaySize(46,46).setDepth(15),motion={t:0};
     const duration=this.app.save.settings.reducedMotion?120:700;
-    this.tweens.add({targets:motion,t:1,duration,ease:'Sine.inOut',onUpdate:()=>{if(this.app.save.settings.reducedMotion){food.setPosition(node.x,node.y);food.alpha=motion.t;return;}food.setPosition(Phaser.Math.Interpolation.Bezier([this.scale.width*.58,this.scale.width*.43,node.x],motion.t),Phaser.Math.Interpolation.Bezier([this.scale.height*.24,node.y-25,node.y],motion.t));},onComplete:()=>{food.destroy();const current=this.nodes.find(n=>n.entry.id===entry.id);if(current?.image.scene)current.image.alpha=1;this.spark(node.x,node.y,4);complete(entry);}});
+    this.tweens.add({targets:motion,t:1,duration,ease:'Sine.inOut',onUpdate:()=>{if(this.app.save.settings.reducedMotion){food.setPosition(node.x,node.y);food.alpha=motion.t;return;}food.setPosition(Phaser.Math.Interpolation.Bezier([this.scale.width*.58,this.scale.width*.43,node.x],motion.t),Phaser.Math.Interpolation.Bezier([this.scale.height*.24,node.y-25,node.y],motion.t));},onComplete:()=>{food.destroy();const current=this.nodes.find(n=>n.entry.id===entry.id);if(current?.image.scene)current.image.alpha=1;this.showFoodReaction(entry,node.x,node.y);complete(entry);}});
    });
   });
  }
+ showFoodReaction(entry,x,y){
+  const source=entry.kind==='recorded'?'recorded':'play',save=this.app.save;
+  const before=source==='play'?{...save,foodExperience:{...save.foodExperience,playEntries:(save.foodExperience?.playEntries||[]).filter(e=>e.id!==entry.id)}}:{...save,diaryEntries:save.diaryEntries.filter(e=>e.id!==entry.id)};
+  foodMagic(this,feedingReaction(before,entry.foodId,{source}),x,y);
+ }
  update(time){
-  const calm=this.app.save.settings.reducedMotion,baseMood=birdMood(this.app.save,{reacting:time<this.reactingUntil,celebrating:time<this.celebratingUntil}),sleeping=baseMood==='sleepy';
-  const reaction=this.reaction&&time<this.reaction.until?this.reaction.type:null,peck=this.interaction?.phase==='peck',flying=this.interaction&&!peck;
+  const calm=this.app.save.settings.reducedMotion,daily=this.app.birdState(),sleeping=birdMood(this.app.save)==='sleepy';
+  const reaction=this.reaction&&time<this.reaction.until?this.reaction.type:null,peck=this.interaction?.phase==='peck',flying=!!this.interaction&&!peck;
   if(sleeping&&this.interaction){this.tweens.killTweensOf(this.bird);this.bird.setPosition(this.home.x,this.home.y).setScale(this.home.scale);this.interaction=null;}
-  const mood=sleeping?'sleepy':peck?'pecking':flying?'flying':reaction||baseMood;this.app.emitState('tummyBird',mood);
-  this.sleep.visible=sleeping;for(const part of[this.body,this.head,this.leftWing,this.rightWing])part.visible=!sleeping;
-  if(time>this.nextBlink){this.blinkUntil=time+160;this.nextBlink=time+2800;}
-  this.head.setTexture(time<this.blinkUntil||peck&&Math.sin(time*.018)>0||reaction==='laugh'&&Math.sin(time*.016)>0?'rig-bird-head-blink':'rig-bird-head-idle');
-  const lively=!!this.interaction||!!reaction||baseMood==='happy'||baseMood==='celebrating';
-  this.leftWing.angle=calm?0:-8+Math.sin(time*(lively?.015:.003))*(lively?30:5);this.rightWing.angle=-this.leftWing.angle;
-  this.head.angle=calm?0:peck?12+Math.sin(time*.02)*9:reaction==='curious'?Math.sin(time*.003)*9:Math.sin(time*.002)*(lively?3:1);
-  if(!this.interaction){this.bird.setPosition(this.home.x+(calm?0:reaction==='dance'?Math.sin(time*.016)*7:0),this.home.y+(calm||sleeping?0:Math.sin(time*(reaction==='dance'?.017:.0025))*(reaction==='dance'?3:2))).setScale(this.home.scale);}
-  this.syncTargets();this.bird.angle=calm||sleeping?0:flying?-4:reaction==='laugh'?Math.sin(time*.014)*2:0;
+  const pose=this.birdAnimator.update(time,daily,{touch:!!reaction,resting:sleeping,flying,reaction,peck});
+  this.app.emitState('tummyBird',daily.state);
+  if(!this.interaction)this.bird.setPosition(this.home.x+pose.x*this.home.scale,this.home.y+pose.y*this.home.scale).setScale(this.home.scale);
+  this.bird.angle=calm||sleeping?0:flying?-4:0;this.syncTargets();
   let expired=false;
   for(const n of this.nodes){const p=digestionFraction(this.app.save,n.entry);if(p>=1){expired=true;continue;}n.image.setAlpha(this.currentArrivals.has(n.entry.id)?0:1-p*.85).setDisplaySize(50*(1-p*.3),50*(1-p*.3));n.image.y=n.y+(calm?0:Math.sin(time*.002+n.slot)*2-(p>.8?(p-.8)*35:0));}
   if(expired)this.refreshHistory();

@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 const root=resolve(fileURLToPath(new URL('..',import.meta.url))),folder=resolve(root,'deploy/github-pages');
 const hash=b=>createHash('sha256').update(b).digest('hex');
-export async function walk(dir){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=resolve(dir,e.name);if(e.isSymbolicLink())throw Error('Symlink forbidden: '+p);if(e.isDirectory())files.push(...await walk(p));else if(e.isFile())files.push(p);else throw Error('Unsupported file');}return files;}
+export async function walk(dir,{skipGit=false}={}){const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=resolve(dir,e.name);if(e.isSymbolicLink())throw Error('Symlink forbidden: '+p);if(skipGit&&e.name==='.git'&&e.isDirectory())continue;if(e.isDirectory())files.push(...await walk(p));else if(e.isFile())files.push(p);else throw Error('Unsupported file');}return files;}
 export async function audit(){
  const approved=JSON.parse(await readFile(resolve(folder,'approved-files.json'),'utf8'));
  const inventory=[];
@@ -31,7 +31,7 @@ export async function audit(){
 export async function prepare(){
  const report=await audit(),out=resolve(folder,'repository');await mkdir(out,{recursive:true});if((await lstat(out)).isSymbolicLink())throw Error('Unsafe export directory');
  const expected=new Set([...report.repositoryInventory.map(f=>f.destination),'deploy/github-pages/approved-files.json']);
- for(const p of await walk(out))if(!expected.has(relative(out,p).split(sep).join('/')))throw Error('Unexpected export file; inspect manually: '+p);
+ for(const p of await walk(out,{skipGit:true}))if(!expected.has(relative(out,p).split(sep).join('/')))throw Error('Unexpected export file; inspect manually: '+p);
  for(const f of report.repositoryInventory){const target=resolve(out,f.destination);await mkdir(resolve(target,'..'),{recursive:true});await copyFile(resolve(root,f.source),target);}
  await copyFile(resolve(folder,'approved-files.json'),resolve(out,'deploy/github-pages/approved-files.json'));
  await writeFile(resolve(folder,'PUBLICATION_AUDIT.json'),JSON.stringify(report,null,2)+'\n');

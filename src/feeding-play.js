@@ -1,3 +1,4 @@
+import {selectBirdSource} from './bird-mood.js';
 import {localId} from './ids.js';
 import {dayKey,powers} from './domain.js';
 import {allowedFood,beginFood,confirmFood,todayEntries,digestionFraction} from './food-domain.js';
@@ -8,7 +9,7 @@ export function playFeeds(save,now=new Date()){
 export function recordPlayFeed(save,foodId,now=new Date()){
  if(!allowedFood(save,foodId))throw Error('Food excluded');
  const experience=save.foodExperience||={},entry={id:`play-${localId()}`,foodId,timestamp:now.toISOString(),date:dayKey(now,save.settings.timezone),kind:'play',confirmedEntryId:null};
- experience.playEntries=[...(Array.isArray(experience.playEntries)?experience.playEntries:[]),entry];experience.lastPlayId=entry.id;save.foodExperience=experience;return entry;
+ experience.playEntries=[...(Array.isArray(experience.playEntries)?experience.playEntries:[]),entry];experience.lastPlayId=entry.id;save.foodExperience=experience;selectBirdSource(save,'play',now);return entry;
 }
 export function reviewCandidates(save,now=new Date()){
  const linked=new Set(save.diaryEntries.map(e=>e.id));

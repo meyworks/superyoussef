@@ -1,3 +1,4 @@
+import {BirdAnimator} from './bird-animation.js';
 import Phaser from 'phaser';
 import {FramePetRenderer} from './frame-pet-renderer.js';
 import {visibleFoods,digestionFraction,birdMood,newPowersForEntry,powerNames,todayEntries} from './food-domain.js';
@@ -81,7 +82,7 @@ export class TummyWorld extends Phaser.Scene{
   this.bird=this.add.container().setDepth(6);
   this.leftWing=this.add.image(-59,12,'v2-wing-left').setOrigin(.85,.65).setDisplaySize(98,108);this.rightWing=this.add.image(59,12,'v2-wing-right').setOrigin(.15,.65).setDisplaySize(98,108);
   this.body=this.add.image(0,0,'rig-bird-body-idle').setDisplaySize(180,198);this.head=this.add.image(0,20,'rig-bird-head-idle').setOrigin(.5,.61).setDisplaySize(180,198);this.sleep=this.add.image(0,0,'v2-bird-sleep').setDisplaySize(190,130).setVisible(false);
-  this.bird.add([this.leftWing,this.rightWing,this.body,this.head,this.sleep]);this.nextBlink=this.time.now+2400;
+  this.bird.add([this.leftWing,this.rightWing,this.body,this.head,this.sleep]);this.birdAnimator=new BirdAnimator(this,{root:this.bird,left:this.leftWing,right:this.rightWing,body:this.body,head:this.head,sleep:this.sleep});this.nextBlink=this.time.now+2400;
   this.layout();this.scale.on('resize',this.layout,this);this.app.sceneReady(this.scene.key);
   this.time.delayedCall(300,()=>this.arrival());
   const button=document.getElementById('tummy-bird-tap');if(button)button.onclick=()=>this.reactBird();

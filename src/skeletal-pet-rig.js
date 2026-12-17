@@ -1,3 +1,4 @@
+import {BirdAnimator} from './bird-animation.js';
 import Phaser from 'phaser';
 import parts from './rig-parts.json';
 import {sampleMotion,solveTwoBone,actionDurations} from './character-motion.js';
@@ -40,6 +41,7 @@ export class LayeredPetRig {
   this.birdHead=scene.add.image(0,0,'rig-bird-head-idle').setOrigin(.5,.61).setDisplaySize(200,220);this.birdHeadPivot.add(this.birdHead);
   this.sleepingBird=scene.add.image(0,0,'v2-bird-sleep').setDisplaySize(182,124).setVisible(false);
   this.bird.add([this.leftWing,this.rightWing,this.birdBody,this.birdHeadPivot,this.sleepingBird]);
+  this.birdAnimator=new BirdAnimator(scene,{root:this.bird,left:this.leftWing,right:this.rightWing,body:this.birdBody,head:this.birdHead,sleep:this.sleepingBird});
   this.ring=scene.add.image(0,0,'v2-portal').setDepth(8.4);
   this.maskGraphics=scene.make.graphics({add:false});this.birdMask=this.maskGraphics.createGeometryMask();this.bird.setMask(this.birdMask);
   this.sparks=[];for(let i=0;i<5;i++){const s=scene.add.image(0,0,'v2-star').setDisplaySize(12,12);this.portal.add(s);this.sparks.push(s);}
@@ -67,7 +69,7 @@ export class LayeredPetRig {
   this.action=type;this.actionStart=this.scene.time.now;
   this.scene.app.effect(type==='rest'?'rest':type==='laugh'?'laugh':'boing');this.scene.app.voice.play(type==='rest'?'sleep':'celebrate');return true;
  }
- birdReact(){this.birdActionUntil=this.scene.time.now+1600;this.scene.app.effect('chirp');}
+ birdReact(){this.birdActionUntil=this.scene.time.now+1600;const state=this.scene.app.birdState();this.scene.app.effect(state.state==='low-energy'?'rest':'chirp');this.scene.app.birdVoice(state.state==='low-energy'?'birdLow':'birdHello');}
  setBirdTexture(key){const sleep=key==='sleep';this.sleepingBird.visible=sleep;this.birdBody.visible=!sleep;this.birdHeadPivot.visible=!sleep;if(!sleep)this.birdHead.setTexture(`rig-bird-head-${key==='blink'?'blink':'idle'}`).setDisplaySize(200,220);}
  attachBird(){this.birdOut=false;this.resting=false;this.bird.setDepth(8.2).setMask(this.birdMask);this.setBirdTexture('idle');}
  setLighting(value){this.scene.tweens.add({targets:this,lightAmount:value,duration:this.scene.app.save.settings.reducedMotion?0:500});}
@@ -112,14 +114,10 @@ export class LayeredPetRig {
   this.mouthExpression.setTexture(`rig-mouth-${mouthKey}`).setAlpha(mouthAlpha);
   this.mouthExpression.y=this.action==='laugh'&&!calm?Math.sin(t*17)*1.2:0;
   const reacting=time<this.birdActionUntil;
-  this.leftWing.visible=!this.resting;this.rightWing.visible=!this.resting;
-  this.leftWing.angle=-10+(calm?0:Math.sin(t*(reacting?13:2.8))*(reacting?33:5));this.rightWing.angle=10-(calm?0:Math.sin(t*(reacting?13:2.8))*(reacting?33:5));
-  this.birdHeadPivot.angle=calm?0:Math.sin(t*(reacting?6:1.5))*(reacting?4:1.3);
-  if(time>this.nextBirdBlink&&!this.resting){this.birdBlinkUntil=time+180;this.nextBirdBlink=time+2700+Math.random()*2400;}
-  if(!this.resting)this.setBirdTexture(time<this.birdBlinkUntil?'blink':'idle');
+  this.birdHeadPivot.visible=true;this.birdHeadPivot.angle=0;const birdPose=this.birdAnimator.update(time,this.scene.app.birdState(),{touch:reacting,resting:this.resting&&!this.scene.birdTransfer,flying:!!this.scene.birdTransfer});
   const m=this.portal.getWorldTransformMatrix(),scale=Math.hypot(m.a,m.b);
   this.ring.setPosition(m.tx,m.ty).setDisplaySize(360*scale,360*scale).setRotation(Math.atan2(m.b,m.a));
-  if(!this.birdOut)this.bird.setPosition(m.tx,m.ty+scale*(calm?4:4+Math.sin(t*2.8)*2)).setScale(scale).setAngle(calm?0:Math.sin(t*(reacting?7:1.1))*(reacting?2:0.3));
+  if(!this.birdOut)this.bird.setPosition(m.tx+birdPose.x*scale,m.ty+scale*(4+birdPose.y)).setScale(scale).setAngle(0);
   this.maskGraphics.clear().fillStyle(0xffffff).fillCircle(m.tx,m.ty,129*scale);
   this.sparks.forEach((s,i)=>{const a=i*Math.PI*.4+(calm?0:t*.2);s.setPosition(Math.cos(a)*151,Math.sin(a)*151);s.alpha=calm?.6:.55+Math.sin(t*2+i)*.15;});
   this.scene.app.positionTarget('bird-tap',{x:m.tx-180*scale,y:m.ty-180*scale,width:360*scale,height:360*scale});

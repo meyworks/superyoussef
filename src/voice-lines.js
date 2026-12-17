@@ -1,5 +1,15 @@
 // Drop licensed/original local recordings here and set file; no remote speech service.
 export const voiceLines = {
+ birdLow:{text:"أنا محتاج طاقة عشان نلعب يا يوسف!",file:'bird/voices/birdLow.mp3'},
+ birdRecover:{text:"النور بيرجع! يلا نلعب براحتنا يا يوسف!",file:'bird/voices/birdRecover.mp3'},
+ birdSuper:{text:"يا يوسف! سحر النهارده جاهز! نطير سوا؟",file:'bird/voices/birdSuper.mp3'},
+ birdFruit:{text:"سحر الفاكهة بيلمع يا يوسف!",file:'bird/voices/birdFruit.mp3'},
+ birdVegetables:{text:"الدرع الأخضر بيلمع يا يوسف!",file:'bird/voices/birdVegetables.mp3'},
+ birdProtein:{text:"قوة البطل! نرفرف سوا يا يوسف!",file:'bird/voices/birdProtein.mp3'},
+ birdGrains:{text:"طاقة اللعب بتنور يا يوسف!",file:'bird/voices/birdGrains.mp3'},
+ birdDairy:{text:"لمعة سحرية جديدة يا يوسف!",file:'bird/voices/birdDairy.mp3'},
+ birdWater:{text:"مياه منعشة! فقاقيع سحرية يا يوسف!",file:'bird/voices/birdWater.mp3'},
+ birdTreat:{text:"وصلت الأكلة الخيالية. نلعب سوا يا يوسف؟",file:'bird/voices/birdTreat.mp3'},
  storyWelcome:{text:'سامع يا يوسف؟ صاحبنا الصغير ورا النهر. يلا نسأل أصحابه ونساعده!',file:'adventure/voices/storyWelcome.mp3'},
  storyFriend:{text:'أهلًا يا يوسف! صاحبنا ورا النهر. سلّم عليّا ونروح سوا!',file:'adventure/voices/storyFriend.mp3'},
  storyHello:{text:'أهلًا يا صاحبنا! يلا نلعب سوا!',file:'adventure/voices/storyHello.mp3'},

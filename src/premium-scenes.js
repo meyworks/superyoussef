@@ -68,7 +68,7 @@ class LivingRoom extends Phaser.Scene {
   this.bind('hero:tap',()=>this.reactHero());
   this.bind('hero:face',()=>this.reactHero('laugh'));
   this.bind('hero:wave',()=>this.reactHero('wave'));this.bind('hero:dance',()=>this.reactHero('dance'));
-  this.bind('bird:tap',()=>{if(this.rig.birdOut)this.toggleNest();else{this.rig.birdReact();this.app.emitState('bird','happy');this.sparkles(this.layoutData.tummy.x,this.layoutData.tummy.y,5);}});
+  this.bind('bird:tap',()=>{if(this.rig.birdOut)this.toggleNest();else{this.rig.birdReact();this.app.emitState('bird',this.app.birdState().state);if(this.app.birdState().state!=='low-energy')this.sparkles(this.layoutData.tummy.x,this.layoutData.tummy.y,5);}});
   this.bind('gaze',({x,y})=>this.rig.lookAt(x,y));
   this.bind('hud:ready',()=>{this.syncTargets();if(this.playing)this.updateHint(`نجوم اللعب: ${this.caught} / 5`);});
   this.bind('pose:change',()=>this.reactHero(this.app.save.equippedItems.includes('pose-cheer')?'celebrate':'laugh'));

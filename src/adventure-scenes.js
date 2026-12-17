@@ -1,3 +1,4 @@
+import {BirdAnimator} from './bird-animation.js';
 import {roomZones} from './ui-layout.js';
 import Phaser from 'phaser';
 import {powers,groups} from './domain.js';
@@ -8,8 +9,8 @@ export function loadAdventure(scene){const base=import.meta.env.BASE_URL;for(con
 function cover(scene,key){const im=scene.add.image(scene.scale.width/2,scene.scale.height/2,key),src=im.texture.getSourceImage(),s=Math.max(scene.scale.width/src.width,scene.scale.height/src.height);return im.setDisplaySize(src.width*s,src.height*s);}
 function sparkle(scene,x,y,n=8){if(scene.app.save.settings.reducedMotion)return;for(let i=0;i<n;i++){const p=scene.add.image(x,y,'v2-star').setDisplaySize(6,6).setDepth(40);scene.tweens.add({targets:p,x:x+Math.cos(i/n*6.28)*40,y:y+Math.sin(i/n*6.28)*35,alpha:0,duration:650,onComplete:()=>p.destroy()});}}
 class BirdCompanion{
- constructor(scene){this.scene=scene;this.root=scene.add.container().setDepth(21);this.left=scene.add.image(-55,10,'v2-wing-left').setDisplaySize(95,105).setOrigin(.85,.65);this.right=scene.add.image(55,10,'v2-wing-right').setDisplaySize(95,105).setOrigin(.15,.65);this.body=scene.add.image(0,0,'rig-bird-body-idle').setDisplaySize(180,198);this.head=scene.add.image(0,20,'rig-bird-head-idle').setOrigin(.5,.61).setDisplaySize(180,198);this.root.add([this.left,this.right,this.body,this.head]);}
- update(time,x,y,scale,calm){this.root.setPosition(x,y+(calm?0:Math.sin(time*.004)*3)).setScale(scale);this.left.angle=calm?0:-12+Math.sin(time*.021)*30;this.right.angle=-this.left.angle;this.head.setTexture(time%3500<150?'rig-bird-head-blink':'rig-bird-head-idle');this.head.angle=calm?0:Math.sin(time*.002)*3;}
+ constructor(scene){this.scene=scene;this.root=scene.add.container().setDepth(21);this.left=scene.add.image(-55,10,'v2-wing-left').setDisplaySize(95,105).setOrigin(.85,.65);this.right=scene.add.image(55,10,'v2-wing-right').setDisplaySize(95,105).setOrigin(.15,.65);this.body=scene.add.image(0,0,'rig-bird-body-idle').setDisplaySize(180,198);this.head=scene.add.image(0,20,'rig-bird-head-idle').setOrigin(.5,.61).setDisplaySize(180,198);this.sleep=scene.add.image(0,28,'v2-bird-sleep').setDisplaySize(190,130).setVisible(false);this.root.add([this.left,this.right,this.body,this.head,this.sleep]);this.animator=new BirdAnimator(scene,{root:this.root,left:this.left,right:this.right,body:this.body,head:this.head,sleep:this.sleep});}
+ update(time,x,y,scale,calm){const pose=this.animator.update(time,this.scene.app.birdState(),{flying:true,calm});this.root.setPosition(x+(calm?0:pose.x*scale),y+(calm?0:pose.y*scale)).setScale(scale);}
 }
 export class NightPortal extends Phaser.Scene{
  constructor(){super('Portal');}

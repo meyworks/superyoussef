@@ -1,3 +1,4 @@
+import {birdDailyState,activeBirdSource} from './bird-mood.js';
 import {createPWA,APP_VERSION} from './pwa.js';
 import {MobileBetaUI} from './mobile-beta-ui.js';
 import Phaser from 'phaser';
@@ -37,10 +38,15 @@ const panelURL=new URL(art('dialog'),document.baseURI).href;
 shell.style.setProperty('--food-button',`url("${new URL(asset('gameplay/ui/button.webp'),document.baseURI).href}")`);
 shell.style.setProperty('--game-panel',`url("${panelURL}")`);overlay.style.setProperty('--game-panel',`url("${panelURL}")`);
 let screen='Home',priorFocus=null,noticeTimer,transitionPromise=null,modalOnClose=null,foodUI,adventureUI;
-function saveNow(){if(!saveAllowed)return false;try{persist(save);return true;}catch{toast('الحفظ مش متاح دلوقتي.');return false;}}
+let birdCache=null;
+function saveNow(){birdCache=null;if(!saveAllowed)return false;try{persist(save);return true;}catch{toast('الحفظ مش متاح دلوقتي.');return false;}}
 function toast(text){const node=document.getElementById('notice');node.textContent=text;node.style.display='block';clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>node.style.display='none',2600);}
 function effect(name){if(save.settings.audio&&game.cache.audio.exists(name))game.sound.play(name,{volume:.3});}
 const voice=new LocalVoice(()=>save.settings,asset);
+let lastBirdLine='',lastBirdLineAt=0;
+function birdState(){const now=new Date(),source=activeBirdSource(save,now),tick=Math.floor(now.getTime()/250);if(!birdCache||birdCache.tick!==tick||birdCache.source!==source)birdCache={tick,source,value:birdDailyState(save,{source,now})};return birdCache.value;}
+function birdVoice(key){const now=performance.now(),gap=key==='birdLow'?45000:4000;if(lastBirdLine===key&&now-lastBirdLineAt<gap)return;lastBirdLine=key;lastBirdLineAt=now;voice.play(key);}
+
 function emit(name,value){game.events.emit(name,value);}
 function closeModal(){if(overlay.hidden)return;const done=modalOnClose,focusId=priorFocus?.id;modalOnClose=null;overlay.hidden=true;overlay.replaceChildren();shell.dataset.modal='false';emit('modal',false);const active=game.scene.getScene(screen);if(active?.input)active.input.enabled=true;if(foodUI)foodUI.parentSession=false;done?.();renderHUD();hud.inert=true;setTimeout(()=>{if(overlay.hidden&&!transitionPromise){hud.inert=false;if(focusId)document.getElementById(focusId)?.focus();}},160);if(screen==='TummyWorld')active?.arrival?.();}
 function modal(title,body,setup,parent=false,onClose){
@@ -116,7 +122,7 @@ function renderHUD(){
  bind('object-lamp',()=>{save.roomLayout.night=!save.roomLayout.night;saveNow();emit('lamp:change');effect('tap');});
  emit('hud:ready');
 }
-const app={get save(){return save;},adoptRestoredSave(value){save=value;saveAllowed=true;},asset,effect,voice,saveNow,inventory,positionTarget,geometry,navigate,modal,closeModal,toast,preview,refreshHUD:renderHUD,getScene(key){return game.scene.getScene(key);},sceneReady(key){document.getElementById('scene-loading').hidden=true;if(!overlay.hidden){const scene=game.scene.getScene(key);if(scene.input)scene.input.enabled=false;scene.setPaused?.(true);}emit('scene:ready',key);},poseGeometry(value){shell.dataset.rig=JSON.stringify(value);},hint(text){const node=document.getElementById('interaction-hint');if(node)node.textContent=text;},emitState(key,state){shell.dataset[`${key}State`]=state;},get screen(){return screen;}};
+const app={get save(){return save;},adoptRestoredSave(value){save=value;saveAllowed=true;birdCache=null;},asset,effect,voice,birdState,birdVoice,saveNow,inventory,positionTarget,geometry,navigate,modal,closeModal,toast,preview,refreshHUD:renderHUD,getScene(key){return game.scene.getScene(key);},sceneReady(key){document.getElementById('scene-loading').hidden=true;if(!overlay.hidden){const scene=game.scene.getScene(key);if(scene.input)scene.input.enabled=false;scene.setPaused?.(true);}emit('scene:ready',key);},poseGeometry(value){shell.dataset.rig=JSON.stringify(value);},hint(text){const node=document.getElementById('interaction-hint');if(node)node.textContent=text;},emitState(key,state){shell.dataset[`${key}State`]=state;},get screen(){return screen;}};
 foodUI=new RefinedFoodInterface(app,hud,shell,image);app.food=foodUI;betaUI=new MobileBetaUI(app,pwa);
 adventureUI=new AdventureInterface(app,hud,shell,image);
 app.setAudio=enabled=>{save.settings.audio=enabled;game.sound.mute=!enabled;if(!enabled)voice.stop();saveNow();};

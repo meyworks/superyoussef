@@ -1,3 +1,4 @@
+import {feedingReaction} from './bird-mood.js';
 import {loadFoodAssets} from './scene-assets.js';
 import Phaser from 'phaser';
 import {FoodStation} from './gameplay-scenes.js';
@@ -68,6 +69,7 @@ export class RefinedFoodStation extends FoodStation{
  stage(name,text){super.stage(name,text);document.getElementById('hud').setAttribute('aria-busy',String(name!=='complete'));for(const b of document.querySelectorAll('#hud button')){if(name!=='complete'){if(!('busyPrevious' in b.dataset))b.dataset.busyPrevious=String(b.disabled);b.disabled=true;}else if('busyPrevious' in b.dataset){b.disabled=b.dataset.busyPrevious==='true';delete b.dataset.busyPrevious;}}}
  async feed(entry,drop){
   const node=drop?.node||this.foodSprites.find(n=>n.food.id===entry.foodId);if(!node?.sprite?.scene)return false;
+  const reaction=feedingReaction(this.app.save,entry.foodId,{source:'play'});
   this.feeding=true;this.syncTargets();const calm=this.app.save.settings.reducedMotion,food=drop?.sprite||node.sprite;
   food.setDepth(30).setDisplaySize(60,60);node.base.alpha=0;
   const from={x:food.x,y:food.y};this.setMouth('open');this.stage('approach','يوسف جاهز!');this.app.voice.play('foodPlay');
@@ -82,7 +84,7 @@ export class RefinedFoodStation extends FoodStation{
   const tummy=()=>{const m=this.rig.portal.getWorldTransformMatrix();return{x:m.tx,y:m.ty};};
   if(!calm)this.time.addEvent({delay:120,repeat:4,callback:()=>{if(food.scene)this.spark(food.x,food.y,2);}});
   if(!await this.travel(food,()=>this.mouthPoint(),tummy,calm?130:750,calm?0:9))return false;
-  food.destroy();const t=tummy();this.spark(t.x,t.y,6);this.setMouth('rest');this.rig.birdReact();this.app.effect('chirp');this.stage('bird','العصفور فرحان باللعب');
+  food.destroy();const t=tummy();this.spark(t.x,t.y,6);this.setMouth('rest');this.rig.birdReact(reaction);this.stage('bird',reaction.nextDaily.state==='low-energy'?'العصفور بيرتاح شوية':reaction.nextDaily.state==='recovering'?'النور بيرجع للعصفور':'العصفور بيلعب معاك');
   if(!await this.pause(calm?100:650))return false;
   this.feeding=false;this.stage('complete','يلا عالم العصفور!');return true;
  }
