@@ -1,0 +1,23 @@
+.parent-panel .daily-history,.parent-panel .history-replace{min-width:0}
+.parent-panel .daily-history-list{display:grid;gap:16px;margin:12px 0}
+.parent-panel .history-entry{padding:12px;border:1px solid #a9bfd8;border-radius:12px;background:#f7fbff;min-width:0}
+.parent-panel .history-food{display:flex;align-items:center;gap:12px;min-width:0;margin-bottom:12px}
+.parent-panel .history-food>img{width:56px;height:56px;object-fit:contain;flex:0 0 56px}
+.parent-panel .history-food>div{min-width:0;flex:1}
+.parent-panel .history-food h2{font-size:17px;line-height:1.5;margin:0 0 4px;overflow-wrap:anywhere}
+.parent-panel .history-food time{display:block;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.parent-panel .history-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.parent-panel .history-actions button,.parent-panel [data-modal-footer]{min-height:56px;margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.parent-panel button.history-danger{background:#fff1ee;color:#8a251d;border:2px solid #ba5145}
+.parent-panel button.history-danger:active{background:#fbd2cb}
+.parent-panel:has(.daily-history) .dialog-footer,.parent-panel:has(.history-confirm) .dialog-footer,.parent-panel:has(.history-replace) .dialog-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.parent-panel:has(.daily-history) .dialog-footer>button:only-child{grid-column:1/-1}
+.parent-panel #history-message,.parent-panel #history-selection{min-height:24px;line-height:1.6;overflow-wrap:anywhere}
+.parent-panel .history-food-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.parent-panel .history-food-choice{min-width:0;min-height:104px;padding:8px 4px;margin:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:2px solid #b7c9de;border-radius:10px;background:#f7fbff;color:#173b62;font-size:12px}
+.parent-panel .history-food-choice img{width:48px;height:48px;object-fit:contain}
+.parent-panel .history-food-choice[aria-checked=true]{border-color:#235bb0;background:#dcecff;box-shadow:inset 0 0 0 1px #235bb0}
+.parent-panel .history-food-choice[hidden]{display:none!important}
+.parent-panel .history-details label{display:grid;grid-template-columns:1fr;gap:8px}
+.parent-panel #history-time,.parent-panel #history-note,.parent-panel #history-food-search{min-height:56px;width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:360px){.parent-panel .history-food-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.parent-panel .history-entry{padding:10px}}

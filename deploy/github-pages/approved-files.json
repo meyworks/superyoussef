@@ -7,7 +7,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": ".gitignore",
-    "sha256": "5732b5de2916d84368637ec774148d09912836970b9e199fd3b5b20e5e5df033"
+    "sha256": "c042cd32a54a05ec3bc2581aa628de7dd8571d9e77bc7f6c0439b498a0846f14"
   },
   {
     "source": "deploy/github-pages/README.public.md",
@@ -17,7 +17,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": "deploy/github-pages/repository.gitignore",
-    "sha256": "5732b5de2916d84368637ec774148d09912836970b9e199fd3b5b20e5e5df033"
+    "sha256": "c042cd32a54a05ec3bc2581aa628de7dd8571d9e77bc7f6c0439b498a0846f14"
   },
   {
     "source": "index.html",
@@ -27,12 +27,12 @@
   {
     "source": "package-lock.json",
     "destination": "package-lock.json",
-    "sha256": "f04b90034b7bd0e5aa299ea9f95e38e6ca5ffa138c994b639c516c20b7ee87ed"
+    "sha256": "ff80c91f0728f1f9d3d4f280205d770462cb09c5a6e6060f842cfd7a8a605d85"
   },
   {
     "source": "package.json",
     "destination": "package.json",
-    "sha256": "5f014d2bc3539f4ecf4f3d2787d83176eac3c0e3cab123e8b1e4dc9e1d073c3f"
+    "sha256": "daf63266887b2b6af5034be9cfcd54a5384bcf9a8672ea1f61f466e3ae99e88d"
   },
   {
     "source": "public/assets/adventure/assist.webp",
@@ -1137,7 +1137,7 @@
   {
     "source": "src/backup.js",
     "destination": "src/backup.js",
-    "sha256": "d0a5455e578810e57489a9703993011dc16db692ac54e0955cc2c9cabe305a73"
+    "sha256": "d5c92feda66b6762791885a7497554c979f8063c8228ae8c84d895d7ff42c4e1"
   },
   {
     "source": "src/bird-animation.js",
@@ -1175,6 +1175,11 @@
     "sha256": "a0619f329a095663693187113cd0ad5454b345a0f934d2a9dc648ec30d819527"
   },
   {
+    "source": "src/daily-food-history-ui.js",
+    "destination": "src/daily-food-history-ui.js",
+    "sha256": "99bcc8032d6c6c2428cc1e1c3f72abb0f392c1877d3cac7974e157ceebb44403"
+  },
+  {
     "source": "src/domain.js",
     "destination": "src/domain.js",
     "sha256": "355961ddc833453ef70e279a11ee5bef25ad7b29e3ca12747dc2cc529bda9b87"
@@ -1187,12 +1192,22 @@
   {
     "source": "src/feeding-play.js",
     "destination": "src/feeding-play.js",
-    "sha256": "da34616c113ccf10f63ef1bb62f3dc39f35c43ca839387b11313a18c40514d43"
+    "sha256": "25ec5d3b7288b33d28ae8f98004ddc89569ed7f4995232dec01272287b447ee8"
   },
   {
     "source": "src/food-domain.js",
     "destination": "src/food-domain.js",
-    "sha256": "77b3e48eecafe32d16f8f92a9b203b5499337b4685273ddeb145cedbe99239a9"
+    "sha256": "1e4ccbefe6f669b3d08c6045b7da8f1e06261e7f74ae539779d74162cb3a7b66"
+  },
+  {
+    "source": "src/food-history.css",
+    "destination": "src/food-history.css",
+    "sha256": "f5de060f02494f60471516086279724e121895d4c3376538ff542eedaf1a9b20"
+  },
+  {
+    "source": "src/food-history.js",
+    "destination": "src/food-history.js",
+    "sha256": "45fc3dd759e524f963e30d38597350c158a82cb32f0e4086b62bb79bb60d3c2f"
   },
   {
     "source": "src/food-nutrition.js",
@@ -1282,7 +1297,7 @@
   {
     "source": "src/premium.js",
     "destination": "src/premium.js",
-    "sha256": "ba8f068f640aa248649f4c789b1c28bf6ea97e733f40a0034daa48d513840c82"
+    "sha256": "882dbc2b2135ce54445188abe1173ee938bdaf56cf3d2bdcf079ede5c35d6dd2"
   },
   {
     "source": "src/pwa.js",
@@ -1297,12 +1312,12 @@
   {
     "source": "src/refined-food-ui.js",
     "destination": "src/refined-food-ui.js",
-    "sha256": "acaee924ac0d0ed8bc115ee000726dcf7449475690a13837b509e58b548c1b57"
+    "sha256": "82f056d033f78f8627f109ef389e0d153a2f694fa8c290119ffc06f3607a62f4"
   },
   {
     "source": "src/refined-tummy-world.js",
     "destination": "src/refined-tummy-world.js",
-    "sha256": "1d3d27110529b46f1230d751e39ac3d585bf5a50954f9763170a0f3e650ceb13"
+    "sha256": "470818da57a8f0f1857d4b1aaf8da65781aa33dc8a4333cec5875f196efb64ef"
   },
   {
     "source": "src/rig-parts.json",
@@ -1408,6 +1423,11 @@
     "source": "tests/food-domain.test.js",
     "destination": "tests/food-domain.test.js",
     "sha256": "735def45498410ec119fc966d1997d1fa29a4e7fcfe34603bc0141396066cc37"
+  },
+  {
+    "source": "tests/food-history.test.js",
+    "destination": "tests/food-history.test.js",
+    "sha256": "bc86e4b3567ba9e34b9aacd6a8d159c44231de940ccd112f07e4da75c4d2d541"
   },
   {
     "source": "tests/frame-character.test.js",

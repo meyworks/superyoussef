@@ -4,7 +4,7 @@ import {loadFoodAssets} from './scene-assets.js';
 import {tummyZones} from './ui-layout.js';
 import Phaser from 'phaser';
 import {TummyWorld} from './gameplay-scenes.js';
-import {tummyObjects,playFeeds} from './feeding-play.js';
+import {tummyObjects,playFeeds,linkedRealEntry} from './feeding-play.js';
 import {digestionFraction,birdMood,powerNames,todayEntries} from './food-domain.js';
 import {powers,dayKey} from './domain.js';
 
@@ -58,7 +58,7 @@ export class RefinedTummyWorld extends TummyWorld{
   experience.confirmedArrivalIds=(experience.confirmedArrivalIds||[]).filter(id=>real.some(e=>e.id===id));
   const realQueue=[...new Set([...(experience.confirmedArrivalIds||[]),...(experience.lastEntryId&&experience.arrivalSeen!==experience.lastEntryId?[experience.lastEntryId]:[])])];
   for(const id of realQueue){const entry=real.find(e=>e.id===id);if(entry)queue.push({...entry,kind:'recorded'});}
-  for(const play of playFeeds(this.app.save)){if(!seen.has(play.id)){if(real.some(e=>e.id===play.confirmedEntryId))seen.add(play.id);else queue.push(play);}}
+  for(const play of playFeeds(this.app.save)){if(!seen.has(play.id)){if(linkedRealEntry(this.app.save,play))seen.add(play.id);else queue.push(play);}}
   if(!queue.length)return;
   this.arrivalBusy=true;let remaining=queue.length,lastNode=null;
   const complete=entry=>{
@@ -87,7 +87,7 @@ export class RefinedTummyWorld extends TummyWorld{
   });
  }
  showFoodReaction(entry,x,y){
-  const source=entry.kind==='recorded'?'recorded':'play',save=this.app.save;
+  const source=entry.kind==='recorded'?'recorded':'play',save=this.app.save;if(source==='recorded'&&!save.diaryEntries.some(e=>e.confirmed&&e.id===entry.id&&e.foodId===entry.foodId))return;
   const before=source==='play'?{...save,foodExperience:{...save.foodExperience,playEntries:(save.foodExperience?.playEntries||[]).filter(e=>e.id!==entry.id)}}:{...save,diaryEntries:save.diaryEntries.filter(e=>e.id!==entry.id)};
   foodMagic(this,feedingReaction(before,entry.foodId,{source}),x,y);
  }

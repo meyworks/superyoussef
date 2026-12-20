@@ -311,3 +311,7 @@
 !/tests/local-voice.test.js
 !/tests/ui-layout.test.js
 !/vite.config.js
+!/src/daily-food-history-ui.js
+!/src/food-history.js
+!/src/food-history.css
+!/tests/food-history.test.js
