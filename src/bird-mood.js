@@ -14,8 +14,10 @@ export function selectBirdSource(save,source,now=new Date()){
  const experience=save.foodExperience||={};experience.birdSource=source==='play'?'play':'recorded';experience.birdSourceDay=dayKey(now,save.settings.timezone);
 }
 export function activeBirdSource(save,now=new Date()){
- return save.foodExperience?.birdSourceDay===dayKey(now,save.settings.timezone)&&save.foodExperience.birdSource==='play'?'play':'recorded';
+ // Legacy pretend records stay in backups, but normal gameplay now uses actual records.
+ return 'recorded';
 }
+export function foodFeeling(food){return foodGroups(food).length?'happy':food?.category==='treat'||food?.category==='drink'?'unenthusiastic':'curious';}
 export function birdDailyState(save,{source='recorded',now=new Date()}={}){
  const day=dayKey(now,save.settings.timezone),entries=(source==='play'?(save.foodExperience?.playEntries||[]):save.diaryEntries.filter(e=>e.confirmed)).filter(e=>e.date===day);
  const foods=new Map(save.catalog.map(f=>[f.id,f])),distinct=new Set();let hasTreat=false,recoveryAt=null;
@@ -24,8 +26,9 @@ export function birdDailyState(save,{source='recorded',now=new Date()}={}){
  for(const {entry}of ordered){const food=foods.get(entry.foodId),tags=foodGroups(food);if(tags.length&&distinct.size===0&&hasTreat)recoveryAt=Date.parse(entry.timestamp);for(const tag of tags)distinct.add(tag);if(isTreatOrSoftDrink(food))hasTreat=true;}
  const target=[3,4,5,6].includes(save.settings.target)?save.settings.target:4,count=distinct.size;
  const recoveryProgress=recoveryAt===null?1:Math.max(0,Math.min(1,(now.getTime()-recoveryAt)/RECOVERY_MS));
- const state=count>=target?BIRD_STATES.SUPER:count&&recoveryAt!==null&&recoveryProgress<1?BIRD_STATES.RECOVERING:count?BIRD_STATES.HAPPY:hasTreat?BIRD_STATES.LOW:BIRD_STATES.NEUTRAL;
- return {state,source,day,groups:[...distinct],variety:count,target,hasTreat,hydrated:distinct.has('water'),recoveryAt,recoveryProgress,readiness:Math.round(count/6*100)};
+ const healthy=entries.filter(e=>foodFeeling(foods.get(e.foodId))==='happy').length,lessNutritious=entries.filter(e=>foodFeeling(foods.get(e.foodId))==='unenthusiastic').length;
+ const state=healthy>lessNutritious?(count>=target?BIRD_STATES.SUPER:BIRD_STATES.HAPPY):lessNutritious>healthy?BIRD_STATES.LOW:BIRD_STATES.NEUTRAL;
+ return {state,source,day,groups:[...distinct],variety:count,target,hasTreat,healthy,lessNutritious,balance:healthy-lessNutritious,hydrated:distinct.has('water'),recoveryAt,recoveryProgress,readiness:Math.round(count/6*100)};
 }
 export function feedingReaction(save,foodId,{source='play',now=new Date()}={}){
  const food=save.catalog.find(f=>f.id===foodId),tags=foodGroups(food);

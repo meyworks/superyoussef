@@ -69,12 +69,12 @@ export class RefinedFoodStation extends FoodStation{
  stage(name,text){super.stage(name,text);document.getElementById('hud').setAttribute('aria-busy',String(name!=='complete'));for(const b of document.querySelectorAll('#hud button')){if(name!=='complete'){if(!('busyPrevious' in b.dataset))b.dataset.busyPrevious=String(b.disabled);b.disabled=true;}else if('busyPrevious' in b.dataset){b.disabled=b.dataset.busyPrevious==='true';delete b.dataset.busyPrevious;}}}
  async feed(entry,drop){
   const node=drop?.node||this.foodSprites.find(n=>n.food.id===entry.foodId);if(!node?.sprite?.scene)return false;
-  const reaction=feedingReaction(this.app.save,entry.foodId,{source:'play'});
+  const reaction=feedingReaction(this.app.save,entry.foodId,{source:'recorded'});
   this.feeding=true;this.syncTargets();const calm=this.app.save.settings.reducedMotion,food=drop?.sprite||node.sprite;
   food.setDepth(30).setDisplaySize(60,60);node.base.alpha=0;
   const from={x:food.x,y:food.y};this.setMouth('open');this.stage('approach','يوسف جاهز!');this.app.voice.play('foodPlay');
   if(!await this.travel(food,()=>from,()=>this.mouthPoint(),calm?100:drop?.moved?270:600,calm?0:24))return false;
-  this.stage('bite','لقمة خيالية');this.app.effect('tap');
+  this.stage('bite','لقمة يوسف');this.app.effect('tap');
   food.setCrop(0,0,food.frame.realWidth*.58,food.frame.realHeight);food.setDisplaySize(44,44);
   if(!await this.pause(calm?90:230))return false;
   food.visible=false;food.setCrop();this.stage('chew','نلعب مع يوسف');this.setMouth('chew');this.chewStarted=this.time.now;

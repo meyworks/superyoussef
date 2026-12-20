@@ -1,10 +1,10 @@
 const mix=(a,b,t)=>a+(b-a)*t;
 // Pose only: the mood is supplied by the daily-history engine, never inferred here.
-export function birdPose(daily,time,{calm=false,touch=false,resting=false,flying=false,reaction=null,peck=false}={}){
+export function birdPose(daily,time,{calm=false,touch=false,resting=false,flying=false,reaction=null,peck=false,instant=null,lookDirection=0}={}){
  const phase=time/1000,state=daily.state,low=state==='low-energy',recover=state==='recovering',happy=state==='happy',superBird=state==='super';
  const recovery=recover?daily.recoveryProgress:low?0:1,active=happy||superBird;
- const amplitude=superBird?35:flying&&!low?29:happy?23:recover?mix(2,20,recovery):low?1.5:4;
- const speed=superBird?18:flying&&!low?15:happy?11:recover?mix(1.4,9,recovery):low?1.1:2.8;
+ const amplitude=flying?29:superBird?35:happy?23:recover?mix(2,20,recovery):low?1.5:4;
+ const speed=flying?15:superBird?18:happy?11:recover?mix(1.4,9,recovery):low?1.1:2.8;
  const droop=low?-56:recover?mix(-56,-9,recovery):-9;
  const yawn=low&&phase%8.5<1.4;
  const sleep=resting?1:flying?0:low?(calm||phase%8.5>1.5&&phase%8.5<5.2?1:0):0;
@@ -26,5 +26,14 @@ export function birdPose(daily,time,{calm=false,touch=false,resting=false,flying
   if(reaction==='laugh'){pose.blink=Math.sin(phase*16)>0;pose.headAngle=Math.sin(phase*14)*3;}
   if(peck){pose.headAngle=12+Math.sin(phase*20)*9;pose.blink=Math.sin(phase*18)>0;}
  }
+ // A short food expression is visual only; it cannot mutate the daily state.
+ if(instant){
+  const w=Math.max(0,Math.min(1,instant.weight??1)),happyFood=instant.feeling==='happy',quiet=instant.feeling==='unenthusiastic';
+  const wing=happyFood?-6+(calm?0:Math.sin(phase*18)*35):quiet?-58+(calm?0:Math.sin(phase*2)*2):-10;
+  const target={sleep:0,wing,headAngle:(quiet?8:happyFood?-3:4)+lookDirection*4,headY:quiet?29:18,glow:happyFood?.4:quiet?.07:.15};
+  for(const key of Object.keys(target))pose[key]=mix(pose[key],target[key],w);
+  if(w>.5){pose.blink=quiet?phase%3.2<1.8:happyFood?phase%2.8<.12:pose.blink;pose.stars=false;}
+ }
+ pose.headAngle+=lookDirection*3;
  return pose;
 }

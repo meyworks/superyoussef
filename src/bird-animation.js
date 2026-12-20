@@ -18,7 +18,7 @@ export class BirdAnimator{
   this.left.setAlpha(awake);this.right.setAlpha(awake);this.body.setAlpha(awake);this.head.setAlpha(awake);this.sleep.setAlpha(p.sleep);
   for(const node of[this.left,this.right,this.body,this.head])node.visible=awake>.005;this.sleep.visible=p.sleep>.005;
   this.left.angle=p.wing;this.right.angle=-p.wing;this.head.angle=p.headAngle;this.head.y=this.headBaseY+p.headY-20;
-  this.head.setTexture(pose.blink?'rig-bird-head-blink':'rig-bird-head-idle');
+  this.head.setTexture(pose.blink?(this.headKeys?.blink||'rig-bird-head-blink'):(this.headKeys?.idle||'rig-bird-head-idle'));
   this.body.setDisplaySize(this.bodySize.w,this.bodySize.h*pose.bodyScale);this.sleep.y=28;this.sleep.setDisplaySize(190,130*pose.bodyScale);
   this.aura.setTint(daily.state==='super'?0xffdf83:daily.hydrated?0x91e8ff:0xc1b4ff).setAlpha(p.glow).setVisible(!options.resting);
   this.stars.forEach((star,i)=>{star.visible=pose.stars&&!options.resting;const a=calm?i*Math.PI/2:time*.0017+i*2.1;star.setPosition(Math.cos(a)*104,Math.sin(a)*93-12).setAlpha(calm?.8:.65+Math.sin(a)*.25);});
@@ -28,11 +28,11 @@ export class BirdAnimator{
  }
 }
 
-export function foodMagic(scene,reaction,x,y){
+export function foodMagic(scene,reaction,x,y,{instant=false}={}){
  const app=scene.app,effect=reaction.effect;
  const low=reaction.nextDaily?.state==='low-energy',recover=reaction.nextDaily?.state==='recovering';
- const voice=low&&reaction.daily.state!=='low-energy'?'birdLow':recover&&reaction.daily.state!=='recovering'?'birdRecover':effect?.voice||'birdTreat';
- app.birdVoice?.(voice);app.effect(low?'rest':effect?.sound||'tap');
+ const voice=instant?(effect?.voice||'foodCalm'):low&&reaction.daily.state!=='low-energy'?'birdLow':recover&&reaction.daily.state!=='recovering'?'birdRecover':effect?.voice||'birdTreat';
+ app.birdVoice?.(voice);app.effect(instant?(effect?.sound||'rest'):low?'rest':effect?.sound||'tap');
  // Recovery is an introduction, not a replacement for that food's own voice.
  // A navigation/mute/new utterance cancels the hand-off by replacing current.
  if(voice==='birdRecover'&&effect){const audio=app.voice?.current;audio?.addEventListener?.('ended',()=>{if(app.voice.current===audio)app.birdVoice?.(effect.voice);},{once:true});}

@@ -1,104 +1,59 @@
 import Phaser from 'phaser';
-
-export class PetRig {
- constructor(scene){
-  this.scene=scene;this.action='idle';this.actionStart=0;this.gaze={x:0,y:0};this.target={x:0,y:0};this.birdActionUntil=0;
-  this.root=scene.add.container(0,0).setDepth(8);
-  this.cape=scene.add.container(-640,-1045);this.root.add(this.cape);
-  const texture=scene.textures.get('v2-cape'), source=texture.getSourceImage();
-  this.bands=[];
-  for(let i=0;i<16;i++){
-   const y=Math.floor(i*source.height/16),height=Math.min(source.height-y,Math.ceil(source.height/16)+2);
-   const key=`cape-band-${i}`;
-   if(!texture.has(key))texture.add(key,0,0,y,source.width,height);
-   const part=scene.add.image(0,i*980/16,'v2-cape',key).setOrigin(0).setDisplaySize(1000,height/source.height*980);
-   this.cape.add(part);this.bands.push(part);
-  }
-  this.breath=scene.add.container(0,0);this.root.add(this.breath);
-  this.body=scene.add.image(-512,-1536,'v2-hero-body').setOrigin(0);this.breath.add(this.body);
-  this.headPivot=scene.add.container(-34.5,-1021);this.breath.add(this.headPivot);
-  this.headBaseKey=scene.app.save.equippedItems.includes('pose-cheer')?'v2-head-cheer':'v2-head-idle';
-  this.head=scene.add.image(0,0,this.headBaseKey).setOrigin(.5,1).setDisplaySize(545,515);
-  this.expression=scene.add.image(0,0,'v2-head-laugh').setOrigin(.5,1).setAlpha(0);
-  if(scene.game.renderer.type===Phaser.WEBGL)this.head.setPipeline('PetGaze');
-  this.headPivot.add([this.head,this.expression]);
-  this.portal=scene.add.container(55,-722);this.breath.add(this.portal);
-  this.chamber=scene.add.image(0,0,'magic-glow').setDisplaySize(260,260).setTint(0xc17dff).setAlpha(.7);
-  this.ring=scene.add.image(0,0,'v2-portal').setDisplaySize(280,280);
-  this.portal.add(this.chamber);
-  this.bird=scene.add.container(0,10);
-  this.leftWing=scene.add.image(-56,15,'v2-wing-left').setOrigin(.85,.65).setDisplaySize(83,88).setAngle(-18);
-  this.rightWing=scene.add.image(56,15,'v2-wing-right').setOrigin(.15,.65).setDisplaySize(83,88).setAngle(18);
-  this.birdBody=scene.add.image(0,8,'v2-bird-idle').setDisplaySize(156,172);
-  this.bird.add([this.leftWing,this.rightWing,this.birdBody]);
-  this.portal.add([this.bird,this.ring]);
-  this.maskGraphics=scene.make.graphics({add:false});this.bird.setMask(this.maskGraphics.createGeometryMask());
-  this.sparks=[];
-  for(let i=0;i<5;i++){const star=scene.add.image(0,0,'v2-star').setDisplaySize(13,13);this.portal.add(star);this.sparks.push(star);}
-  this.nextBlink=2100;this.nextBirdBlink=3300;
+import {petRegion} from './pet-gesture.js';
+const FEATHERS={blue:null,teal:[.32,1,.82],violet:[.86,.42,1]},EYES={blue:null,green:[.35,1,.45],amber:[1,.69,.18]},CAPES={red:null,teal:[.18,.9,.8],violet:[.7,.25,1]};
+// All masks and mesh regions derive from the SAME approved native-resolution artwork.
+// No newly generated anatomical parts or per-frame PNG switching are needed.
+function texture(scene,key,image,paint){if(scene.textures.exists(key))return key;const c=document.createElement('canvas');c.width=image.width;c.height=image.height;const x=c.getContext('2d');x.drawImage(image,0,0);paint?.(x,c);scene.textures.addCanvas(key,c);return key;}
+function tintPixels(ctx,c,appearance){const im=ctx.getImageData(0,0,c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const x=(i/4)%c.width,y=Math.floor(i/4/c.width),r=d[i],g=d[i+1],b=d[i+2],blue=b>r*1.15&&b>g*.9;let color;
+ const iris=((x/c.width-.61)/.065)**2+((y/c.height-.37)/.065)**2<1||((x/c.width-.865)/.048)**2+((y/c.height-.337)/.06)**2<1;
+ if(blue&&!iris&&appearance.feathers!=='blue')color=FEATHERS[appearance.feathers];
+ if(blue&&iris&&appearance.eyes!=='blue')color=EYES[appearance.eyes];
+ if(r>g*1.5&&r>b*1.2&&y>c.height*.55&&appearance.cape!=='red')color=CAPES[appearance.cape];
+ if(appearance.goggles==='silver'&&y<c.height*.33&&r>160&&g>90&&b<120)color=[.9,.94,1];
+ if(color){const l=Math.max(r,g,b);d[i]=l*color[0];d[i+1]=l*color[1];d[i+2]=l*color[2];}}
+ ctx.putImageData(im,0,0);
+}
+export class PetRig{
+ constructor(scene){this.scene=scene;this.root=scene.bird;this.animator=scene.birdAnimator;this.gaze={x:0,y:0};this.look='';
+  this.tail=scene.add.image(-60,57,'v2-wing-left').setDisplaySize(48,60).setAngle(-42);this.root.addAt(this.tail,0);
+  this.feet=[scene.add.image(7,91,'rig-bird-body-idle'),scene.add.image(53,91,'rig-bird-body-idle')];this.root.add(this.feet);
+  this.hat=scene.add.image(0,0,'pet-hat').setDisplaySize(125,67);this.glasses=scene.add.image(0,0,'pet-glasses').setDisplaySize(92,39);this.root.add([this.hat,this.glasses]);
+  this.root.bringToTop(this.hat);this.root.bringToTop(this.glasses);this.cachedLooks=scene.textures.petLookCache||[];
+  scene.head.setOrigin(.56,.56).setX(10.8);this.animator.headBaseY=11.88;
  }
- layout(layout){this.layoutData=layout;this.root.setPosition(layout.x,layout.baseline).setScale(layout.scale);}
- lookAt(x,y){const l=this.layoutData;if(!l)return;this.target.x=Phaser.Math.Clamp((x-l.x)/(l.w*.35),-1,1);this.target.y=Phaser.Math.Clamp((y-(l.top+l.height*.19))/(l.h*.35),-1,1);}
- expressionTo(key,hold=900){
-  const scene=this.scene;scene.tweens.killTweensOf(this.expression);
-  this.expression.setTexture(`v2-head-${key}`).setDisplaySize(545,515);
-  scene.tweens.add({targets:this.expression,alpha:1,duration:key==='blink'?65:130,ease:'Sine.inOut',onComplete:()=>{
-   scene.time.delayedCall(hold,()=>scene.tweens.add({targets:this.expression,alpha:0,duration:key==='blink'?95:210,ease:'Sine.inOut'}));
-  }});
- }
- react(type='jump'){
-  if(this.action!=='idle')return false;
-  this.action=type;this.actionStart=this.scene.time.now;
-  this.expressionTo(type==='rest'?'blink':type==='laugh'?'laugh':'cheer',type==='rest'?1500:900);
-  this.scene.app.effect(type==='rest'?'rest':type==='laugh'?'laugh':'boing');
-  this.scene.app.voice.play(type==='rest'?'sleep':'celebrate');
-  return true;
- }
- birdReact(){this.birdActionUntil=this.scene.time.now+1400;this.scene.app.effect('chirp');}
- setBirdTexture(key){this.birdBody.setTexture(`v2-bird-${key}`).setDisplaySize(key==='sleep'?182:156,key==='sleep'?124:172);}
- update(time,delta){
-  if(!this.layoutData)return;
-  const calm=this.scene.app.save.settings.reducedMotion;
-  const t=time/1000, l=this.layoutData;
-  const preferred=this.scene.app.save.equippedItems.includes('pose-cheer')?'v2-head-cheer':'v2-head-idle';
-  if(preferred!==this.headBaseKey){this.headBaseKey=preferred;this.head.setTexture(preferred).setDisplaySize(545,515);}
-  this.gaze.x=Phaser.Math.Linear(this.gaze.x,this.target.x,.075);this.gaze.y=Phaser.Math.Linear(this.gaze.y,this.target.y,.075);
-  if(this.head.pipeline?.name==='PetGaze')this.head.pipeline.set2f('uGaze',calm?0:this.gaze.x,calm?0:this.gaze.y);
-  const breathe=calm?0:Math.sin(t*2.1);
-  this.breath.setScale(1+breathe*.003,1+breathe*.0045);
-  this.headPivot.setAngle(calm?0:this.gaze.x*1.1+Math.sin(t*.8)*.3);
-  for(let i=0;i<this.bands.length;i++){
-   const amount=calm?0:Math.sin(t*2.4-i*.25)*i*.85;
-   this.bands[i].x=amount;this.bands[i].scaleX=(1000/this.scene.textures.get('v2-cape').getSourceImage().width)*(1+(calm?0:Math.sin(t*2.4-i*.2)*.0015*i));
+ apply(appearance){
+  const signature=JSON.stringify(appearance);if(this.look===signature)return;this.look=signature;this.appearance=appearance;const scene=this.scene,code=Object.values(appearance).join('-');
+  for(const state of ['idle','blink']){const original=scene.textures.get('rig-bird-body-idle').getSourceImage(),headSource=scene.textures.get('rig-bird-head-'+state).getSourceImage();texture(scene,`pet-full-${code}-${state}`,original,(x,c)=>{x.drawImage(headSource,0,0);tintPixels(x,c,appearance);});
+   const colored=scene.textures.get(`pet-full-${code}-${state}`).getSourceImage(),w=colored.width,h=colored.height;
+   texture(scene,`pet-head-${code}-${state}`,colored,x=>{x.globalCompositeOperation='destination-in';x.drawImage(headSource,0,0);x.globalCompositeOperation='source-over';});
+   texture(scene,`pet-body-${code}-${state}`,colored,x=>{x.globalCompositeOperation='destination-in';x.drawImage(original,0,0);x.globalCompositeOperation='source-over';x.clearRect(w*.39,h*.87,w*.57,h*.13);});
+   for(const[i,box]of [[.39,.87,.27,.13],[.66,.87,.3,.13]].entries())texture(scene,`pet-foot-${code}-${i}`,colored,(x,c)=>{const tmp=document.createElement('canvas');tmp.width=w*box[2];tmp.height=h*box[3];tmp.getContext('2d').drawImage(colored,w*box[0],h*box[1],tmp.width,tmp.height,0,0,tmp.width,tmp.height);c.width=tmp.width;c.height=tmp.height;x.drawImage(tmp,0,0);});
   }
-  let jump=0,sx=1,sy=1,angle=0;
-  if(this.action!=='idle'){
-   const p=(time-this.actionStart)/1450;
-   if(p>=1){this.action='idle';this.scene.app.emitState('hero','idle');}
-   else if(!calm){
-    if(this.action==='jump'||this.action==='celebrate'){
-     if(p<.15){sx=1+Math.sin(p/.15*Math.PI)*.035;sy=1-Math.sin(p/.15*Math.PI)*.045;}
-     else if(p<.74){jump=-Math.sin((p-.15)/.59*Math.PI)*l.height*.035;angle=Math.sin((p-.15)/.59*Math.PI)*-1.5;}
-     else{const settle=Math.sin((p-.74)/.26*Math.PI);sx=1+settle*.025;sy=1-settle*.02;}
-    }else if(this.action==='laugh'){angle=Math.sin(p*30)*.65;sy=1+Math.sin(p*30)*.006;this.headPivot.angle+=Math.sin(p*30)*1.3;}
-    else if(this.action==='rest'){sy=1-.016*Math.sin(p*Math.PI);angle=1.5*Math.sin(p*Math.PI);}
-   }
-  }
-  this.root.setPosition(l.x,l.baseline+jump).setScale(l.scale*sx,l.scale*sy).setAngle(angle);
-  const reacting=time<this.birdActionUntil;
-  this.leftWing.visible=!this.resting;this.rightWing.visible=!this.resting;
-  if(!this.birdOut)this.bird.y=10+(calm?0:Math.sin(t*(reacting?12:3))* (reacting?6:2));
-  this.leftWing.angle=-12+(calm?0:Math.sin(t*(reacting?17:3.2))*(reacting?31:6));
-  this.rightWing.angle=12-(calm?0:Math.sin(t*(reacting?17:3.2))*(reacting?31:6));
-  if(!this.birdOut)this.bird.setScale(1+(calm?0:Math.sin(t*3)*.014));
-  if(time>this.nextBlink && this.action==='idle'){
-   this.expressionTo('blink',75);this.nextBlink=time+3400+Math.random()*2100;
-  }
-  if(time>this.nextBirdBlink){this.setBirdTexture(this.resting?'sleep':'blink');this.scene.time.delayedCall(145,()=>{if(!this.resting)this.setBirdTexture('idle');});this.nextBirdBlink=time+3200+Math.random()*2000;}
-  this.sparks.forEach((star,i)=>{const a=i*Math.PI*.4+(calm?0:t*.25);star.setPosition(Math.cos(a)*111,Math.sin(a)*111);star.alpha=calm?.7:.48+.25*Math.sin(t*2+i);});
-  const m=this.portal.getWorldTransformMatrix();this.maskGraphics.clear().fillStyle(0xffffff).fillCircle(m.tx,m.ty,100*l.scale*sx);
-  this.scene.app.positionTarget('bird-tap',{x:m.tx-140*l.scale,y:m.ty-140*l.scale,width:280*l.scale,height:280*l.scale});
-  this.scene.app.poseGeometry({x:m.tx,y:m.ty,r:140*l.scale,heroY:this.root.y,action:this.action,gaze:{...this.gaze},head:this.headBaseKey});
+  this.keys={idle:`pet-head-${code}-idle`,blink:`pet-head-${code}-blink`};this.animator.headKeys=this.keys;scene.body.setTexture(`pet-body-${code}-idle`);
+  const sleepSource=scene.textures.get('v2-bird-sleep').getSourceImage();texture(scene,`pet-sleep-${code}`,sleepSource,(x,c)=>tintPixels(x,c,appearance));scene.sleep.setTexture(`pet-sleep-${code}`);
+  this.feet.forEach((f,i)=>f.setTexture(`pet-foot-${code}-${i}`).setDisplaySize(i?54:48,26));this.hat.visible=appearance.hat==='cap';this.glasses.visible=appearance.glasses==='round';
+  const t=FEATHERS[appearance.feathers];const color=t?Phaser.Display.Color.GetColor(255*t[0],255*t[1],255*t[2]):0xffffff;for(const wing of[scene.leftWing,scene.rightWing,this.tail])wing.setTint(color);
+  this.cachedLooks=this.cachedLooks.filter(k=>k!==code);this.cachedLooks.push(code);while(this.cachedLooks.length>4){const old=this.cachedLooks.shift();for(const state of ['idle','blink'])for(const prefix of ['pet-full','pet-head','pet-body'])scene.textures.remove(`${prefix}-${old}-${state}`);for(const i of [0,1])scene.textures.remove(`pet-foot-${old}-${i}`);scene.textures.remove(`pet-sleep-${old}`);}scene.textures.petLookCache=this.cachedLooks;
  }
- destroy(){this.maskGraphics.destroy();}
+ update(time,options={}){
+  const scene=this.scene,head=scene.head,active=options.petAction||{},t=time/1000,calm=scene.app.save.settings.reducedMotion;
+  const blink=options.petBlink||active.type==='stroke'||options.sleeping||head.texture.key===this.keys.blink;
+  if(blink)head.setTexture(this.keys.blink);
+  const talking=options.talkLevel||0,dynamicMouth=['playback','listening'].includes(options.voicePhase)||['phone','milk','belly'].includes(active.type),open=options.voicePhase==='playback'?.35+talking*.65:options.voicePhase==='listening'?.4:['phone','milk','belly'].includes(active.type)?.45+Math.abs(Math.sin(t*16))*.5:.9;
+  const tracking=Math.abs(this.gaze.x)+Math.abs(this.gaze.y)>.08;
+  if((dynamicMouth||tracking)&&(!this.lastWarp||time-this.lastWarp>40)){
+   this.lastWarp=time;const key=blink?this.keys.blink:this.keys.idle,source=scene.textures.get(key).getSourceImage();
+   if(!this.warpCanvas){this.warpCanvas=document.createElement('canvas');this.warpCanvas.width=source.width;this.warpCanvas.height=source.height;this.warpTexture=scene.textures.addCanvas('pet-live-beak-'+scene.sys.settings.key,this.warpCanvas);}
+   const ctx=this.warpCanvas.getContext('2d'),w=source.width,h=source.height;ctx.clearRect(0,0,w,h);
+   for(let x=0;x<w;x+=12){const weight=Math.exp(-(((x/w-.78)/.1)**2)),top=h*.34,bottom=h*.52,end=h*.575,compressed=(bottom-top)*(1-(1-open)*.48*weight);ctx.drawImage(source,x,0,12,top,x,0,12,top);ctx.drawImage(source,x,top,12,bottom-top,x,top,12,compressed);ctx.drawImage(source,x,bottom,12,end-bottom,x,top+compressed,12,end-top-compressed);}
+   if(tracking&&!blink){const original=source.getContext('2d').getImageData(0,0,w,h).data;for(const[cx,cy,rx,ry]of [[.61*w,.37*h,.065*w,.065*h],[.865*w,.337*h,.048*w,.06*h]]){const x0=Math.floor(cx-rx),y0=Math.floor(cy-ry),width=Math.ceil(rx*2),height=Math.ceil(ry*2),patch=ctx.getImageData(x0,y0,width,height);for(let py=0;py<height;py++)for(let px=0;px<width;px++){const dx=(x0+px-cx)/rx,dy=(y0+py-cy)/ry,r=dx*dx+dy*dy;if(r>=1)continue;const weight=(1-r)**2,sx=Math.max(0,Math.min(w-1,Math.round(x0+px-this.gaze.x*3*weight))),sy=Math.max(0,Math.min(h-1,Math.round(y0+py-this.gaze.y*2*weight))),i=(sy*w+sx)*4,j=(py*width+px)*4;for(let k=0;k<4;k++)patch.data[j+k]=original[i+k];}ctx.putImageData(patch,x0,y0);}}
+   this.warpTexture.refresh();head.setTexture(this.warpTexture);
+  }else if(dynamicMouth||tracking)head.setTexture(this.warpTexture||this.keys.idle);
+  const torsoVisible=scene.body.alpha;this.feet.forEach((f,i)=>{const lift=calm?0:active.type==='scratch'&&i===0?20-20*Math.max(0,Math.min(1,(time-active.started-650)/650)):active.type==='walk'?Math.max(0,Math.sin(t*10+i*Math.PI))*7:active.type===(i?'right-foot':'left-foot')?Math.abs(Math.sin(t*9))*10:0;f.setPosition(i?56:5,86.5-lift).setAlpha(active.type==='toilet'?0:torsoVisible);f.angle=lift*(i?-1:1);});
+  this.tail.angle=-42+(calm?0:Math.sin(t*3)*4)+(active.type==='tail'?Math.sin(t*14)*12:0);this.tail.alpha=torsoVisible;
+  const a=head.rotation,place=(image,x,y)=>image.setPosition(head.x+Math.cos(a)*x-Math.sin(a)*y,head.y+Math.sin(a)*x+Math.cos(a)*y).setRotation(a).setAlpha(head.alpha);
+  place(this.hat,0,-104);place(this.glasses,19,-43);this.hat.visible=this.appearance.hat==='cap'&&head.alpha>.05;this.glasses.visible=this.appearance.glasses==='round'&&head.alpha>.05;
+ }
+ region(x,y){const local=this.root.getWorldTransformMatrix().applyInverse(x,y);for(const[i,f]of this.feet.entries())if(((local.x-f.x)/24)**2+((local.y-f.y)/18)**2<=1)return i?'right-foot':'left-foot';const angle=-this.scene.head.rotation,dx=local.x-10.8,dy=local.y-11.88;const hx=10.8+dx*Math.cos(angle)-dy*Math.sin(angle),hy=11.88+dx*Math.sin(angle)+dy*Math.cos(angle);const region=petRegion(local.x,local.y);if(['head','face'].includes(region))return petRegion(hx,hy)||region;return region?.endsWith('foot')?null:region;}
+ dispose(){if(this.warpTexture){if(this.scene.head?.scene)this.scene.head.setTexture('rig-bird-head-idle');this.scene.textures.remove(this.warpTexture.key);this.warpTexture=null;this.warpCanvas=null;}}
 }

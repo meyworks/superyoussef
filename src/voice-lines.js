@@ -1,5 +1,6 @@
 // Drop licensed/original local recordings here and set file; no remote speech service.
 export const voiceLines = {
+ foodCalm:{text:'وصلت الأكلة يا يوسف. نلعب براحتنا.',file:null},
  birdLow:{text:"أنا محتاج طاقة عشان نلعب يا يوسف!",file:'bird/voices/birdLow.mp3'},
  birdRecover:{text:"النور بيرجع! يلا نلعب براحتنا يا يوسف!",file:'bird/voices/birdRecover.mp3'},
  birdSuper:{text:"يا يوسف! سحر النهارده جاهز! نطير سوا؟",file:'bird/voices/birdSuper.mp3'},

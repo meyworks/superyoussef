@@ -7,7 +7,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": ".gitignore",
-    "sha256": "c042cd32a54a05ec3bc2581aa628de7dd8571d9e77bc7f6c0439b498a0846f14"
+    "sha256": "c7b001e9f6c833a00bba915687e89ba73c4cf90571a88a79521ed96b3aa9a4e3"
   },
   {
     "source": "deploy/github-pages/README.public.md",
@@ -17,7 +17,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": "deploy/github-pages/repository.gitignore",
-    "sha256": "c042cd32a54a05ec3bc2581aa628de7dd8571d9e77bc7f6c0439b498a0846f14"
+    "sha256": "c7b001e9f6c833a00bba915687e89ba73c4cf90571a88a79521ed96b3aa9a4e3"
   },
   {
     "source": "index.html",
@@ -27,12 +27,12 @@
   {
     "source": "package-lock.json",
     "destination": "package-lock.json",
-    "sha256": "ff80c91f0728f1f9d3d4f280205d770462cb09c5a6e6060f842cfd7a8a605d85"
+    "sha256": "d117750d3b012aa3c8acbc487f8a2182f02b2352013527d5e77d82c5bd1dd9d5"
   },
   {
     "source": "package.json",
     "destination": "package.json",
-    "sha256": "daf63266887b2b6af5034be9cfcd54a5384bcf9a8672ea1f61f466e3ae99e88d"
+    "sha256": "63f2d6bbdb4cddf2dd75c169267ff70a5f8d35912d56f9173ead6dd5b60f0d74"
   },
   {
     "source": "public/assets/adventure/assist.webp",
@@ -303,6 +303,11 @@
     "source": "public/assets/chirp.wav",
     "destination": "public/assets/chirp.wav",
     "sha256": "408895ee20eaf58a5a408a049b1e63430ebd8ddd2f5b89b7a882f54e65b02813"
+  },
+  {
+    "source": "public/assets/food-interactions/trash-bin.webp",
+    "destination": "public/assets/food-interactions/trash-bin.webp",
+    "sha256": "6021c684d5025ad5f978150f3dbb69b338f88f83992362822caf710156da3b94"
   },
   {
     "source": "public/assets/frame-character/whole-000.webp",
@@ -1092,7 +1097,7 @@
   {
     "source": "scripts/serve-beta.mjs",
     "destination": "scripts/serve-beta.mjs",
-    "sha256": "68b73aa7832b663a8134c6bba928909354c969977cc4a544c7ad1466e74555c7"
+    "sha256": "7a0e375d12166f7a903cd6b0d478057efe0939d267df194b820e39c62381a78d"
   },
   {
     "source": "scripts/sw-template.js",
@@ -1137,22 +1142,22 @@
   {
     "source": "src/backup.js",
     "destination": "src/backup.js",
-    "sha256": "d5c92feda66b6762791885a7497554c979f8063c8228ae8c84d895d7ff42c4e1"
+    "sha256": "45f4f1cdfe79e45736188d2e84dea7a16a6f295ffdffcece8ce075b6936f133c"
   },
   {
     "source": "src/bird-animation.js",
     "destination": "src/bird-animation.js",
-    "sha256": "9e0ca1e851e9f573253c75db163c47bd34ee727633c3d6ef7703b4f889cc2d6d"
+    "sha256": "07b337f7486128e3a79ebbf794c631d63fd25391c7c8aada2e161e0c447d9634"
   },
   {
     "source": "src/bird-mood.js",
     "destination": "src/bird-mood.js",
-    "sha256": "866891d19a7e052b37b6e9b9ceb28fa59407c6242b8dd7a43e3cdfd4234cb55b"
+    "sha256": "68f95c19b46b972836590ed8554bb0103894310381c210fd85f1a3bf31994dd9"
   },
   {
     "source": "src/bird-motion.js",
     "destination": "src/bird-motion.js",
-    "sha256": "500f91e6afc9892c895138dfe2262f48584f7af8e3ecab4725d239cf3a139acf"
+    "sha256": "58627b60524596963ef0cc789053624ab38521c8d011fac8dd6b6b75214793ed"
   },
   {
     "source": "src/character-hit-shapes.json",
@@ -1177,12 +1182,17 @@
   {
     "source": "src/daily-food-history-ui.js",
     "destination": "src/daily-food-history-ui.js",
-    "sha256": "99bcc8032d6c6c2428cc1e1c3f72abb0f392c1877d3cac7974e157ceebb44403"
+    "sha256": "ecbd9969cdc5a37120d3ddf4bd8e950dec782eb5549a1154543e1b3c1ba7d263"
   },
   {
     "source": "src/domain.js",
     "destination": "src/domain.js",
-    "sha256": "355961ddc833453ef70e279a11ee5bef25ad7b29e3ca12747dc2cc529bda9b87"
+    "sha256": "440b408331abf4061a8b5e062f53295b859b2fb5650babd058c54bf031693238"
+  },
+  {
+    "source": "src/feeding-actions.js",
+    "destination": "src/feeding-actions.js",
+    "sha256": "bf03624cd1da5c737bdae2830f5c77adbce0e3646a8ff2ef32742354fc9dd67b"
   },
   {
     "source": "src/feeding-layout.js",
@@ -1200,6 +1210,11 @@
     "sha256": "1e4ccbefe6f669b3d08c6045b7da8f1e06261e7f74ae539779d74162cb3a7b66"
   },
   {
+    "source": "src/food-gesture.js",
+    "destination": "src/food-gesture.js",
+    "sha256": "f3c8a915978a7e1b6f5a26dbff045fab42e30f31698c76bc577f93eb8f006d80"
+  },
+  {
     "source": "src/food-history.css",
     "destination": "src/food-history.css",
     "sha256": "f5de060f02494f60471516086279724e121895d4c3376538ff542eedaf1a9b20"
@@ -1208,6 +1223,11 @@
     "source": "src/food-history.js",
     "destination": "src/food-history.js",
     "sha256": "45fc3dd759e524f963e30d38597350c158a82cb32f0e4086b62bb79bb60d3c2f"
+  },
+  {
+    "source": "src/food-interactions.css",
+    "destination": "src/food-interactions.css",
+    "sha256": "0d570ad4396200e3ed31b82ec7988b0bb0fc6311579510efe852bcb11e654af3"
   },
   {
     "source": "src/food-nutrition.js",
@@ -1282,7 +1302,7 @@
   {
     "source": "src/pet-rig.js",
     "destination": "src/pet-rig.js",
-    "sha256": "055d908066ceb6b8b3a4d2d9e1e6bebceb552e659f7ae5c48e2604d3f7f52755"
+    "sha256": "6e258324519b59cc9d1c7f95edcb75736a20025b89e06f5272c5f7603f1ffd02"
   },
   {
     "source": "src/premium-scenes.js",
@@ -1297,7 +1317,7 @@
   {
     "source": "src/premium.js",
     "destination": "src/premium.js",
-    "sha256": "882dbc2b2135ce54445188abe1173ee938bdaf56cf3d2bdcf079ede5c35d6dd2"
+    "sha256": "f1539aa34da15817c3d4be40c6f9c9042da02e4df1efeb4b41ffbec15bc74892"
   },
   {
     "source": "src/pwa.js",
@@ -1307,17 +1327,17 @@
   {
     "source": "src/refined-food-station.js",
     "destination": "src/refined-food-station.js",
-    "sha256": "95bc7e37eac8b51a0ba3516444a08953365abc6dad85c311cfd2d1fc24c7aaff"
+    "sha256": "5967751857f5e6560fdacd22b5c6cc11fcb50dbd52b87eb479d4c854c894de74"
   },
   {
     "source": "src/refined-food-ui.js",
     "destination": "src/refined-food-ui.js",
-    "sha256": "82f056d033f78f8627f109ef389e0d153a2f694fa8c290119ffc06f3607a62f4"
+    "sha256": "7bfc7eab805aecc3648331724738665d5161809802f6eeb85bdc4ce6b23c8fd3"
   },
   {
     "source": "src/refined-tummy-world.js",
     "destination": "src/refined-tummy-world.js",
-    "sha256": "470818da57a8f0f1857d4b1aaf8da65781aa33dc8a4333cec5875f196efb64ef"
+    "sha256": "f9b180e3c24d22e1a687738602a4c9d4896fb910fba331e1e8569b27eb53bb1a"
   },
   {
     "source": "src/rig-parts.json",
@@ -1327,7 +1347,7 @@
   {
     "source": "src/scene-assets.js",
     "destination": "src/scene-assets.js",
-    "sha256": "a82b379f02c6227141d860dc5f495143117669715621a66fe6c0efa68be184ec"
+    "sha256": "cf9f379a65083ff2e27bec620fd3520aae41c68d41acaba3242c359bffc2a10b"
   },
   {
     "source": "src/scenes.js",
@@ -1372,7 +1392,7 @@
   {
     "source": "src/voice-lines.js",
     "destination": "src/voice-lines.js",
-    "sha256": "096d857186a8e6b5f73c11db0a4645f7b5c5526a7a695beb576be5686d93fd69"
+    "sha256": "66c49dddafa8d02b63700b3f9333b284009bafd3a64074afe745eefd4845c32f"
   },
   {
     "source": "tests/adventure-story.test.js",
@@ -1397,7 +1417,7 @@
   {
     "source": "tests/bird-mood.test.js",
     "destination": "tests/bird-mood.test.js",
-    "sha256": "cca3e9150f73ae75d6e5e8aea8b87a0c3e2bac994839df79105fce5c3bd061bd"
+    "sha256": "1f30195f8bea57819a673109fa08d049e1fdda7f0924e312266995c547a58668"
   },
   {
     "source": "tests/bird-motion.test.js",
@@ -1427,7 +1447,12 @@
   {
     "source": "tests/food-history.test.js",
     "destination": "tests/food-history.test.js",
-    "sha256": "bc86e4b3567ba9e34b9aacd6a8d159c44231de940ccd112f07e4da75c4d2d541"
+    "sha256": "3c550a5b1540903fdf5debb95f09d3001ecb41d61bff08e76494340b27bba538"
+  },
+  {
+    "source": "tests/food-interactions.test.js",
+    "destination": "tests/food-interactions.test.js",
+    "sha256": "7f79aadf61f16313a6d8490d2cace5bf7aae563ceb2cad5609370e4dc2f5057a"
   },
   {
     "source": "tests/frame-character.test.js",
@@ -1452,6 +1477,131 @@
   {
     "source": "vite.config.js",
     "destination": "vite.config.js",
-    "sha256": "dfec1037e7a1b41caef6268dff048bf7f64d9222ff1cf9e3673802342c4280aa"
+    "sha256": "eb099aa5d144bd974e46edc1d6bf53852d3444ab9dd6e81ca1a982cb01285e9d"
+  },
+  {
+    "source": "src/pet-controller.js",
+    "destination": "src/pet-controller.js",
+    "sha256": "f0719f40e51fc973f3a0f716f5a1a288d94a7ffed9a958c440063279dab5c3e3"
+  },
+  {
+    "source": "src/pet-domain.js",
+    "destination": "src/pet-domain.js",
+    "sha256": "e48e7d59c1422533bd61b026f6c19ecd8f9fb299d871b90dd3ebee79195c5b55"
+  },
+  {
+    "source": "src/pet-gesture.js",
+    "destination": "src/pet-gesture.js",
+    "sha256": "575eebce3b6c60685ceb19615b4deeedd29caadb2c0b367fb29eb74f0d6ae3eb"
+  },
+  {
+    "source": "src/pet-machine.js",
+    "destination": "src/pet-machine.js",
+    "sha256": "acc26fd8be44db127bee2d156870aab1fc0f770e282f853840fa29aab511ceba"
+  },
+  {
+    "source": "src/pet-sounds.js",
+    "destination": "src/pet-sounds.js",
+    "sha256": "7730dbcaac44e598e81efb00a8ad28a709179e86bfb4852be833b93194c75916"
+  },
+  {
+    "source": "src/pet-ui.js",
+    "destination": "src/pet-ui.js",
+    "sha256": "3131c6012a9a709cf3db70815449c02bb7e11de4cc4f9af5b5476faf92a32da9"
+  },
+  {
+    "source": "src/pet.css",
+    "destination": "src/pet.css",
+    "sha256": "638cb32f10209e94e20fbb04a91488273ef37c97491a2ac8225bfee7c944c254"
+  },
+  {
+    "source": "src/talk-back.js",
+    "destination": "src/talk-back.js",
+    "sha256": "de0e218e938ac7a0f5c0db3456e4f76cff1af22381bb001bdec32c1921326cc9"
+  },
+  {
+    "source": "tests/pet-expansion.test.js",
+    "destination": "tests/pet-expansion.test.js",
+    "sha256": "8b11aa2adb816605aea48651a6328dfaaf71030c21ee23685b9a786e21843bb2"
+  },
+  {
+    "source": "public/assets/pet/bathroom.webp",
+    "destination": "public/assets/pet/bathroom.webp",
+    "sha256": "ab3d405ffe1fed7ffb4eed0738bfd1c28e12c613886adbd755623f86ab9886d2"
+  },
+  {
+    "source": "public/assets/pet/bedroom.webp",
+    "destination": "public/assets/pet/bedroom.webp",
+    "sha256": "2562a7ebdc587f77c80cbf8c46cd425c31111fd9b84f33b554407577461acc5a"
+  },
+  {
+    "source": "public/assets/pet/cream.webp",
+    "destination": "public/assets/pet/cream.webp",
+    "sha256": "22d617ec3af9f69b0cc4005e994a917299d3be6d5bfd88549dfe43d0217c7614"
+  },
+  {
+    "source": "public/assets/pet/glass.webp",
+    "destination": "public/assets/pet/glass.webp",
+    "sha256": "33d3a0a7a8721f1cbe2cf4a992707dc6582749d961140e0f0a4b1c0cb51b5306"
+  },
+  {
+    "source": "public/assets/pet/glasses.webp",
+    "destination": "public/assets/pet/glasses.webp",
+    "sha256": "bdad2560c03710c7d5294d0801deacc7229c9421b43352a6ae80a2bac66db52e"
+  },
+  {
+    "source": "public/assets/pet/hat.webp",
+    "destination": "public/assets/pet/hat.webp",
+    "sha256": "974db87f684ab7f70314787468aaf7f356fc5b04ceae487b72475071d54f71d6"
+  },
+  {
+    "source": "public/assets/pet/microphone.webp",
+    "destination": "public/assets/pet/microphone.webp",
+    "sha256": "3f962a28cf5c28321b9612a34c2321d7cd59e0c2ee57a7cc6f3938a47d9824f1"
+  },
+  {
+    "source": "public/assets/pet/mirror.webp",
+    "destination": "public/assets/pet/mirror.webp",
+    "sha256": "ea45d4b68f4fd70b8495997b8228bd151b4aac4bfa8914b607bae345a9a209b2"
+  },
+  {
+    "source": "public/assets/pet/phone.webp",
+    "destination": "public/assets/pet/phone.webp",
+    "sha256": "47b55b9810ca185687991d5a5ebfb4bf769fb6f93e158f45c41b3b91483177c2"
+  },
+  {
+    "source": "public/assets/pet/pie.webp",
+    "destination": "public/assets/pet/pie.webp",
+    "sha256": "f911c9b7f3a94bf35e1550b3d7317291bbf59e31bfa7be403504387b5e0fc966"
+  },
+  {
+    "source": "public/assets/pet/shower.webp",
+    "destination": "public/assets/pet/shower.webp",
+    "sha256": "310b18a76d3b75d881a1f97a162631c0c607257f00e943f4bb2c3f7f0ee9e2a6"
+  },
+  {
+    "source": "public/assets/pet/soap.webp",
+    "destination": "public/assets/pet/soap.webp",
+    "sha256": "bf6864432d8a6acc5e4dbfd54632c1b82673789910440c0417c6426423d6852d"
+  },
+  {
+    "source": "public/assets/pet/toilet.webp",
+    "destination": "public/assets/pet/toilet.webp",
+    "sha256": "31386f451b6c04bb1bfc0342bf3e2ca9e847e9f343b461f5c4ed6fca55b4791e"
+  },
+  {
+    "source": "public/assets/pet/towel.webp",
+    "destination": "public/assets/pet/towel.webp",
+    "sha256": "5ba4bbc6ddb805cae425ecea2c0ac5010880128f0e384e96da280c45b0f634ea"
+  },
+  {
+    "source": "public/assets/pet/visitor.webp",
+    "destination": "public/assets/pet/visitor.webp",
+    "sha256": "6effe806884979c95df3a527e28c2e89c5c80376b7c61e5e285886f3f5945117"
+  },
+  {
+    "source": "public/assets/pet/wardrobe.webp",
+    "destination": "public/assets/pet/wardrobe.webp",
+    "sha256": "35988c717dd70273308d96a8ebfd8defd5ee13682db13f1db1543f09c25858ae"
   }
 ]
