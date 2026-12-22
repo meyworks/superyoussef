@@ -1,3 +1,4 @@
+import {PetSounds} from './pet-sounds.js';
 import {birdDailyState,activeBirdSource} from './bird-mood.js';
 import {createPWA,APP_VERSION} from './pwa.js';
 import {MobileBetaUI} from './mobile-beta-ui.js';
@@ -41,7 +42,8 @@ let screen='Home',priorFocus=null,noticeTimer,transitionPromise=null,modalOnClos
 let birdCache=null;
 function saveNow(){birdCache=null;if(!saveAllowed)return false;try{persist(save);return true;}catch{toast('الحفظ مش متاح دلوقتي.');return false;}}
 function toast(text){const node=document.getElementById('notice');node.textContent=text;node.style.display='block';clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>node.style.display='none',2600);}
-function effect(name){if(save.settings.audio&&game.cache.audio.exists(name))game.sound.play(name,{volume:.3});}
+function effect(name){if(!save.settings.audio||game?.scene.getScene('TummyWorld')?.pet?.voice.enabled)return;const map={tap:'button',celebrate:'reward',chirp:'happy',rest:'tired',jump:'wing',boing:'wing',eat:'chew',chew:'chew',swallow:'swallow',water:'splash',wardrobe:'wardrobe',lamp:'lamp',transition:'transition'};uiSounds.play(map[name]||'button');}
+const uiSounds=new PetSounds(()=>save.settings);document.addEventListener('pointerdown',e=>{if(!save.settings.audio||game?.scene.getScene('TummyWorld')?.pet?.voice.enabled)return;uiSounds.prime();if(e.target.closest('button')&&!e.target.closest('#pet-body-touch,[data-world-object],#pet-mic'))uiSounds.play('button');},true);document.addEventListener('visibilitychange',()=>{if(document.hidden)uiSounds.stopAll();});
 const voice=new LocalVoice(()=>save.settings,asset);
 let lastBirdLine='',lastBirdLineAt=0;
 function birdState(){const now=new Date(),source=activeBirdSource(save,now),tick=Math.floor(now.getTime()/250);if(!birdCache||birdCache.tick!==tick||birdCache.source!==source)birdCache={tick,source,value:birdDailyState(save,{source,now})};return birdCache.value;}
@@ -75,13 +77,13 @@ function wardrobe(){
 function settings(){
  modal('إعدادات الأهل',`<p>الصوت والحركة على الجهاز ده.</p><label><input type="checkbox" id="audio-option" ${save.settings.audio?'checked':''}> أصوات اللعب</label><label><input type="checkbox" id="motion-option" ${save.settings.reducedMotion?'checked':''}> تقليل الحركة</label><p class="parent-note">الصوت المصري متاح محليًا. كل الحفظ على الجهاز، من غير رفع بيانات.</p><p class="beta-version" dir="ltr">Super Youssef · ${APP_VERSION}</p><button id="device-parent-open">التثبيت والنسخة الاحتياطية — للأهل</button><button id="settings-done">حفظ ورجوع</button>`,el=>{
   el.querySelector('#device-parent-open').onclick=()=>betaUI.open();
-  el.querySelector('#settings-done').onclick=()=>{save.settings.audio=el.querySelector('#audio-option').checked;save.settings.reducedMotion=el.querySelector('#motion-option').checked;game.sound.mute=!save.settings.audio;saveNow();closeModal();renderHUD();emit('preferences:change');};
+  el.querySelector('#settings-done').onclick=()=>{app.setAudio(el.querySelector('#audio-option').checked);save.settings.reducedMotion=el.querySelector('#motion-option').checked;game.sound.mute=!save.settings.audio;saveNow();closeModal();renderHUD();emit('preferences:change');};
  },true);
 }
 function navigate(next){
  if(screen===next&&!transitionPromise)return Promise.resolve();
  if(transitionPromise)return transitionPromise.then(()=>navigate(next));
- effect('tap');hud.inert=true;shell.dataset.transition='leaving';
+ effect('transition');hud.inert=true;shell.dataset.transition='leaving';
  const promise=new Promise(resolve=>{
   const switchScene=()=>{
    game.events.once('scene:ready',()=>{hud.inert=!overlay.hidden;shell.dataset.transition='entering';resolve();setTimeout(()=>delete shell.dataset.transition,save.settings.reducedMotion?0:180);});
@@ -116,7 +118,7 @@ function renderHUD(){
  bind('hero-tap',e=>{const scene=game.scene.getScene(screen),c=scene?.rig?.composition||scene?.layoutData;if(!e.detail||!c){emit('hero:tap');return;}const box=shell.getBoundingClientRect(),x=(e.clientX-box.left-c.left)/c.scale,y=(e.clientY-box.top-c.top)/c.scale;emit(y<460?'hero:face':y>610&&y<910&&x>390&&x<690?'bird:tap':x<350&&y>470&&y<1150?'hero:wave':x>700&&y>470&&y<1150?'hero:dance':'hero:tap');});bind('face-tap',()=>emit('hero:face'));bind('bird-tap',()=>emit('bird:tap'));
  bind('arm-left-tap',()=>emit('hero:wave'));bind('arm-right-tap',()=>emit('hero:dance'));
  bind('room-portal',preview);bind('room-egg',()=>adventureUI.eggDialog());bind('adventure-preview',preview);bind('settings-open',settings);bind('inventory-open',inventory);bind('wardrobe-open',wardrobe);
- bind('sound-toggle',()=>{save.settings.audio=!save.settings.audio;game.sound.mute=!save.settings.audio;if(!save.settings.audio)voice.stop();saveNow();renderHUD();effect('tap');});
+ bind('sound-toggle',()=>{app.setAudio(!save.settings.audio);saveNow();renderHUD();effect('tap');});
  bind('play-together',async()=>{if(!room)await navigate('HeroRoom');emit('room:play');});bind('room-star',()=>emit('room:star'));
  for(const key of ['train','car','chest','bed','nest'])bind(`object-${key}`,()=>emit(`room:${key}`));
  bind('object-lamp',()=>{save.roomLayout.night=!save.roomLayout.night;saveNow();emit('lamp:change');effect('tap');});
@@ -125,7 +127,8 @@ function renderHUD(){
 const app={get save(){return save;},adoptRestoredSave(value){save=value;saveAllowed=true;birdCache=null;},asset,effect,voice,birdState,birdVoice,saveNow,inventory,positionTarget,geometry,navigate,modal,closeModal,toast,preview,refreshHUD:renderHUD,getScene(key){return game.scene.getScene(key);},sceneReady(key){document.getElementById('scene-loading').hidden=true;if(!overlay.hidden){const scene=game.scene.getScene(key);if(scene.input)scene.input.enabled=false;scene.setPaused?.(true);}emit('scene:ready',key);},poseGeometry(value){shell.dataset.rig=JSON.stringify(value);},hint(text){const node=document.getElementById('interaction-hint');if(node)node.textContent=text;},emitState(key,state){shell.dataset[`${key}State`]=state;},get screen(){return screen;}};
 foodUI=new RefinedFoodInterface(app,hud,shell,image);app.food=foodUI;betaUI=new MobileBetaUI(app,pwa);
 adventureUI=new AdventureInterface(app,hud,shell,image);
-app.setAudio=enabled=>{save.settings.audio=enabled;game.sound.mute=!enabled;if(!enabled){voice.stop();game.scene.getScene(screen)?.pet?.voice.stop();}saveNow();};
+app.stopEffects=()=>uiSounds.stopAll();
+app.setAudio=enabled=>{save.settings.audio=enabled;game.sound.mute=!enabled;if(!enabled){uiSounds.stopAll();game.scene.getScene(screen)?.pet?.sounds.stopAll();voice.stop();game.scene.getScene(screen)?.pet?.voice.stop();}saveNow();};
 const game=new Phaser.Game({type:Phaser.AUTO,parent:'stage',backgroundColor:'#213b63',scale:{mode:Phaser.Scale.RESIZE,width:shell.clientWidth,height:shell.clientHeight},resolution:1,loader:{maxParallelDownloads:4},render:{antialias:true,powerPreference:'low-power'},fps:{target:60,min:20},physics:{default:'arcade',arcade:{gravity:{y:0},debug:false}},scene:[PremiumBoot,PremiumHome,PremiumHeroRoom,FoodStation,TummyWorld,NightPortal,DinosaurIsland,IslandReward],callbacks:{postBoot:()=>game.sound.mute=!save.settings.audio}});
 game.registry.set('app',app);
 if(import.meta.env.DEV)window.__youssefRigReview={pose(action,progress=.5){const rig=game.scene.getScene(screen)?.rig;if(rig){rig.reviewOverride={action,progress};rig.pose=null;}},release(){const rig=game.scene.getScene(screen)?.rig;if(rig){rig.reviewOverride=null;rig.action='idle';rig.pose=null;}}};

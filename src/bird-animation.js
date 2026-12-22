@@ -11,13 +11,13 @@ export class BirdAnimator{
  update(time,daily,options={}){
   if(this.lastState!==daily.state){this.lastState=daily.state;this.started=time;}
   const calm=!!(this.scene.app.save.settings.reducedMotion||options.calm),pose=birdPose(daily,time-this.started,{...options,calm});
-  const amount=calm?1:1-Math.exp(-Math.min(64,Math.max(1,time-(this.lastTime??time-16)))/160);this.lastTime=time;
+  if(options.explicitSleep)pose.sleep=options.resting?1:0;const amount=calm?1:1-Math.exp(-Math.min(64,Math.max(1,time-(this.lastTime??time-16)))/160);this.lastTime=time;
   if(!this.smoothed)this.smoothed={...pose};
   for(const key of ['sleep','wing','headAngle','headY','glow'])this.smoothed[key]+=(pose[key]-this.smoothed[key])*amount;
   const p=this.smoothed,awake=1-p.sleep;
   this.left.setAlpha(awake);this.right.setAlpha(awake);this.body.setAlpha(awake);this.head.setAlpha(awake);this.sleep.setAlpha(p.sleep);
   for(const node of[this.left,this.right,this.body,this.head])node.visible=awake>.005;this.sleep.visible=p.sleep>.005;
-  this.left.angle=p.wing;this.right.angle=-p.wing;this.head.angle=p.headAngle;this.head.y=this.headBaseY+p.headY-20;
+  this.left.angle=p.wing;this.right.angle=-p.wing;this.head.angle=p.headAngle;this.head.y=this.headBaseY+(this.headKeys?Math.max(-4,Math.min(4,p.headY-20)):p.headY-20);
   this.head.setTexture(pose.blink?(this.headKeys?.blink||'rig-bird-head-blink'):(this.headKeys?.idle||'rig-bird-head-idle'));
   this.body.setDisplaySize(this.bodySize.w,this.bodySize.h*pose.bodyScale);this.sleep.y=28;this.sleep.setDisplaySize(190,130*pose.bodyScale);
   this.aura.setTint(daily.state==='super'?0xffdf83:daily.hydrated?0x91e8ff:0xc1b4ff).setAlpha(p.glow).setVisible(!options.resting);

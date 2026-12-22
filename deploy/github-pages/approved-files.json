@@ -7,7 +7,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": ".gitignore",
-    "sha256": "c7b001e9f6c833a00bba915687e89ba73c4cf90571a88a79521ed96b3aa9a4e3"
+    "sha256": "172d21c95f4a4fec4d126f15f99ebb34fee24ce3a2afd202504a7d86bee7bca5"
   },
   {
     "source": "deploy/github-pages/README.public.md",
@@ -17,7 +17,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": "deploy/github-pages/repository.gitignore",
-    "sha256": "c7b001e9f6c833a00bba915687e89ba73c4cf90571a88a79521ed96b3aa9a4e3"
+    "sha256": "172d21c95f4a4fec4d126f15f99ebb34fee24ce3a2afd202504a7d86bee7bca5"
   },
   {
     "source": "index.html",
@@ -27,12 +27,12 @@
   {
     "source": "package-lock.json",
     "destination": "package-lock.json",
-    "sha256": "d117750d3b012aa3c8acbc487f8a2182f02b2352013527d5e77d82c5bd1dd9d5"
+    "sha256": "f312efe938a087734cd8b14511a96588b25e02285f6fa47cb93c29ab1cd1c1af"
   },
   {
     "source": "package.json",
     "destination": "package.json",
-    "sha256": "63f2d6bbdb4cddf2dd75c169267ff70a5f8d35912d56f9173ead6dd5b60f0d74"
+    "sha256": "780096c82a5070cb73b0bd9ec2734c609cb8894b11776ed8a8b1f31ce0cf1f97"
   },
   {
     "source": "public/assets/adventure/assist.webp",
@@ -1142,12 +1142,12 @@
   {
     "source": "src/backup.js",
     "destination": "src/backup.js",
-    "sha256": "45f4f1cdfe79e45736188d2e84dea7a16a6f295ffdffcece8ce075b6936f133c"
+    "sha256": "9fbd35e6ef2f4db5bf5f4d9884453f69a95a023be193388c3f3de690337c84b4"
   },
   {
     "source": "src/bird-animation.js",
     "destination": "src/bird-animation.js",
-    "sha256": "07b337f7486128e3a79ebbf794c631d63fd25391c7c8aada2e161e0c447d9634"
+    "sha256": "2ede10a25844472a7edfc19536c8e902b917435332f115cc8b876cc761201405"
   },
   {
     "source": "src/bird-mood.js",
@@ -1302,7 +1302,7 @@
   {
     "source": "src/pet-rig.js",
     "destination": "src/pet-rig.js",
-    "sha256": "6e258324519b59cc9d1c7f95edcb75736a20025b89e06f5272c5f7603f1ffd02"
+    "sha256": "f00e8475a90801c85811a0ec2009702a406b0f1c08413981aa2312e66d7a9b49"
   },
   {
     "source": "src/premium-scenes.js",
@@ -1317,7 +1317,7 @@
   {
     "source": "src/premium.js",
     "destination": "src/premium.js",
-    "sha256": "f1539aa34da15817c3d4be40c6f9c9042da02e4df1efeb4b41ffbec15bc74892"
+    "sha256": "847192dbc64c739b242c49e4973331926bdf4cc3f3cd405733f5ce3119313391"
   },
   {
     "source": "src/pwa.js",
@@ -1327,7 +1327,7 @@
   {
     "source": "src/refined-food-station.js",
     "destination": "src/refined-food-station.js",
-    "sha256": "5967751857f5e6560fdacd22b5c6cc11fcb50dbd52b87eb479d4c854c894de74"
+    "sha256": "ec1db139738b45373ba7080e065aa26adae26d554e50e7dcb06a905b27ee3935"
   },
   {
     "source": "src/refined-food-ui.js",
@@ -1482,12 +1482,12 @@
   {
     "source": "src/pet-controller.js",
     "destination": "src/pet-controller.js",
-    "sha256": "f0719f40e51fc973f3a0f716f5a1a288d94a7ffed9a958c440063279dab5c3e3"
+    "sha256": "4f7b2c1896720b624814189a5dbfe7f80d41a9d5a7017030c65551f5f4fa92c7"
   },
   {
     "source": "src/pet-domain.js",
     "destination": "src/pet-domain.js",
-    "sha256": "e48e7d59c1422533bd61b026f6c19ecd8f9fb299d871b90dd3ebee79195c5b55"
+    "sha256": "4b1198e8cbbaf267303731436400bc9b1e1fd6c948aca39be7da655f01cb639a"
   },
   {
     "source": "src/pet-gesture.js",
@@ -1502,17 +1502,17 @@
   {
     "source": "src/pet-sounds.js",
     "destination": "src/pet-sounds.js",
-    "sha256": "7730dbcaac44e598e81efb00a8ad28a709179e86bfb4852be833b93194c75916"
+    "sha256": "3684e9557c07813b7b6b7c37fb2db2e8cb30257da6b6d3184db45949cac6f711"
   },
   {
     "source": "src/pet-ui.js",
     "destination": "src/pet-ui.js",
-    "sha256": "3131c6012a9a709cf3db70815449c02bb7e11de4cc4f9af5b5476faf92a32da9"
+    "sha256": "35a7cec24b9a18d61a325f40354e1045f34d3798197f613d22e29adaa9eb2f05"
   },
   {
     "source": "src/pet.css",
     "destination": "src/pet.css",
-    "sha256": "638cb32f10209e94e20fbb04a91488273ef37c97491a2ac8225bfee7c944c254"
+    "sha256": "6bb3e443b60c111f69736749f3b86a7debe47f7e2a0b375cafc715786ee6bf37"
   },
   {
     "source": "src/talk-back.js",
@@ -1603,5 +1603,170 @@
     "source": "public/assets/pet/wardrobe.webp",
     "destination": "public/assets/pet/wardrobe.webp",
     "sha256": "35988c717dd70273308d96a8ebfd8defd5ee13682db13f1db1543f09c25858ae"
+  },
+  {
+    "source": "src/pet-performance.js",
+    "destination": "src/pet-performance.js",
+    "sha256": "6cf5ed7ce7a646fcc6de3b9b2890705482c5cf7ff1fbd101a7bbc9985b7e72a3"
+  },
+  {
+    "source": "tests/pet-polish.test.js",
+    "destination": "tests/pet-polish.test.js",
+    "sha256": "a2d09e10535fe500a4f3e7cb5aa6e46e1bd825fd2c857c3609cfead8f7f7a3a5"
+  },
+  {
+    "source": "public/assets/pet/audio/annoyed.wav",
+    "destination": "public/assets/pet/audio/annoyed.wav",
+    "sha256": "4b61bb378cb5d8cc74cde26d0a2a78ef06fb2bd5ea9768cf7fc5d9b56afbfb80"
+  },
+  {
+    "source": "public/assets/pet/audio/button.wav",
+    "destination": "public/assets/pet/audio/button.wav",
+    "sha256": "33a09f7d93c3135c5dc9457055f120e956a341b2015b648d4a333f901dfdcae6"
+  },
+  {
+    "source": "public/assets/pet/audio/chew.wav",
+    "destination": "public/assets/pet/audio/chew.wav",
+    "sha256": "6ecbfafaed3caf6c0b7ff74cde785627bf5aef90ed69635e44c40d186d049a30"
+  },
+  {
+    "source": "public/assets/pet/audio/chirp.wav",
+    "destination": "public/assets/pet/audio/chirp.wav",
+    "sha256": "73bc7df780132f3c0dc96c53522130a45e809bcdee62cce5ed15a16848e2eb96"
+  },
+  {
+    "source": "public/assets/pet/audio/coo.wav",
+    "destination": "public/assets/pet/audio/coo.wav",
+    "sha256": "c0124e16923d295540d527e03b4718647aa977f50ff31bca98d690d148c0436d"
+  },
+  {
+    "source": "public/assets/pet/audio/discomfort.wav",
+    "destination": "public/assets/pet/audio/discomfort.wav",
+    "sha256": "9ce2f868e228894b120fbc3cdba4bc218f7677762aba1335cd59ebc7fc128b35"
+  },
+  {
+    "source": "public/assets/pet/audio/drink.wav",
+    "destination": "public/assets/pet/audio/drink.wav",
+    "sha256": "d18e7c0c8c17397b623c3d4e7df33274af67e3db83ed2eb63a33996a4fa7bb48"
+  },
+  {
+    "source": "public/assets/pet/audio/excited.wav",
+    "destination": "public/assets/pet/audio/excited.wav",
+    "sha256": "5d07b757a184eb3b82e08d561b711af07bef361757b257ad0c0ec248fc90a45f"
+  },
+  {
+    "source": "public/assets/pet/audio/flush.wav",
+    "destination": "public/assets/pet/audio/flush.wav",
+    "sha256": "8ac4b6000e24335e1482e4c0da29c662404054a9a6f4251c0e770863dbc67d5f"
+  },
+  {
+    "source": "public/assets/pet/audio/happy.wav",
+    "destination": "public/assets/pet/audio/happy.wav",
+    "sha256": "f3d73e918676b6d589fe8fb5a81cd71b02266de4fdbb3ef040e0be2159885c13"
+  },
+  {
+    "source": "public/assets/pet/audio/lamp.wav",
+    "destination": "public/assets/pet/audio/lamp.wav",
+    "sha256": "61355a210a3f3d8578b5c1006d4d594e9c2d155adc53ccc983a170cfe7aff17d"
+  },
+  {
+    "source": "public/assets/pet/audio/landing.wav",
+    "destination": "public/assets/pet/audio/landing.wav",
+    "sha256": "bb5871f792f587eddc02477aed3117d360eb5038c58cf46878b4b91da7c652bd"
+  },
+  {
+    "source": "public/assets/pet/audio/laugh.wav",
+    "destination": "public/assets/pet/audio/laugh.wav",
+    "sha256": "4be11c5acece224866535e93a44e838f63ece3193b5bb8487c555196000822f0"
+  },
+  {
+    "source": "public/assets/pet/audio/pour.wav",
+    "destination": "public/assets/pet/audio/pour.wav",
+    "sha256": "2c0d1a232d4bac56a7c63f63289c8af7e2b0c3d864d846df094725614f268f26"
+  },
+  {
+    "source": "public/assets/pet/audio/reward.wav",
+    "destination": "public/assets/pet/audio/reward.wav",
+    "sha256": "6c0f1728f6031fda1843e4fcb911831ba5828720171c87677724cb11fd926201"
+  },
+  {
+    "source": "public/assets/pet/audio/ring.wav",
+    "destination": "public/assets/pet/audio/ring.wav",
+    "sha256": "ec12afe4ae0251277d22894a0c8adf2cc733de11c5b91df2115eb39032cd93d8"
+  },
+  {
+    "source": "public/assets/pet/audio/rinse.wav",
+    "destination": "public/assets/pet/audio/rinse.wav",
+    "sha256": "1061886ff93d589d05c0c7a5116d9322e219094ef291c85b4fcac49cabae98c7"
+  },
+  {
+    "source": "public/assets/pet/audio/scratch.wav",
+    "destination": "public/assets/pet/audio/scratch.wav",
+    "sha256": "0e52f3b7dee5bc4ede7e820ece113f9b661b836cb1d1f53afdcc16c680f6ba2a"
+  },
+  {
+    "source": "public/assets/pet/audio/scrub.wav",
+    "destination": "public/assets/pet/audio/scrub.wav",
+    "sha256": "09bfa5a078cfcae2e67796c084435133ca6cdfddee0b5564ac52b465e2e4d5b2"
+  },
+  {
+    "source": "public/assets/pet/audio/shower.wav",
+    "destination": "public/assets/pet/audio/shower.wav",
+    "sha256": "879d50328466b07d4e5df3405ec593c3ba7e2d6e66d8481056eceb2c529bcab9"
+  },
+  {
+    "source": "public/assets/pet/audio/snore.wav",
+    "destination": "public/assets/pet/audio/snore.wav",
+    "sha256": "c259788471d2d0a258c566a3c6f708c1315fca90f3f39b0be19316d73e658ea7"
+  },
+  {
+    "source": "public/assets/pet/audio/splash.wav",
+    "destination": "public/assets/pet/audio/splash.wav",
+    "sha256": "235a57238ffda329b2b3ad35f5788f6fdba05710cd8d977fbab41166d5b5ea13"
+  },
+  {
+    "source": "public/assets/pet/audio/squeak.wav",
+    "destination": "public/assets/pet/audio/squeak.wav",
+    "sha256": "e97b285ec4c9685654f55fc6690a2b7aa71d2a009a27b48803614dda4fbaa34e"
+  },
+  {
+    "source": "public/assets/pet/audio/surprise.wav",
+    "destination": "public/assets/pet/audio/surprise.wav",
+    "sha256": "fe0449319d45686e496dfac01474c4b5d725b6403c4ffa924c25455162d73bf6"
+  },
+  {
+    "source": "public/assets/pet/audio/swallow.wav",
+    "destination": "public/assets/pet/audio/swallow.wav",
+    "sha256": "d4717382f4bde31d49ad2f7e6331947e32f88e8abf9c738b6eaaf3631bdd668c"
+  },
+  {
+    "source": "public/assets/pet/audio/tired.wav",
+    "destination": "public/assets/pet/audio/tired.wav",
+    "sha256": "10f217842d9f853d6250dca370ae7a111d2ebfd942ae009a3ef70ef94a5a1d45"
+  },
+  {
+    "source": "public/assets/pet/audio/towel.wav",
+    "destination": "public/assets/pet/audio/towel.wav",
+    "sha256": "ceed54379e64a73ada589242bc24b52e25c522bbd1bf14d0491414e41b7e43b6"
+  },
+  {
+    "source": "public/assets/pet/audio/transition.wav",
+    "destination": "public/assets/pet/audio/transition.wav",
+    "sha256": "34f571f6fd6dfcce31d2956de0b75b514936637936568598f62f7e15ea3a3a60"
+  },
+  {
+    "source": "public/assets/pet/audio/wardrobe.wav",
+    "destination": "public/assets/pet/audio/wardrobe.wav",
+    "sha256": "9215fc237d70877cb92a5e519b039375b7f44244cde9d1ec946d7e7aa71cd638"
+  },
+  {
+    "source": "public/assets/pet/audio/wing.wav",
+    "destination": "public/assets/pet/audio/wing.wav",
+    "sha256": "11af3db0c44f6f871a9ac5dda21a9a31d617292d04364823d29aac26fcc821e0"
+  },
+  {
+    "source": "public/assets/pet/audio/yawn.wav",
+    "destination": "public/assets/pet/audio/yawn.wav",
+    "sha256": "9e99721fa0b2ac1132eadcffe462af22ae398193755b8962584a27d8f45bd980"
   }
 ]

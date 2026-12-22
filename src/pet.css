@@ -11,3 +11,7 @@
 #shell[data-pet-room=tummy] .pet-voice-entry{position:absolute;left:96px;bottom:112px;z-index:24;width:64px;height:76px;padding:0;border:0;background:none;pointer-events:auto;color:#fff2ba}
 .pet-voice-entry img{width:56px;height:56px}.pet-voice-entry span{display:block;font-size:10px}
 @media(prefers-reduced-motion:reduce){.pet-control:active{transform:none}}
+
+#pet-world-targets{position:absolute;inset:0;pointer-events:none;z-index:9}#pet-world-targets button{position:absolute;border:0;background:transparent;pointer-events:auto;touch-action:none;padding:0}.pet-control[data-pet-action=soap],.pet-control[data-pet-action=towel]{touch-action:none}.pet-dragging .pet-room-nav,.pet-dragging .food-header,.pet-dragging #pet-mic{pointer-events:none}.pet-dragging .pet-room-nav button,.pet-dragging .food-header button{pointer-events:none}.pet-control[data-selected=true]{filter:drop-shadow(0 0 6px #76ffee)}
+
+#overlay:has(.pet-choice-panel){background:transparent;backdrop-filter:none;align-items:flex-end;padding:12px 12px 105px}.pet-choice-panel.storybook{min-height:0;max-height:220px;padding:56px 22px 18px;width:min(100%,440px)}.pet-choice-panel .dialog-interior{max-height:130px}.pet-choice-panel .pet-look-grid{min-height:94px;gap:12px}.pet-choice-panel .dialog-topbar h1{font-size:17px}

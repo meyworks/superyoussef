@@ -77,9 +77,9 @@ export class RefinedFoodStation extends FoodStation{
   this.stage('bite','لقمة يوسف');this.app.effect('tap');
   food.setCrop(0,0,food.frame.realWidth*.58,food.frame.realHeight);food.setDisplaySize(44,44);
   if(!await this.pause(calm?90:230))return false;
-  food.visible=false;food.setCrop();this.stage('chew','نلعب مع يوسف');this.setMouth('chew');this.chewStarted=this.time.now;
+  food.visible=false;food.setCrop();this.app.effect('chew');this.stage('chew','نلعب مع يوسف');this.setMouth('chew');this.chewStarted=this.time.now;
   if(!await this.pause(calm?120:900))return false;
-  this.setMouth('closed');this.stage('swallow','رحلة سحرية');this.app.voice.play('swallow');
+  this.setMouth('closed');this.app.effect('swallow');this.stage('swallow','رحلة سحرية');this.app.voice.play('swallow');
   food.setVisible(true).setDisplaySize(21,21).setAlpha(.85);
   const tummy=()=>{const m=this.rig.portal.getWorldTransformMatrix();return{x:m.tx,y:m.ty};};
   if(!calm)this.time.addEvent({delay:120,repeat:4,callback:()=>{if(food.scene)this.spark(food.x,food.y,2);}});
