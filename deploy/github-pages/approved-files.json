@@ -7,7 +7,12 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": ".gitignore",
-    "sha256": "172d21c95f4a4fec4d126f15f99ebb34fee24ce3a2afd202504a7d86bee7bca5"
+    "sha256": "96cf50808f58673e7aa148ea8cac72c91f03ca8909c897c945a2e9d8e6efe2ce"
+  },
+  {
+    "source": "deploy/github-pages/README.public.md",
+    "destination": "README.md",
+    "sha256": "2cbc77d1a4cd57d05324adb7c9c9eb2baa17c8ae648c3d8bc3147074ee6ecaff"
   },
   {
     "source": "deploy/github-pages/README.public.md",
@@ -17,7 +22,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": "deploy/github-pages/repository.gitignore",
-    "sha256": "172d21c95f4a4fec4d126f15f99ebb34fee24ce3a2afd202504a7d86bee7bca5"
+    "sha256": "96cf50808f58673e7aa148ea8cac72c91f03ca8909c897c945a2e9d8e6efe2ce"
   },
   {
     "source": "index.html",
@@ -27,12 +32,12 @@
   {
     "source": "package-lock.json",
     "destination": "package-lock.json",
-    "sha256": "f312efe938a087734cd8b14511a96588b25e02285f6fa47cb93c29ab1cd1c1af"
+    "sha256": "91a367aba0e6fc71bb54755cfc2d38b60f9a855339a4a0e8034a57c6f4d379f9"
   },
   {
     "source": "package.json",
     "destination": "package.json",
-    "sha256": "780096c82a5070cb73b0bd9ec2734c609cb8894b11776ed8a8b1f31ce0cf1f97"
+    "sha256": "dd7697b8e7eab6b33acad236f34b6f1d612bb79b4f54fa68959d13e6ce4e0497"
   },
   {
     "source": "public/assets/adventure/assist.webp",
@@ -135,6 +140,11 @@
     "sha256": "131a13042dc29cd49e2ddaec62f1bd4058700932a9c47199b2ecfd4569e6fef9"
   },
   {
+    "source": "public/assets/adventure/voices/PROVENANCE.json",
+    "destination": "public/assets/adventure/voices/PROVENANCE.json",
+    "sha256": "99048cc355c304139e90de5d3a505c77bd25f6b75e46a46d4ed0d52120d57bc3"
+  },
+  {
     "source": "public/assets/adventure/voices/islandAssist.mp3",
     "destination": "public/assets/adventure/voices/islandAssist.mp3",
     "sha256": "cd3fbf1d3bf460884f50fa7a9db2651eb6de5fd8f29dc339c9814a454b507726"
@@ -143,11 +153,6 @@
     "source": "public/assets/adventure/voices/portalPreview.mp3",
     "destination": "public/assets/adventure/voices/portalPreview.mp3",
     "sha256": "484df2f8d775a8b005c76e4c60d2d7035605540148eb175fa32c9f4a70ad83e5"
-  },
-  {
-    "source": "public/assets/adventure/voices/PROVENANCE.json",
-    "destination": "public/assets/adventure/voices/PROVENANCE.json",
-    "sha256": "99048cc355c304139e90de5d3a505c77bd25f6b75e46a46d4ed0d52120d57bc3"
   },
   {
     "source": "public/assets/adventure/voices/storyFollow.mp3",
@@ -240,6 +245,11 @@
     "sha256": "2c1f0e1d89a627277e68ba20d08b877611e1ae49d977510a4b739ad5f150bdd2"
   },
   {
+    "source": "public/assets/bird/voices/PROVENANCE.json",
+    "destination": "public/assets/bird/voices/PROVENANCE.json",
+    "sha256": "7a50580b70b1d834a83ce3f682ee83437791097c279f5922c4da93c9024ec504"
+  },
+  {
     "source": "public/assets/bird/voices/birdDairy.mp3",
     "destination": "public/assets/bird/voices/birdDairy.mp3",
     "sha256": "5670f824a71f812276babc2b0acae601063b0e4864d6c3c6348f82f0a50688c9"
@@ -288,11 +298,6 @@
     "source": "public/assets/bird/voices/birdWater.mp3",
     "destination": "public/assets/bird/voices/birdWater.mp3",
     "sha256": "4978656410a1d471f1fcad2cbec9f000d253a53369b8528b8bb6cd3c0926c4b2"
-  },
-  {
-    "source": "public/assets/bird/voices/PROVENANCE.json",
-    "destination": "public/assets/bird/voices/PROVENANCE.json",
-    "sha256": "7a50580b70b1d834a83ce3f682ee83437791097c279f5922c4da93c9024ec504"
   },
   {
     "source": "public/assets/celebrate.wav",
@@ -880,6 +885,311 @@
     "sha256": "905aa23ce47660dbb52a52d5827d0e9b4243f23856c9e71ac7551da3e5cfbf34"
   },
   {
+    "source": "public/assets/pet/audio/annoyed.wav",
+    "destination": "public/assets/pet/audio/annoyed.wav",
+    "sha256": "4b61bb378cb5d8cc74cde26d0a2a78ef06fb2bd5ea9768cf7fc5d9b56afbfb80"
+  },
+  {
+    "source": "public/assets/pet/audio/button.wav",
+    "destination": "public/assets/pet/audio/button.wav",
+    "sha256": "33a09f7d93c3135c5dc9457055f120e956a341b2015b648d4a333f901dfdcae6"
+  },
+  {
+    "source": "public/assets/pet/audio/chew.wav",
+    "destination": "public/assets/pet/audio/chew.wav",
+    "sha256": "6ecbfafaed3caf6c0b7ff74cde785627bf5aef90ed69635e44c40d186d049a30"
+  },
+  {
+    "source": "public/assets/pet/audio/chirp.wav",
+    "destination": "public/assets/pet/audio/chirp.wav",
+    "sha256": "73bc7df780132f3c0dc96c53522130a45e809bcdee62cce5ed15a16848e2eb96"
+  },
+  {
+    "source": "public/assets/pet/audio/coo.wav",
+    "destination": "public/assets/pet/audio/coo.wav",
+    "sha256": "c0124e16923d295540d527e03b4718647aa977f50ff31bca98d690d148c0436d"
+  },
+  {
+    "source": "public/assets/pet/audio/discomfort.wav",
+    "destination": "public/assets/pet/audio/discomfort.wav",
+    "sha256": "9ce2f868e228894b120fbc3cdba4bc218f7677762aba1335cd59ebc7fc128b35"
+  },
+  {
+    "source": "public/assets/pet/audio/drink.wav",
+    "destination": "public/assets/pet/audio/drink.wav",
+    "sha256": "d18e7c0c8c17397b623c3d4e7df33274af67e3db83ed2eb63a33996a4fa7bb48"
+  },
+  {
+    "source": "public/assets/pet/audio/excited.wav",
+    "destination": "public/assets/pet/audio/excited.wav",
+    "sha256": "5d07b757a184eb3b82e08d561b711af07bef361757b257ad0c0ec248fc90a45f"
+  },
+  {
+    "source": "public/assets/pet/audio/flush.wav",
+    "destination": "public/assets/pet/audio/flush.wav",
+    "sha256": "8ac4b6000e24335e1482e4c0da29c662404054a9a6f4251c0e770863dbc67d5f"
+  },
+  {
+    "source": "public/assets/pet/audio/happy.wav",
+    "destination": "public/assets/pet/audio/happy.wav",
+    "sha256": "f3d73e918676b6d589fe8fb5a81cd71b02266de4fdbb3ef040e0be2159885c13"
+  },
+  {
+    "source": "public/assets/pet/audio/lamp.wav",
+    "destination": "public/assets/pet/audio/lamp.wav",
+    "sha256": "61355a210a3f3d8578b5c1006d4d594e9c2d155adc53ccc983a170cfe7aff17d"
+  },
+  {
+    "source": "public/assets/pet/audio/landing.wav",
+    "destination": "public/assets/pet/audio/landing.wav",
+    "sha256": "bb5871f792f587eddc02477aed3117d360eb5038c58cf46878b4b91da7c652bd"
+  },
+  {
+    "source": "public/assets/pet/audio/laugh.wav",
+    "destination": "public/assets/pet/audio/laugh.wav",
+    "sha256": "4be11c5acece224866535e93a44e838f63ece3193b5bb8487c555196000822f0"
+  },
+  {
+    "source": "public/assets/pet/audio/pour.wav",
+    "destination": "public/assets/pet/audio/pour.wav",
+    "sha256": "2c0d1a232d4bac56a7c63f63289c8af7e2b0c3d864d846df094725614f268f26"
+  },
+  {
+    "source": "public/assets/pet/audio/reward.wav",
+    "destination": "public/assets/pet/audio/reward.wav",
+    "sha256": "6c0f1728f6031fda1843e4fcb911831ba5828720171c87677724cb11fd926201"
+  },
+  {
+    "source": "public/assets/pet/audio/ring.wav",
+    "destination": "public/assets/pet/audio/ring.wav",
+    "sha256": "ec12afe4ae0251277d22894a0c8adf2cc733de11c5b91df2115eb39032cd93d8"
+  },
+  {
+    "source": "public/assets/pet/audio/rinse.wav",
+    "destination": "public/assets/pet/audio/rinse.wav",
+    "sha256": "1061886ff93d589d05c0c7a5116d9322e219094ef291c85b4fcac49cabae98c7"
+  },
+  {
+    "source": "public/assets/pet/audio/scratch.wav",
+    "destination": "public/assets/pet/audio/scratch.wav",
+    "sha256": "0e52f3b7dee5bc4ede7e820ece113f9b661b836cb1d1f53afdcc16c680f6ba2a"
+  },
+  {
+    "source": "public/assets/pet/audio/scrub.wav",
+    "destination": "public/assets/pet/audio/scrub.wav",
+    "sha256": "09bfa5a078cfcae2e67796c084435133ca6cdfddee0b5564ac52b465e2e4d5b2"
+  },
+  {
+    "source": "public/assets/pet/audio/shower.wav",
+    "destination": "public/assets/pet/audio/shower.wav",
+    "sha256": "879d50328466b07d4e5df3405ec593c3ba7e2d6e66d8481056eceb2c529bcab9"
+  },
+  {
+    "source": "public/assets/pet/audio/snore.wav",
+    "destination": "public/assets/pet/audio/snore.wav",
+    "sha256": "c259788471d2d0a258c566a3c6f708c1315fca90f3f39b0be19316d73e658ea7"
+  },
+  {
+    "source": "public/assets/pet/audio/splash.wav",
+    "destination": "public/assets/pet/audio/splash.wav",
+    "sha256": "235a57238ffda329b2b3ad35f5788f6fdba05710cd8d977fbab41166d5b5ea13"
+  },
+  {
+    "source": "public/assets/pet/audio/squeak.wav",
+    "destination": "public/assets/pet/audio/squeak.wav",
+    "sha256": "e97b285ec4c9685654f55fc6690a2b7aa71d2a009a27b48803614dda4fbaa34e"
+  },
+  {
+    "source": "public/assets/pet/audio/surprise.wav",
+    "destination": "public/assets/pet/audio/surprise.wav",
+    "sha256": "fe0449319d45686e496dfac01474c4b5d725b6403c4ffa924c25455162d73bf6"
+  },
+  {
+    "source": "public/assets/pet/audio/swallow.wav",
+    "destination": "public/assets/pet/audio/swallow.wav",
+    "sha256": "d4717382f4bde31d49ad2f7e6331947e32f88e8abf9c738b6eaaf3631bdd668c"
+  },
+  {
+    "source": "public/assets/pet/audio/tired.wav",
+    "destination": "public/assets/pet/audio/tired.wav",
+    "sha256": "10f217842d9f853d6250dca370ae7a111d2ebfd942ae009a3ef70ef94a5a1d45"
+  },
+  {
+    "source": "public/assets/pet/audio/towel.wav",
+    "destination": "public/assets/pet/audio/towel.wav",
+    "sha256": "ceed54379e64a73ada589242bc24b52e25c522bbd1bf14d0491414e41b7e43b6"
+  },
+  {
+    "source": "public/assets/pet/audio/transition.wav",
+    "destination": "public/assets/pet/audio/transition.wav",
+    "sha256": "34f571f6fd6dfcce31d2956de0b75b514936637936568598f62f7e15ea3a3a60"
+  },
+  {
+    "source": "public/assets/pet/audio/wardrobe.wav",
+    "destination": "public/assets/pet/audio/wardrobe.wav",
+    "sha256": "9215fc237d70877cb92a5e519b039375b7f44244cde9d1ec946d7e7aa71cd638"
+  },
+  {
+    "source": "public/assets/pet/audio/wing.wav",
+    "destination": "public/assets/pet/audio/wing.wav",
+    "sha256": "11af3db0c44f6f871a9ac5dda21a9a31d617292d04364823d29aac26fcc821e0"
+  },
+  {
+    "source": "public/assets/pet/audio/yawn.wav",
+    "destination": "public/assets/pet/audio/yawn.wav",
+    "sha256": "9e99721fa0b2ac1132eadcffe462af22ae398193755b8962584a27d8f45bd980"
+  },
+  {
+    "source": "public/assets/pet/bathroom.webp",
+    "destination": "public/assets/pet/bathroom.webp",
+    "sha256": "ab3d405ffe1fed7ffb4eed0738bfd1c28e12c613886adbd755623f86ab9886d2"
+  },
+  {
+    "source": "public/assets/pet/bedroom.webp",
+    "destination": "public/assets/pet/bedroom.webp",
+    "sha256": "2562a7ebdc587f77c80cbf8c46cd425c31111fd9b84f33b554407577461acc5a"
+  },
+  {
+    "source": "public/assets/pet/calm/CREDITS.json",
+    "destination": "public/assets/pet/calm/CREDITS.json",
+    "sha256": "00a3b6c6fab56769892d0dad656dc52eb083d97262acfd6fea8a42f3080287e2"
+  },
+  {
+    "source": "public/assets/pet/calm/bird-a.wav",
+    "destination": "public/assets/pet/calm/bird-a.wav",
+    "sha256": "bb15ddd3f4442b4524c77d04f2f98afa5709fcbe50d56c91a0a5425e39fdf97a"
+  },
+  {
+    "source": "public/assets/pet/calm/bird-b.wav",
+    "destination": "public/assets/pet/calm/bird-b.wav",
+    "sha256": "2806bd95c08c7673ca142e18a14f2772fda2ed07516f5f040e61234da56956e0"
+  },
+  {
+    "source": "public/assets/pet/calm/bird-c.wav",
+    "destination": "public/assets/pet/calm/bird-c.wav",
+    "sha256": "e14cb2ea7e3ec9544c40b7b411fdb58dac374a143560ec526911b06c902bbcf5"
+  },
+  {
+    "source": "public/assets/pet/calm/bubble-a.wav",
+    "destination": "public/assets/pet/calm/bubble-a.wav",
+    "sha256": "225b7ca4bad8d1f38333cf7793c040693fd7ee1746c35805e5202a36760f09f0"
+  },
+  {
+    "source": "public/assets/pet/calm/bubble-b.wav",
+    "destination": "public/assets/pet/calm/bubble-b.wav",
+    "sha256": "2b30742fb793e982fe9edd729ee49467ced57e0df342d0acb9fb8f5faef8932e"
+  },
+  {
+    "source": "public/assets/pet/calm/click.wav",
+    "destination": "public/assets/pet/calm/click.wav",
+    "sha256": "4846b16685139a350bf03399fbd79ae6cc14920331f12b1e8fa770f9b7d4ffc3"
+  },
+  {
+    "source": "public/assets/pet/calm/cloth-a.wav",
+    "destination": "public/assets/pet/calm/cloth-a.wav",
+    "sha256": "a42d7307c5a31a61c9be0889ab342d0401f9fa17c4ae392f3326fecebaf7d1ad"
+  },
+  {
+    "source": "public/assets/pet/calm/cloth-b.wav",
+    "destination": "public/assets/pet/calm/cloth-b.wav",
+    "sha256": "784444768e7f95ff376c338ba46addd5cbd85850fc8481b2c5baf7f8114000ed"
+  },
+  {
+    "source": "public/assets/pet/calm/reward.wav",
+    "destination": "public/assets/pet/calm/reward.wav",
+    "sha256": "f26e8b63e7629c13455c62024519438c254610eedad33d6f353e23efecdd8d2a"
+  },
+  {
+    "source": "public/assets/pet/calm/splash-a.wav",
+    "destination": "public/assets/pet/calm/splash-a.wav",
+    "sha256": "2c0b66f87dbb015bc31003e83a69df32ce2382374f9c726c697881a9bfb34ec3"
+  },
+  {
+    "source": "public/assets/pet/calm/splash-b.wav",
+    "destination": "public/assets/pet/calm/splash-b.wav",
+    "sha256": "b1abc073080a57889e426df8dab76b2077f07eafc4caeffb9b4b028ddda0fcb1"
+  },
+  {
+    "source": "public/assets/pet/calm/switch.wav",
+    "destination": "public/assets/pet/calm/switch.wav",
+    "sha256": "6d7f1e9b54812e8c0b03f8d757641f709c8fa65bba0fdf1a2d280eb4f8aa06d2"
+  },
+  {
+    "source": "public/assets/pet/calm/water.wav",
+    "destination": "public/assets/pet/calm/water.wav",
+    "sha256": "e2171aa935f3f328e852784c9c99fd9090771e94bbd0766b63349f1e1cebc5e2"
+  },
+  {
+    "source": "public/assets/pet/cream.webp",
+    "destination": "public/assets/pet/cream.webp",
+    "sha256": "22d617ec3af9f69b0cc4005e994a917299d3be6d5bfd88549dfe43d0217c7614"
+  },
+  {
+    "source": "public/assets/pet/glass.webp",
+    "destination": "public/assets/pet/glass.webp",
+    "sha256": "33d3a0a7a8721f1cbe2cf4a992707dc6582749d961140e0f0a4b1c0cb51b5306"
+  },
+  {
+    "source": "public/assets/pet/glasses.webp",
+    "destination": "public/assets/pet/glasses.webp",
+    "sha256": "bdad2560c03710c7d5294d0801deacc7229c9421b43352a6ae80a2bac66db52e"
+  },
+  {
+    "source": "public/assets/pet/hat.webp",
+    "destination": "public/assets/pet/hat.webp",
+    "sha256": "974db87f684ab7f70314787468aaf7f356fc5b04ceae487b72475071d54f71d6"
+  },
+  {
+    "source": "public/assets/pet/microphone.webp",
+    "destination": "public/assets/pet/microphone.webp",
+    "sha256": "3f962a28cf5c28321b9612a34c2321d7cd59e0c2ee57a7cc6f3938a47d9824f1"
+  },
+  {
+    "source": "public/assets/pet/mirror.webp",
+    "destination": "public/assets/pet/mirror.webp",
+    "sha256": "ea45d4b68f4fd70b8495997b8228bd151b4aac4bfa8914b607bae345a9a209b2"
+  },
+  {
+    "source": "public/assets/pet/phone.webp",
+    "destination": "public/assets/pet/phone.webp",
+    "sha256": "47b55b9810ca185687991d5a5ebfb4bf769fb6f93e158f45c41b3b91483177c2"
+  },
+  {
+    "source": "public/assets/pet/pie.webp",
+    "destination": "public/assets/pet/pie.webp",
+    "sha256": "f911c9b7f3a94bf35e1550b3d7317291bbf59e31bfa7be403504387b5e0fc966"
+  },
+  {
+    "source": "public/assets/pet/shower.webp",
+    "destination": "public/assets/pet/shower.webp",
+    "sha256": "310b18a76d3b75d881a1f97a162631c0c607257f00e943f4bb2c3f7f0ee9e2a6"
+  },
+  {
+    "source": "public/assets/pet/soap.webp",
+    "destination": "public/assets/pet/soap.webp",
+    "sha256": "bf6864432d8a6acc5e4dbfd54632c1b82673789910440c0417c6426423d6852d"
+  },
+  {
+    "source": "public/assets/pet/toilet.webp",
+    "destination": "public/assets/pet/toilet.webp",
+    "sha256": "31386f451b6c04bb1bfc0342bf3e2ca9e847e9f343b461f5c4ed6fca55b4791e"
+  },
+  {
+    "source": "public/assets/pet/towel.webp",
+    "destination": "public/assets/pet/towel.webp",
+    "sha256": "5ba4bbc6ddb805cae425ecea2c0ac5010880128f0e384e96da280c45b0f634ea"
+  },
+  {
+    "source": "public/assets/pet/visitor.webp",
+    "destination": "public/assets/pet/visitor.webp",
+    "sha256": "6effe806884979c95df3a527e28c2e89c5c80376b7c61e5e285886f3f5945117"
+  },
+  {
+    "source": "public/assets/pet/wardrobe.webp",
+    "destination": "public/assets/pet/wardrobe.webp",
+    "sha256": "35988c717dd70273308d96a8ebfd8defd5ee13682db13f1db1543f09c25858ae"
+  },
+  {
     "source": "public/assets/pwa/icon-192.png",
     "destination": "public/assets/pwa/icon-192.png",
     "sha256": "a7969b550904ec6f933e29144189da8a662fc21b73e9c8819d66036cd255714c"
@@ -1075,11 +1385,6 @@
     "sha256": "e7393ae3c74ad4680db31757f6aed6e11180833a74bed5e6dd561fe85f4387a4"
   },
   {
-    "source": "deploy/github-pages/README.public.md",
-    "destination": "README.md",
-    "sha256": "2cbc77d1a4cd57d05324adb7c9c9eb2baa17c8ae648c3d8bc3147074ee6ecaff"
-  },
-  {
     "source": "scripts/branding.mjs",
     "destination": "scripts/branding.mjs",
     "sha256": "c017ffbcd346668d1fbb9aa6334b460d011f4566992565f59a2c11b74aa49d7e"
@@ -1142,12 +1447,12 @@
   {
     "source": "src/backup.js",
     "destination": "src/backup.js",
-    "sha256": "9fbd35e6ef2f4db5bf5f4d9884453f69a95a023be193388c3f3de690337c84b4"
+    "sha256": "f86d1e2993f9e1f18576d548cf18a29e0b1ae0038f6d6ba0f0df60021d095010"
   },
   {
     "source": "src/bird-animation.js",
     "destination": "src/bird-animation.js",
-    "sha256": "2ede10a25844472a7edfc19536c8e902b917435332f115cc8b876cc761201405"
+    "sha256": "73bac821a9acd48748cfc22bccbb44946da578d6998935b0b11f5c66dbac0351"
   },
   {
     "source": "src/bird-mood.js",
@@ -1292,7 +1597,27 @@
   {
     "source": "src/mobile-beta-ui.js",
     "destination": "src/mobile-beta-ui.js",
-    "sha256": "7f7282373003468e0aec46b5cadd27eb3c2857fb5012128829804cd032858ef6"
+    "sha256": "96fec838cb0d70ae398b3e8bd2da1fd375647caa42387cad1722d5c588723289"
+  },
+  {
+    "source": "src/pet-audio-catalog.js",
+    "destination": "src/pet-audio-catalog.js",
+    "sha256": "3350e055ccb688f74c47ce939cb78baaab4869afb1b5d5dd42f67feaef8eba9b"
+  },
+  {
+    "source": "src/pet-controller.js",
+    "destination": "src/pet-controller.js",
+    "sha256": "852994f3b1b1b934440733fcb99fc60ca0d1bbc7ba9593d8cb1a967fcc338bba"
+  },
+  {
+    "source": "src/pet-domain.js",
+    "destination": "src/pet-domain.js",
+    "sha256": "4b1198e8cbbaf267303731436400bc9b1e1fd6c948aca39be7da655f01cb639a"
+  },
+  {
+    "source": "src/pet-gesture.js",
+    "destination": "src/pet-gesture.js",
+    "sha256": "575eebce3b6c60685ceb19615b4deeedd29caadb2c0b367fb29eb74f0d6ae3eb"
   },
   {
     "source": "src/pet-layout.js",
@@ -1300,9 +1625,39 @@
     "sha256": "c44017b3e702e44e699490955b85dd4cfdf0299c51e226f2f8ba6b33c8ef18f6"
   },
   {
+    "source": "src/pet-machine.js",
+    "destination": "src/pet-machine.js",
+    "sha256": "acc26fd8be44db127bee2d156870aab1fc0f770e282f853840fa29aab511ceba"
+  },
+  {
+    "source": "src/pet-performance.js",
+    "destination": "src/pet-performance.js",
+    "sha256": "80898e447bedb7f236a378b772dfb009211bfcddcc7414f429ece05745ca23cc"
+  },
+  {
     "source": "src/pet-rig.js",
     "destination": "src/pet-rig.js",
-    "sha256": "f00e8475a90801c85811a0ec2009702a406b0f1c08413981aa2312e66d7a9b49"
+    "sha256": "8c17dd64c8bf74f7d07d94dd7cde926d7fe002492d6fb57a7cbf97355493d540"
+  },
+  {
+    "source": "src/pet-sounds.js",
+    "destination": "src/pet-sounds.js",
+    "sha256": "454373bc2773adc30cbfbe5a67825b2c08f1ea6902262d2bfdf373f71bea87cb"
+  },
+  {
+    "source": "src/pet-surface.js",
+    "destination": "src/pet-surface.js",
+    "sha256": "057700d8d410f3c1a6fcb50637f470257545956ed82f3720e62f41f67bea8906"
+  },
+  {
+    "source": "src/pet-ui.js",
+    "destination": "src/pet-ui.js",
+    "sha256": "35a7cec24b9a18d61a325f40354e1045f34d3798197f613d22e29adaa9eb2f05"
+  },
+  {
+    "source": "src/pet.css",
+    "destination": "src/pet.css",
+    "sha256": "c23665945022b45177bb03fcdc0c8eab030b144f1168648f016b71a9d8d2a8ed"
   },
   {
     "source": "src/premium-scenes.js",
@@ -1317,7 +1672,7 @@
   {
     "source": "src/premium.js",
     "destination": "src/premium.js",
-    "sha256": "847192dbc64c739b242c49e4973331926bdf4cc3f3cd405733f5ce3119313391"
+    "sha256": "806eb90ee8f9d5627706522ad0c86bf07dd5a7337a26ecb4f80e1258bc395a0f"
   },
   {
     "source": "src/pwa.js",
@@ -1337,7 +1692,7 @@
   {
     "source": "src/refined-tummy-world.js",
     "destination": "src/refined-tummy-world.js",
-    "sha256": "f9b180e3c24d22e1a687738602a4c9d4896fb910fba331e1e8569b27eb53bb1a"
+    "sha256": "18f8fece66d2a11d3b30096c32386c906a781216ebadceef8a79f5b881239fba"
   },
   {
     "source": "src/rig-parts.json",
@@ -1378,6 +1733,11 @@
     "source": "src/style.css",
     "destination": "src/style.css",
     "sha256": "00d31fe20faebfee8cdb10ad67861a7020444d771d04bcd92ea94ab69dc2ac03"
+  },
+  {
+    "source": "src/talk-back.js",
+    "destination": "src/talk-back.js",
+    "sha256": "de0e218e938ac7a0f5c0db3456e4f76cff1af22381bb001bdec32c1921326cc9"
   },
   {
     "source": "src/touch-ui.css",
@@ -1470,54 +1830,9 @@
     "sha256": "b7d7b756c7e17f3c6f09f58557341ff6ef6b318eaebcc8f79fd7c4997f0cfde2"
   },
   {
-    "source": "tests/ui-layout.test.js",
-    "destination": "tests/ui-layout.test.js",
-    "sha256": "d72d0c247d532582a63306ea83498074db3a54054ec9d22fa24b2febdf0efaf4"
-  },
-  {
-    "source": "vite.config.js",
-    "destination": "vite.config.js",
-    "sha256": "eb099aa5d144bd974e46edc1d6bf53852d3444ab9dd6e81ca1a982cb01285e9d"
-  },
-  {
-    "source": "src/pet-controller.js",
-    "destination": "src/pet-controller.js",
-    "sha256": "4f7b2c1896720b624814189a5dbfe7f80d41a9d5a7017030c65551f5f4fa92c7"
-  },
-  {
-    "source": "src/pet-domain.js",
-    "destination": "src/pet-domain.js",
-    "sha256": "4b1198e8cbbaf267303731436400bc9b1e1fd6c948aca39be7da655f01cb639a"
-  },
-  {
-    "source": "src/pet-gesture.js",
-    "destination": "src/pet-gesture.js",
-    "sha256": "575eebce3b6c60685ceb19615b4deeedd29caadb2c0b367fb29eb74f0d6ae3eb"
-  },
-  {
-    "source": "src/pet-machine.js",
-    "destination": "src/pet-machine.js",
-    "sha256": "acc26fd8be44db127bee2d156870aab1fc0f770e282f853840fa29aab511ceba"
-  },
-  {
-    "source": "src/pet-sounds.js",
-    "destination": "src/pet-sounds.js",
-    "sha256": "3684e9557c07813b7b6b7c37fb2db2e8cb30257da6b6d3184db45949cac6f711"
-  },
-  {
-    "source": "src/pet-ui.js",
-    "destination": "src/pet-ui.js",
-    "sha256": "35a7cec24b9a18d61a325f40354e1045f34d3798197f613d22e29adaa9eb2f05"
-  },
-  {
-    "source": "src/pet.css",
-    "destination": "src/pet.css",
-    "sha256": "6bb3e443b60c111f69736749f3b86a7debe47f7e2a0b375cafc715786ee6bf37"
-  },
-  {
-    "source": "src/talk-back.js",
-    "destination": "src/talk-back.js",
-    "sha256": "de0e218e938ac7a0f5c0db3456e4f76cff1af22381bb001bdec32c1921326cc9"
+    "source": "tests/pet-contact.test.js",
+    "destination": "tests/pet-contact.test.js",
+    "sha256": "06f081266eace66850e66d9796b55705ceb9e18663d19bcda9e299bf8c172e06"
   },
   {
     "source": "tests/pet-expansion.test.js",
@@ -1525,248 +1840,18 @@
     "sha256": "8b11aa2adb816605aea48651a6328dfaaf71030c21ee23685b9a786e21843bb2"
   },
   {
-    "source": "public/assets/pet/bathroom.webp",
-    "destination": "public/assets/pet/bathroom.webp",
-    "sha256": "ab3d405ffe1fed7ffb4eed0738bfd1c28e12c613886adbd755623f86ab9886d2"
-  },
-  {
-    "source": "public/assets/pet/bedroom.webp",
-    "destination": "public/assets/pet/bedroom.webp",
-    "sha256": "2562a7ebdc587f77c80cbf8c46cd425c31111fd9b84f33b554407577461acc5a"
-  },
-  {
-    "source": "public/assets/pet/cream.webp",
-    "destination": "public/assets/pet/cream.webp",
-    "sha256": "22d617ec3af9f69b0cc4005e994a917299d3be6d5bfd88549dfe43d0217c7614"
-  },
-  {
-    "source": "public/assets/pet/glass.webp",
-    "destination": "public/assets/pet/glass.webp",
-    "sha256": "33d3a0a7a8721f1cbe2cf4a992707dc6582749d961140e0f0a4b1c0cb51b5306"
-  },
-  {
-    "source": "public/assets/pet/glasses.webp",
-    "destination": "public/assets/pet/glasses.webp",
-    "sha256": "bdad2560c03710c7d5294d0801deacc7229c9421b43352a6ae80a2bac66db52e"
-  },
-  {
-    "source": "public/assets/pet/hat.webp",
-    "destination": "public/assets/pet/hat.webp",
-    "sha256": "974db87f684ab7f70314787468aaf7f356fc5b04ceae487b72475071d54f71d6"
-  },
-  {
-    "source": "public/assets/pet/microphone.webp",
-    "destination": "public/assets/pet/microphone.webp",
-    "sha256": "3f962a28cf5c28321b9612a34c2321d7cd59e0c2ee57a7cc6f3938a47d9824f1"
-  },
-  {
-    "source": "public/assets/pet/mirror.webp",
-    "destination": "public/assets/pet/mirror.webp",
-    "sha256": "ea45d4b68f4fd70b8495997b8228bd151b4aac4bfa8914b607bae345a9a209b2"
-  },
-  {
-    "source": "public/assets/pet/phone.webp",
-    "destination": "public/assets/pet/phone.webp",
-    "sha256": "47b55b9810ca185687991d5a5ebfb4bf769fb6f93e158f45c41b3b91483177c2"
-  },
-  {
-    "source": "public/assets/pet/pie.webp",
-    "destination": "public/assets/pet/pie.webp",
-    "sha256": "f911c9b7f3a94bf35e1550b3d7317291bbf59e31bfa7be403504387b5e0fc966"
-  },
-  {
-    "source": "public/assets/pet/shower.webp",
-    "destination": "public/assets/pet/shower.webp",
-    "sha256": "310b18a76d3b75d881a1f97a162631c0c607257f00e943f4bb2c3f7f0ee9e2a6"
-  },
-  {
-    "source": "public/assets/pet/soap.webp",
-    "destination": "public/assets/pet/soap.webp",
-    "sha256": "bf6864432d8a6acc5e4dbfd54632c1b82673789910440c0417c6426423d6852d"
-  },
-  {
-    "source": "public/assets/pet/toilet.webp",
-    "destination": "public/assets/pet/toilet.webp",
-    "sha256": "31386f451b6c04bb1bfc0342bf3e2ca9e847e9f343b461f5c4ed6fca55b4791e"
-  },
-  {
-    "source": "public/assets/pet/towel.webp",
-    "destination": "public/assets/pet/towel.webp",
-    "sha256": "5ba4bbc6ddb805cae425ecea2c0ac5010880128f0e384e96da280c45b0f634ea"
-  },
-  {
-    "source": "public/assets/pet/visitor.webp",
-    "destination": "public/assets/pet/visitor.webp",
-    "sha256": "6effe806884979c95df3a527e28c2e89c5c80376b7c61e5e285886f3f5945117"
-  },
-  {
-    "source": "public/assets/pet/wardrobe.webp",
-    "destination": "public/assets/pet/wardrobe.webp",
-    "sha256": "35988c717dd70273308d96a8ebfd8defd5ee13682db13f1db1543f09c25858ae"
-  },
-  {
-    "source": "src/pet-performance.js",
-    "destination": "src/pet-performance.js",
-    "sha256": "6cf5ed7ce7a646fcc6de3b9b2890705482c5cf7ff1fbd101a7bbc9985b7e72a3"
-  },
-  {
     "source": "tests/pet-polish.test.js",
     "destination": "tests/pet-polish.test.js",
     "sha256": "a2d09e10535fe500a4f3e7cb5aa6e46e1bd825fd2c857c3609cfead8f7f7a3a5"
   },
   {
-    "source": "public/assets/pet/audio/annoyed.wav",
-    "destination": "public/assets/pet/audio/annoyed.wav",
-    "sha256": "4b61bb378cb5d8cc74cde26d0a2a78ef06fb2bd5ea9768cf7fc5d9b56afbfb80"
+    "source": "tests/ui-layout.test.js",
+    "destination": "tests/ui-layout.test.js",
+    "sha256": "d72d0c247d532582a63306ea83498074db3a54054ec9d22fa24b2febdf0efaf4"
   },
   {
-    "source": "public/assets/pet/audio/button.wav",
-    "destination": "public/assets/pet/audio/button.wav",
-    "sha256": "33a09f7d93c3135c5dc9457055f120e956a341b2015b648d4a333f901dfdcae6"
-  },
-  {
-    "source": "public/assets/pet/audio/chew.wav",
-    "destination": "public/assets/pet/audio/chew.wav",
-    "sha256": "6ecbfafaed3caf6c0b7ff74cde785627bf5aef90ed69635e44c40d186d049a30"
-  },
-  {
-    "source": "public/assets/pet/audio/chirp.wav",
-    "destination": "public/assets/pet/audio/chirp.wav",
-    "sha256": "73bc7df780132f3c0dc96c53522130a45e809bcdee62cce5ed15a16848e2eb96"
-  },
-  {
-    "source": "public/assets/pet/audio/coo.wav",
-    "destination": "public/assets/pet/audio/coo.wav",
-    "sha256": "c0124e16923d295540d527e03b4718647aa977f50ff31bca98d690d148c0436d"
-  },
-  {
-    "source": "public/assets/pet/audio/discomfort.wav",
-    "destination": "public/assets/pet/audio/discomfort.wav",
-    "sha256": "9ce2f868e228894b120fbc3cdba4bc218f7677762aba1335cd59ebc7fc128b35"
-  },
-  {
-    "source": "public/assets/pet/audio/drink.wav",
-    "destination": "public/assets/pet/audio/drink.wav",
-    "sha256": "d18e7c0c8c17397b623c3d4e7df33274af67e3db83ed2eb63a33996a4fa7bb48"
-  },
-  {
-    "source": "public/assets/pet/audio/excited.wav",
-    "destination": "public/assets/pet/audio/excited.wav",
-    "sha256": "5d07b757a184eb3b82e08d561b711af07bef361757b257ad0c0ec248fc90a45f"
-  },
-  {
-    "source": "public/assets/pet/audio/flush.wav",
-    "destination": "public/assets/pet/audio/flush.wav",
-    "sha256": "8ac4b6000e24335e1482e4c0da29c662404054a9a6f4251c0e770863dbc67d5f"
-  },
-  {
-    "source": "public/assets/pet/audio/happy.wav",
-    "destination": "public/assets/pet/audio/happy.wav",
-    "sha256": "f3d73e918676b6d589fe8fb5a81cd71b02266de4fdbb3ef040e0be2159885c13"
-  },
-  {
-    "source": "public/assets/pet/audio/lamp.wav",
-    "destination": "public/assets/pet/audio/lamp.wav",
-    "sha256": "61355a210a3f3d8578b5c1006d4d594e9c2d155adc53ccc983a170cfe7aff17d"
-  },
-  {
-    "source": "public/assets/pet/audio/landing.wav",
-    "destination": "public/assets/pet/audio/landing.wav",
-    "sha256": "bb5871f792f587eddc02477aed3117d360eb5038c58cf46878b4b91da7c652bd"
-  },
-  {
-    "source": "public/assets/pet/audio/laugh.wav",
-    "destination": "public/assets/pet/audio/laugh.wav",
-    "sha256": "4be11c5acece224866535e93a44e838f63ece3193b5bb8487c555196000822f0"
-  },
-  {
-    "source": "public/assets/pet/audio/pour.wav",
-    "destination": "public/assets/pet/audio/pour.wav",
-    "sha256": "2c0d1a232d4bac56a7c63f63289c8af7e2b0c3d864d846df094725614f268f26"
-  },
-  {
-    "source": "public/assets/pet/audio/reward.wav",
-    "destination": "public/assets/pet/audio/reward.wav",
-    "sha256": "6c0f1728f6031fda1843e4fcb911831ba5828720171c87677724cb11fd926201"
-  },
-  {
-    "source": "public/assets/pet/audio/ring.wav",
-    "destination": "public/assets/pet/audio/ring.wav",
-    "sha256": "ec12afe4ae0251277d22894a0c8adf2cc733de11c5b91df2115eb39032cd93d8"
-  },
-  {
-    "source": "public/assets/pet/audio/rinse.wav",
-    "destination": "public/assets/pet/audio/rinse.wav",
-    "sha256": "1061886ff93d589d05c0c7a5116d9322e219094ef291c85b4fcac49cabae98c7"
-  },
-  {
-    "source": "public/assets/pet/audio/scratch.wav",
-    "destination": "public/assets/pet/audio/scratch.wav",
-    "sha256": "0e52f3b7dee5bc4ede7e820ece113f9b661b836cb1d1f53afdcc16c680f6ba2a"
-  },
-  {
-    "source": "public/assets/pet/audio/scrub.wav",
-    "destination": "public/assets/pet/audio/scrub.wav",
-    "sha256": "09bfa5a078cfcae2e67796c084435133ca6cdfddee0b5564ac52b465e2e4d5b2"
-  },
-  {
-    "source": "public/assets/pet/audio/shower.wav",
-    "destination": "public/assets/pet/audio/shower.wav",
-    "sha256": "879d50328466b07d4e5df3405ec593c3ba7e2d6e66d8481056eceb2c529bcab9"
-  },
-  {
-    "source": "public/assets/pet/audio/snore.wav",
-    "destination": "public/assets/pet/audio/snore.wav",
-    "sha256": "c259788471d2d0a258c566a3c6f708c1315fca90f3f39b0be19316d73e658ea7"
-  },
-  {
-    "source": "public/assets/pet/audio/splash.wav",
-    "destination": "public/assets/pet/audio/splash.wav",
-    "sha256": "235a57238ffda329b2b3ad35f5788f6fdba05710cd8d977fbab41166d5b5ea13"
-  },
-  {
-    "source": "public/assets/pet/audio/squeak.wav",
-    "destination": "public/assets/pet/audio/squeak.wav",
-    "sha256": "e97b285ec4c9685654f55fc6690a2b7aa71d2a009a27b48803614dda4fbaa34e"
-  },
-  {
-    "source": "public/assets/pet/audio/surprise.wav",
-    "destination": "public/assets/pet/audio/surprise.wav",
-    "sha256": "fe0449319d45686e496dfac01474c4b5d725b6403c4ffa924c25455162d73bf6"
-  },
-  {
-    "source": "public/assets/pet/audio/swallow.wav",
-    "destination": "public/assets/pet/audio/swallow.wav",
-    "sha256": "d4717382f4bde31d49ad2f7e6331947e32f88e8abf9c738b6eaaf3631bdd668c"
-  },
-  {
-    "source": "public/assets/pet/audio/tired.wav",
-    "destination": "public/assets/pet/audio/tired.wav",
-    "sha256": "10f217842d9f853d6250dca370ae7a111d2ebfd942ae009a3ef70ef94a5a1d45"
-  },
-  {
-    "source": "public/assets/pet/audio/towel.wav",
-    "destination": "public/assets/pet/audio/towel.wav",
-    "sha256": "ceed54379e64a73ada589242bc24b52e25c522bbd1bf14d0491414e41b7e43b6"
-  },
-  {
-    "source": "public/assets/pet/audio/transition.wav",
-    "destination": "public/assets/pet/audio/transition.wav",
-    "sha256": "34f571f6fd6dfcce31d2956de0b75b514936637936568598f62f7e15ea3a3a60"
-  },
-  {
-    "source": "public/assets/pet/audio/wardrobe.wav",
-    "destination": "public/assets/pet/audio/wardrobe.wav",
-    "sha256": "9215fc237d70877cb92a5e519b039375b7f44244cde9d1ec946d7e7aa71cd638"
-  },
-  {
-    "source": "public/assets/pet/audio/wing.wav",
-    "destination": "public/assets/pet/audio/wing.wav",
-    "sha256": "11af3db0c44f6f871a9ac5dda21a9a31d617292d04364823d29aac26fcc821e0"
-  },
-  {
-    "source": "public/assets/pet/audio/yawn.wav",
-    "destination": "public/assets/pet/audio/yawn.wav",
-    "sha256": "9e99721fa0b2ac1132eadcffe462af22ae398193755b8962584a27d8f45bd980"
+    "source": "vite.config.js",
+    "destination": "vite.config.js",
+    "sha256": "84677fbe46c813df204825574d6f877faa9017d3b1bd6c98689dd86db21fb391"
   }
 ]

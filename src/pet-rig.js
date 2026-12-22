@@ -14,12 +14,18 @@ function tintPixels(ctx,c,appearance,wholeFeather=false){const im=ctx.getImageDa
  ctx.putImageData(im,0,0);
 }
 export class PetRig{
- constructor(scene){this.scene=scene;this.root=scene.bird;this.animator=scene.birdAnimator;this.gaze={x:0,y:0};this.look='';
+ constructor(scene){
+  texture(scene,'pet-foam',scene.textures.get('pet-cream').getSourceImage(),(ctx,c)=>{const im=ctx.getImageData(0,0,c.width,c.height),p=im.data;for(let i=0;i<p.length;i+=4)if(p[i]>p[i+1]*1.12&&p[i]>p[i+2]*1.12)p[i+3]=0;ctx.putImageData(im,0,0);});
+this.scene=scene;this.root=scene.bird;this.animator=scene.birdAnimator;this.gaze={x:0,y:0};this.look='';
   this.tail=scene.add.image(-60,57,'v2-wing-left').setDisplaySize(48,60).setAngle(-42);this.root.addAt(this.tail,0);
   this.feet=[scene.add.image(7,91,'rig-bird-body-idle'),scene.add.image(53,91,'rig-bird-body-idle')];this.root.add(this.feet);
   this.hat=scene.add.image(0,0,'pet-hat').setDisplaySize(110,73);this.glasses=scene.add.image(0,0,'pet-glasses').setDisplaySize(87,43.5);this.root.add([this.hat,this.glasses]);
   this.root.bringToTop(this.hat);this.root.bringToTop(this.glasses);this.cachedLooks=scene.textures.petLookCache||[];
   scene.head.setOrigin(.56,.56).setX(10.8);this.animator.headBaseY=11.88;
+  const parts=new Set([scene.leftWing,scene.rightWing,scene.body,scene.head,this.tail,...this.feet,this.hat,this.glasses]);
+  const ordered=this.root.list.filter(n=>parts.has(n));this.awakeGroup=scene.add.container(0,0);this.root.add(this.awakeGroup);this.awakeGroup.add(ordered);this.root.moveBelow(this.awakeGroup,scene.sleep);this.restPose=0;
+  this.bedMaskShape=scene.make.graphics({x:0,y:0,add:false});this.bedMask=this.bedMaskShape.createGeometryMask();
+
  }
  apply(appearance){
   const signature=JSON.stringify(appearance);if(this.look===signature)return;this.look=signature;this.appearance=appearance;const scene=this.scene,code=Object.values(appearance).join('-');
@@ -39,22 +45,33 @@ export class PetRig{
   const scene=this.scene,head=scene.head,active=options.petAction||{},t=time/1000,calm=scene.app.save.settings.reducedMotion;
   const blink=options.petBlink||active.type==='stroke'||options.sleeping||head.texture.key===this.keys.blink;
   if(blink)head.setTexture(this.keys.blink);
-  const talking=options.talkLevel||0,dynamicMouth=['playback','listening'].includes(options.voicePhase)||['phone','milk','belly','settle'].includes(active.type),open=options.voicePhase==='playback'?.35+talking*.65:options.voicePhase==='listening'?.4:['phone','milk','belly','settle'].includes(active.type)?.45+Math.abs(Math.sin(t*16))*.5:.9;
-  const tracking=Math.abs(this.gaze.x)+Math.abs(this.gaze.y)>.08;
-  const signature=[blink,this.look,Math.round(open*20),Math.round(this.gaze.x*20),Math.round(this.gaze.y*20)].join(':');if((dynamicMouth||tracking)&&signature!==this.lastSignature&&(!this.lastWarp||time-this.lastWarp>40)){this.lastSignature=signature;
-   this.lastWarp=time;const key=blink?this.keys.blink:this.keys.idle,source=scene.textures.get(key).getSourceImage();this.warpSource=key;
+  const tracking=Math.abs(this.gaze.x)+Math.abs(this.gaze.y)>.08,eyeSignature=this.look+':'+Math.round(this.gaze.x*20)+':'+Math.round(this.gaze.y*20);
+  if(tracking&&!blink&&eyeSignature!==this.lastEyeSignature&&(!this.lastWarp||time-this.lastWarp>80)){
+   this.lastWarp=time;const source=scene.textures.get(this.keys.idle).getSourceImage();this.warpSource=this.keys.idle;
    if(!this.warpCanvas){this.warpCanvas=document.createElement('canvas');this.warpCanvas.width=source.width;this.warpCanvas.height=source.height;this.warpTexture=scene.textures.addCanvas('pet-live-beak-'+scene.sys.settings.key,this.warpCanvas);}
-   const ctx=this.warpCanvas.getContext('2d'),w=source.width,h=source.height;ctx.clearRect(0,0,w,h);
-   for(let x=0;x<w;x+=12){const weight=Math.exp(-(((x/w-.70)/.1)**2)),top=h*.39,bottom=h*.52,end=h*.575,compressed=(bottom-top)*(1-(1-open)*.48*weight);ctx.drawImage(source,x,0,12,top,x,0,12,top);ctx.drawImage(source,x,top,12,bottom-top,x,top,12,compressed);ctx.drawImage(source,x,bottom,12,end-bottom,x,top+compressed,12,end-top-compressed);ctx.drawImage(source,x,end,12,h-end,x,end,12,h-end);}
+   const ctx=this.warpCanvas.getContext('2d'),w=source.width,h=source.height;ctx.clearRect(0,0,w,h);ctx.drawImage(source,0,0);
    if(tracking&&!blink){const original=source.getContext('2d').getImageData(0,0,w,h).data;for(const[cx,cy,rx,ry]of [[.5575*w,.366*h,.06*w,.06*h],[.7675*w,.343*h,.045*w,.05*h]]){const x0=Math.floor(cx-rx),y0=Math.floor(cy-ry),width=Math.ceil(rx*2),height=Math.ceil(ry*2),patch=ctx.getImageData(x0,y0,width,height);for(let py=0;py<height;py++)for(let px=0;px<width;px++){const dx=(x0+px-cx)/rx,dy=(y0+py-cy)/ry,r=dx*dx+dy*dy;if(r>=1)continue;const weight=(1-r)**2,sx=Math.max(0,Math.min(w-1,Math.round(x0+px-this.gaze.x*3*weight))),sy=Math.max(0,Math.min(h-1,Math.round(y0+py-this.gaze.y*2*weight))),i=(sy*w+sx)*4,j=(py*width+px)*4;for(let k=0;k<4;k++)patch.data[j+k]=original[i+k];}ctx.putImageData(patch,x0,y0);}}
-   this.warpTexture.refresh();head.setTexture(this.warpTexture);
-  }else if(dynamicMouth||tracking)head.setTexture(this.warpTexture||this.keys.idle);
-  if(!this.wetSheen){this.wetSheen=scene.add.image(0,0,scene.body.texture.key).setDisplaySize(180,198).setTint(0x659eca);this.root.add(this.wetSheen);this.root.moveBelow(this.wetSheen,head);}this.wetSheen.setTexture(scene.body.texture.key).setPosition(scene.body.x,scene.body.y).setDisplaySize(scene.body.displayWidth,scene.body.displayHeight).setAlpha((options.wetness||0)*.32*scene.body.alpha);if(!this.wetDrops){this.wetDrops=[[-25,-30],[20,-65],[60,0],[5,25],[48,49],[14,70]].map(([x,y],i)=>{const image=scene.add.image(x,y,'magic-glow').setDisplaySize(3.5,8).setTint(0xa8f4ff);this.root.add(image);return{image,x,y,i};});}for(const d of this.wetDrops){let x=d.x,y=d.y;if(d.i<3){const dx=x-10.8,dy=y-11.88,a=head.rotation;x=head.x+Math.cos(a)*dx-Math.sin(a)*dy;y=head.y+Math.sin(a)*dx+Math.cos(a)*dy;}else{x+=scene.body.x;y+=scene.body.y;}d.image.setPosition(x,y+(calm?0:Math.sin(t*2+d.i)*1.2)).setAlpha((options.wetness||0)*.75*(d.i<3?head.alpha:scene.body.alpha)).setVisible((options.wetness||0)>.02);}
- const torsoVisible=scene.body.alpha;this.feet.forEach((f,i)=>{const lift=calm?0:active.type==='scratch'&&i===0?20-20*Math.max(0,Math.min(1,(time-active.started-650)/650)):active.type==='walk'?Math.max(0,Math.sin(t*10+i*Math.PI))*7:active.type===(i?'right-foot':'left-foot')?Math.abs(Math.sin(t*9))*10:0;f.setPosition(i?56:5,86.5-lift).setAlpha(active.type==='toilet'?0:torsoVisible);f.angle=lift*(i?-1:1);});
-  this.tail.angle=-42+(calm?0:Math.sin(t*3)*4)+(active.type==='tail'?Math.sin(t*14)*12:0);this.tail.alpha=torsoVisible;
+   this.warpTexture.refresh();this.lastEyeSignature=eyeSignature;head.setTexture(this.warpTexture);
+  }else if(tracking&&!blink&&this.warpTexture&&this.lastEyeSignature===eyeSignature)head.setTexture(this.warpTexture);else if(!blink)head.setTexture(this.keys.idle);
+  if(!scene.textures.exists('pet-water-bead'))texture(scene,'pet-water-bead',scene.textures.get('game-ui-water').getSourceImage(),(ctx,c)=>{const w=c.width,h=c.height;ctx.globalCompositeOperation='destination-in';ctx.beginPath();ctx.moveTo(w*.5,h*.15);ctx.bezierCurveTo(w*.64,h*.36,w*.82,h*.58,w*.78,h*.71);ctx.bezierCurveTo(w*.72,h*.92,w*.28,h*.92,w*.22,h*.71);ctx.bezierCurveTo(w*.18,h*.58,w*.36,h*.36,w*.5,h*.15);ctx.fill();ctx.globalCompositeOperation='source-over';});
+  if(!this.wetSheen){this.wetSheen=scene.add.image(0,0,scene.body.texture.key).setTint(0x659eca);this.awakeGroup.add(this.wetSheen);this.awakeGroup.moveBelow(this.wetSheen,head);}
+  this.wetSheen.setTexture(scene.body.texture.key).setPosition(scene.body.x,scene.body.y).setDisplaySize(scene.body.displayWidth,scene.body.displayHeight).setAlpha((options.wetness||0)*.24*scene.body.alpha);
+  if(!this.wetDrops)this.wetDrops=[[-25,-12],[65,-10],[16,-93],[8,36],[42,50],[13,70],[-90,15],[100,10]].map(([x,y],i)=>{const image=scene.add.image(x,y,'pet-water-bead').setDisplaySize(11,16);this.awakeGroup.add(image);return{image,x,y,i};});
+  for(const d of this.wetDrops){let x=d.x,y=d.y;if(d.i<3){const dx=x-10.8,dy=y-11.88,a=head.rotation;x=head.x+Math.cos(a)*dx-Math.sin(a)*dy;y=head.y+Math.sin(a)*dx+Math.cos(a)*dy;}d.image.setPosition(x,y).setAlpha((options.wetness||0)*.9*(d.i<3?head.alpha:scene.body.alpha)).setVisible((options.wetness||0)>.02);}
+ const torsoVisible=scene.body.alpha;this.feet.forEach((f,i)=>{const lift=calm?0:active.type==='scratch'&&i===0?4-4*Math.max(0,Math.min(1,(time-active.started-650)/650)):active.type==='walk'?Math.max(0,Math.sin(t*5+i*Math.PI))*3:active.type===(i?'right-foot':'left-foot')?Math.sin(Math.min(1,(time-active.started)/1200)*Math.PI)*3:0;f.setPosition(i?56:5,86.5-lift).setAlpha(active.type==='toilet'?0:torsoVisible);f.angle=0;});
+  this.tail.angle=-42+(calm?0:Math.sin(t*1.8)*.6);this.tail.alpha=torsoVisible;
   const a=head.rotation,place=(image,x,y)=>image.setPosition(head.x+Math.cos(a)*x-Math.sin(a)*y,head.y+Math.sin(a)*x+Math.cos(a)*y).setRotation(a).setAlpha(head.alpha);
   place(this.hat,5,-99);place(this.glasses,15,-41);this.glasses.rotation=head.rotation-.115;this.hat.visible=this.appearance.hat==='cap'&&head.alpha>.05;this.glasses.visible=this.appearance.glasses==='round'&&head.alpha>.05;
+  const dt=Math.min(50,Math.max(1,time-(this.lastRestTime??time-16)));this.lastRestTime=time;
+  const closedVisible=(this.animator.smoothed?.sleep||0)>=.5,settling=active.type==='settle',elapsed=time-(active.started||time);
+  let target=options.petRoom&&(options.sleeping||closedVisible)?1:settling?Math.max(0,Math.min(1,(elapsed-200)/1000)):0;
+  if(!options.petRoom)target=0;this.restPose+=(target-this.restPose)*(1-Math.exp(-dt/120));if(this.restPose<.002)this.restPose=0;
+  const headSource=head.texture.getSourceImage(),eye=head.getLocalTransformMatrix().transformPoint(headSource.width*.6625-head.displayOriginX,headSource.height*.3545-head.displayOriginY);
+  const sleepEye={x:scene.sleep.x+scene.sleep.displayWidth*.1473,y:scene.sleep.y+scene.sleep.displayHeight*.1036};
+  this.awakeGroup.setPosition((sleepEye.x-eye.x)*this.restPose,(sleepEye.y-eye.y)*this.restPose);
+  if(scene.pet?.room==='bedroom'&&scene.pet.bed&&this.restPose>.002){const front=scene.pet.bed.y+scene.pet.bed.displayHeight*.08,cut=front+(scene.scale.height-front)*(1-this.restPose);this.bedMaskShape.clear().fillStyle(0xffffff).fillRect(0,0,scene.scale.width,cut);this.awakeGroup.setMask(this.bedMask);}else this.awakeGroup.clearMask();
+
  }
- region(x,y){const local=this.root.getWorldTransformMatrix().applyInverse(x,y);for(const[i,f]of this.feet.entries())if(((local.x-f.x)/24)**2+((local.y-f.y)/18)**2<=1)return i?'right-foot':'left-foot';const angle=-this.scene.head.rotation,dx=local.x-this.scene.head.x,dy=local.y-this.scene.head.y;const hx=10.8+dx*Math.cos(angle)-dy*Math.sin(angle),hy=11.88+dx*Math.sin(angle)+dy*Math.cos(angle),head=petRegion(hx,hy);if(['head','face'].includes(head))return head;const region=petRegion(local.x-this.scene.body.x,local.y-this.scene.body.y);return region?.endsWith('foot')?null:region;}
- dispose(){if(this.warpTexture){if(this.scene.head?.scene)this.scene.head.setTexture('rig-bird-head-idle');this.scene.textures.remove(this.warpTexture.key);this.warpTexture=null;this.warpCanvas=null;}}
+ region(x,y){const local=this.awakeGroup.getWorldTransformMatrix().applyInverse(x,y);for(const[i,f]of this.feet.entries())if(((local.x-f.x)/24)**2+((local.y-f.y)/18)**2<=1)return i?'right-foot':'left-foot';const angle=-this.scene.head.rotation,dx=local.x-this.scene.head.x,dy=local.y-this.scene.head.y;const hx=10.8+dx*Math.cos(angle)-dy*Math.sin(angle),hy=11.88+dx*Math.sin(angle)+dy*Math.cos(angle),head=petRegion(hx,hy);if(['head','face'].includes(head))return head;const region=petRegion(local.x-this.scene.body.x,local.y-this.scene.body.y);return region?.endsWith('foot')?null:region;}
+ dispose(){this.awakeGroup.clearMask();this.bedMask?.destroy();this.bedMaskShape?.destroy();if(this.warpTexture){if(this.scene.head?.scene)this.scene.head.setTexture('rig-bird-head-idle');this.scene.textures.remove(this.warpTexture.key);this.warpTexture=null;this.warpCanvas=null;}}
 }

@@ -39,7 +39,7 @@ export class RefinedTummyWorld extends TummyWorld{
    undo.onpointerup=e=>{if(undo.pressedPointer!==e.pointerId)return;delete undo.pressedPointer;if(undo.hasPointerCapture(e.pointerId))undo.releasePointerCapture(e.pointerId);const r=undo.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)this.undoDeletion();};
    undo.onpointercancel=()=>{delete undo.pressedPointer;};undo.onlostpointercapture=()=>{delete undo.pressedPointer;};undo.onclick=e=>{if(e.detail===0)this.undoDeletion();};
   }}
-  const bin=document.getElementById('tummy-trash');if(bin)bin.onclick=()=>{this.message('اسحب الأكلة للسلة، ولو بالغلط رجّعها بالسهم!');this.app.effect('tap');};
+  const bin=document.getElementById('tummy-trash');if(bin)bin.onclick=()=>{this.message('ط§ط³ط­ط¨ ط§ظ„ط£ظƒظ„ط© ظ„ظ„ط³ظ„ط©طŒ ظˆظ„ظˆ ط¨ط§ظ„ط؛ظ„ط· ط±ط¬ظ‘ط¹ظ‡ط§ ط¨ط§ظ„ط³ظ‡ظ…!');this.app.effect('tap');};
  }
  refreshHistory(){
   if(!this.bird)return;this.cancelDrag();this.arrivalGeneration++;this.arrivalBusy=false;this.currentArrivals?.clear();
@@ -53,7 +53,7 @@ export class RefinedTummyWorld extends TummyWorld{
    if(target){const button=document.createElement('button');button.id=`tummy-entry-${entry.id}`;button.className='world-target tummy-food-hit';button.dataset.kind='recorded';button.dataset.foodId=entry.foodId;button.setAttribute('aria-label',this.app.save.catalog.find(f=>f.id===entry.foodId).nameAr);this.bindFood(button,node);target.append(button);}
   });
   for(const node of this.nodes)node.image.visible=!this.pet||this.pet.room==='tummy';
-  if(target&&this.entries.length>this.capacity){const pager=document.createElement('div');pager.className='tummy-food-pager';for(const[delta,name]of[[-1,'الأحدث'],[1,'الأقدم']]){const button=document.createElement('button');button.setAttribute('aria-label',name);button.innerHTML=this.app.food.icon('undo')+`<span>${name}</span>`;button.disabled=delta<0?this.page===0:(this.page+1)*this.capacity>=this.entries.length;button.onclick=()=>{this.stopFlight();this.interaction=null;this.page+=delta;this.refreshHistory();this.returnHome();};pager.append(button);}target.append(pager);}
+  if(target&&this.entries.length>this.capacity){const pager=document.createElement('div');pager.className='tummy-food-pager';for(const[delta,name]of[[-1,'ط§ظ„ط£ط­ط¯ط«'],[1,'ط§ظ„ط£ظ‚ط¯ظ…']]){const button=document.createElement('button');button.setAttribute('aria-label',name);button.innerHTML=this.app.food.icon('undo')+`<span>${name}</span>`;button.disabled=delta<0?this.page===0:(this.page+1)*this.capacity>=this.entries.length;button.onclick=()=>{this.stopFlight();this.interaction=null;this.page+=delta;this.refreshHistory();this.returnHome();};pager.append(button);}target.append(pager);}
   if(this.interaction?.entryId&&!this.nodes.some(n=>n.entry.id===this.interaction.entryId))this.returnHome();this.syncTargets();
   if(!document.hidden)this.time.delayedCall(80,()=>this.arrival());
  }
@@ -72,10 +72,10 @@ export class RefinedTummyWorld extends TummyWorld{
   const x=node.image.x,y=node.image.y,key=node.image.texture.key;try{commitFoodChange(this.app,save=>deleteRoomFood(save,node.entry.id));}catch(error){this.app.toast(error.message);this.restorePosition(node);return;}
   this.stopFlight();this.interaction=null;this.instant=null;this.deleting=true;
   const bin=document.getElementById('tummy-trash').getBoundingClientRect(),shell=document.getElementById('shell').getBoundingClientRect(),ghost=this.add.image(x,y,key).setDisplaySize(56,56).setDepth(50);
-  this.app.refreshHUD();this.returnHome();this.highlightBin(true);this.app.effect('tap');this.message('اتشالت الأكلة. السهم يرجّعها لو بالغلط.');
+  this.app.refreshHUD();this.returnHome();this.highlightBin(true);this.app.effect('tap');this.message('ط§طھط´ط§ظ„طھ ط§ظ„ط£ظƒظ„ط©. ط§ظ„ط³ظ‡ظ… ظٹط±ط¬ظ‘ط¹ظ‡ط§ ظ„ظˆ ط¨ط§ظ„ط؛ظ„ط·.');
   this.tweens.add({targets:ghost,x:bin.left-shell.left+bin.width/2,y:bin.top-shell.top+30,displayWidth:6,displayHeight:6,alpha:0,duration:this.app.save.settings.reducedMotion?120:420,ease:'Sine.in',onComplete:()=>{ghost.destroy();this.deleting=false;this.highlightBin(false);}});
  }
- undoDeletion(){try{if(!canUndoRoomFood(this.app.save))return;const id=this.app.save.foodExperience.roomUndo.id;commitFoodChange(this.app,save=>undoRoomFood(save));const index=roomFoods(this.app.save).slice().reverse().findIndex(e=>e.id===id);this.page=Math.max(0,Math.floor(index/this.capacity));this.app.effect('chirp');this.app.refreshHUD();this.message('رجّعنا الأكلة!');this.syncTargets();}catch(error){this.app.toast(error.message);}}
+ undoDeletion(){try{if(!canUndoRoomFood(this.app.save))return;const id=this.app.save.foodExperience.roomUndo.id;commitFoodChange(this.app,save=>undoRoomFood(save));const index=roomFoods(this.app.save).slice().reverse().findIndex(e=>e.id===id);this.page=Math.max(0,Math.floor(index/this.capacity));this.app.effect('chirp');this.app.refreshHUD();this.message('ط±ط¬ظ‘ط¹ظ†ط§ ط§ظ„ط£ظƒظ„ط©!');this.syncTargets();}catch(error){this.app.toast(error.message);}}
  focusFood(id){const i=this.entries.slice().reverse().findIndex(e=>e.id===id);if(i<0)return;this.page=Math.floor(i/this.capacity);this.refreshHistory();const node=this.nodes.find(n=>n.entry.id===id);if(node)this.interactFood(node);}
  stopFlight(){this.flightGeneration++;this.returnTimer?.remove();this.returnTimer=null;if(this.bird)this.tweens.killTweensOf(this.bird);}
  interactFood(node){
@@ -84,7 +84,7 @@ export class RefinedTummyWorld extends TummyWorld{
   this.stopFlight();const generation=this.flightGeneration,food=this.app.save.catalog.find(f=>f.id===node.entry.foodId),feeling=foodFeeling(food),time=this.time.now;
   this.instant={feeling,foodId:food.id,started:time,until:time+4200};
   const before={...this.app.save,diaryEntries:this.app.save.diaryEntries.filter(e=>e.id!==node.entry.id)};foodMagic(this,feedingReaction(before,food.id,{source:'recorded'}),node.x,node.y,{instant:true});
-  this.message(feeling==='happy'?`العصفور بيلعب مع ${food.nameAr}!`:feeling==='unenthusiastic'?'نلعب بهدوء شوية يا يوسف.':`إيه ده؟ ${food.nameAr}!`);
+  this.message(feeling==='happy'?`ط§ظ„ط¹طµظپظˆط± ط¨ظٹظ„ط¹ط¨ ظ…ط¹ ${food.nameAr}!`:feeling==='unenthusiastic'?'ظ†ظ„ط¹ط¨ ط¨ظ‡ط¯ظˆط، ط´ظˆظٹط© ظٹط§ ظٹظˆط³ظپ.':`ط¥ظٹظ‡ ط¯ظ‡طں ${food.nameAr}!`);
   const direction=Math.sign(node.x-this.bird.x)||1,edge=155*this.home.scale,x=Math.max(edge,Math.min(this.scale.width-edge,node.x-direction*58)),y=Math.max(232+125*this.home.scale,Math.min(this.scale.height-200-95*this.home.scale,node.y+(feeling==='unenthusiastic'?30:15)));
   this.interaction={entryId:node.entry.id,foodId:food.id,phase:'flying',targetX:x,targetY:y};this.lookTarget=direction;
   const duration=this.app.save.settings.reducedMotion?200:Math.max(450,Math.min(850,Math.hypot(x-this.bird.x,y-this.bird.y)*2.8))+(feeling==='unenthusiastic'?180:0);
@@ -92,7 +92,7 @@ export class RefinedTummyWorld extends TummyWorld{
   this.returnTimer=this.time.delayedCall(3300,()=>{if(generation===this.flightGeneration)this.returnHome();});
  }
  returnHome(){if(!this.bird?.scene||!this.home)return;this.stopFlight();this.interaction={phase:'returning'};this.lookTarget=0;this.tweens.add({targets:this.bird,x:this.home.x,y:this.home.y,duration:this.app.save.settings.reducedMotion?180:650,ease:'Sine.inOut',onComplete:()=>{this.interaction=null;}});}
- reactBird(){this.instant=null;const types=['chirp','curious','laugh','dance'],type=types[this.reactionIndex++%4];this.reaction={type,until:this.time.now+1600};this.app.effect('chirp');this.app.birdVoice({chirp:'birdHello',curious:'birdCurious',laugh:'birdLaugh',dance:'birdDance'}[type]);this.message('أهلًا يا يوسف! نلعب سوا!');}
+ reactBird(){this.instant=null;const types=['chirp','curious','laugh','dance'],type=types[this.reactionIndex++%4];this.reaction={type,until:this.time.now+1600};this.app.effect('chirp');this.app.birdVoice({chirp:'birdHello',curious:'birdCurious',laugh:'birdLaugh',dance:'birdDance'}[type]);this.message('ط£ظ‡ظ„ظ‹ط§ ظٹط§ ظٹظˆط³ظپ! ظ†ظ„ط¹ط¨ ط³ظˆط§!');}
  arrival(){
   if(this.pet&&this.pet.room!=='tummy')return;
   if(this.arrivalBusy||!this.scene.isActive()||!this.nodes?.length)return;const experience=this.app.save.foodExperience||{},valid=new Set(this.entries.map(e=>e.id));experience.confirmedArrivalIds=(experience.confirmedArrivalIds||[]).filter(id=>valid.has(id));
@@ -110,7 +110,7 @@ export class RefinedTummyWorld extends TummyWorld{
   const instant=this.instant?{...this.instant,weight:Math.min(1,(this.instant.until-time)/600)}:null,reaction=this.reaction&&time<this.reaction.until?this.reaction.type:null;
   this.look+=((this.lookTarget||0)-this.look)*.12;
   const pose=this.birdAnimator.update(time,daily,{touch:!!reaction,flying:!!this.interaction&&this.interaction.phase!=='hover',reaction,peck:this.interaction?.phase==='hover'&&instant?.feeling==='happy',instant,lookDirection:this.look,...this.pet?.poseOptions(time)});
-  if(!this.interaction){const active=['happy','super'].includes(daily.state);this.bird.setPosition(this.home.x+pose.x*this.home.scale+(calm||!active?0:Math.sin(time*.0008)*6),this.home.y+pose.y*this.home.scale);}
+  if(!this.interaction&&this.pet?.room!=='tummy'){this.bird.setPosition(this.home.x,this.home.y);}else if(!this.interaction){const active=['happy','super'].includes(daily.state);this.bird.setPosition(this.home.x+pose.x*this.home.scale+(calm||!active?0:Math.sin(time*.0008)*6),this.home.y+pose.y*this.home.scale);}
   this.bird.angle=calm?0:this.interaction?.phase==='flying'?this.look*3:0;this.syncTargets();
   const shell=document.getElementById('shell');shell.dataset.birdInstant=instant?.feeling||'none';shell.dataset.birdFlight=JSON.stringify({x:this.bird.x,y:this.bird.y,phase:this.interaction?.phase||'idle',foodId:this.interaction?.foodId,targetX:this.interaction?.targetX,targetY:this.interaction?.targetY});
   for(const n of this.nodes){if(this.dragNode===n&&this.gesture.active?.moved||n.returning||this.currentArrivals.has(n.entry.id))continue;const p=digestionFraction(this.app.save,n.entry);n.image.setAlpha(1-p*.24).setDisplaySize(50-p*4,50-p*4);n.image.y=n.y+(calm?0:Math.sin(time*.002+n.slot)*2);}

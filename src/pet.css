@@ -15,3 +15,11 @@
 #pet-world-targets{position:absolute;inset:0;pointer-events:none;z-index:9}#pet-world-targets button{position:absolute;border:0;background:transparent;pointer-events:auto;touch-action:none;padding:0}.pet-control[data-pet-action=soap],.pet-control[data-pet-action=towel]{touch-action:none}.pet-dragging .pet-room-nav,.pet-dragging .food-header,.pet-dragging #pet-mic{pointer-events:none}.pet-dragging .pet-room-nav button,.pet-dragging .food-header button{pointer-events:none}.pet-control[data-selected=true]{filter:drop-shadow(0 0 6px #76ffee)}
 
 #overlay:has(.pet-choice-panel){background:transparent;backdrop-filter:none;align-items:flex-end;padding:12px 12px 105px}.pet-choice-panel.storybook{min-height:0;max-height:220px;padding:56px 22px 18px;width:min(100%,440px)}.pet-choice-panel .dialog-interior{max-height:130px}.pet-choice-panel .pet-look-grid{min-height:94px;gap:12px}.pet-choice-panel .dialog-topbar h1{font-size:17px}
+
+
+/* ID specificity is deliberate: #hud button previously overrode touch-action:none. */
+
+#hud .pet-touch-plane,#hud #pet-body-touch,#hud #pet-world-targets button,#hud button[data-pet-action=soap],#hud button[data-pet-action=towel]{touch-action:none!important;user-select:none;-webkit-user-select:none}
+
+#shell{overscroll-behavior:contain}.pet-control[data-picked=true] img{opacity:.35}
+
