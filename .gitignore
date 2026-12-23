@@ -400,3 +400,13 @@
 !/src/pet-audio-catalog.js
 !/src/pet-surface.js
 !/tests/pet-contact.test.js
+
+!/public/assets/pet/emotions/
+!/src/pet-emotions.js
+!/src/pet-text.js
+!/tests/arabic-labels.test.js
+!/public/assets/pet/emotions/balloons.png
+!/public/assets/pet/emotions/celebration.wav
+!/public/assets/pet/emotions/CREDITS.json
+!/public/assets/pet/emotions/sad-head.png
+!/public/assets/pet/emotions/sad.wav

@@ -1,6 +1,8 @@
 const bird=['bird-a','bird-b','bird-c'];
 // Only deliberate actions make sound. Rest, idle wings and background transitions stay quiet.
 export const PET_AUDIO={
+ parentSad:{files:['../emotions/sad'],group:'reaction',gain:.65,cooldown:0},
+ parentCelebrate:{files:['../emotions/celebration'],group:'reaction',gain:.65,cooldown:0},
  happy:{files:bird,group:'voice',gain:.55,cooldown:2200},surprise:{files:bird,group:'voice',gain:.45,cooldown:2200},
  laugh:{files:bird,group:'voice',gain:.55,cooldown:2200},coo:{files:bird,group:'voice',gain:.4,cooldown:2200},
  chirp:{files:bird,group:'voice',gain:.5,cooldown:2200},excited:{files:bird,group:'voice',gain:.55,cooldown:2200},

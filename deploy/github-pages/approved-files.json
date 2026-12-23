@@ -7,7 +7,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": ".gitignore",
-    "sha256": "96cf50808f58673e7aa148ea8cac72c91f03ca8909c897c945a2e9d8e6efe2ce"
+    "sha256": "b61372e8be08d11e3d2db7b6757e113122c3dd3fd0a9c547dc2242d9c79fc365"
   },
   {
     "source": "deploy/github-pages/README.public.md",
@@ -22,7 +22,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": "deploy/github-pages/repository.gitignore",
-    "sha256": "96cf50808f58673e7aa148ea8cac72c91f03ca8909c897c945a2e9d8e6efe2ce"
+    "sha256": "b61372e8be08d11e3d2db7b6757e113122c3dd3fd0a9c547dc2242d9c79fc365"
   },
   {
     "source": "index.html",
@@ -32,12 +32,12 @@
   {
     "source": "package-lock.json",
     "destination": "package-lock.json",
-    "sha256": "91a367aba0e6fc71bb54755cfc2d38b60f9a855339a4a0e8034a57c6f4d379f9"
+    "sha256": "361b0ff2f5d0696af5f3fc95f4bd67041273d4cd720fad8ee0461421402a8d66"
   },
   {
     "source": "package.json",
     "destination": "package.json",
-    "sha256": "dd7697b8e7eab6b33acad236f34b6f1d612bb79b4f54fa68959d13e6ce4e0497"
+    "sha256": "d5639a138a60364bd28dfd0b99616ef0a8885b00b21c02593a56bd31572a394f"
   },
   {
     "source": "public/assets/adventure/assist.webp",
@@ -1125,6 +1125,31 @@
     "sha256": "22d617ec3af9f69b0cc4005e994a917299d3be6d5bfd88549dfe43d0217c7614"
   },
   {
+    "source": "public/assets/pet/emotions/CREDITS.json",
+    "destination": "public/assets/pet/emotions/CREDITS.json",
+    "sha256": "659985dd71640dc632ee92c45f5a227ecc55a03cbf697599e79b2070793c0683"
+  },
+  {
+    "source": "public/assets/pet/emotions/balloons.png",
+    "destination": "public/assets/pet/emotions/balloons.png",
+    "sha256": "34c470644fa28962f9ead5d49c0deab25bd477f934a0cfc47eb810012ac0190a"
+  },
+  {
+    "source": "public/assets/pet/emotions/celebration.wav",
+    "destination": "public/assets/pet/emotions/celebration.wav",
+    "sha256": "c0c9efb8097eef0056bbf008f589a5d585aadb674a4d409453f61d34c792b6c2"
+  },
+  {
+    "source": "public/assets/pet/emotions/sad-head.png",
+    "destination": "public/assets/pet/emotions/sad-head.png",
+    "sha256": "be1ada4c9193d8e448b615d6f4dc419ae4947fc8011f8959c780b77e1563941f"
+  },
+  {
+    "source": "public/assets/pet/emotions/sad.wav",
+    "destination": "public/assets/pet/emotions/sad.wav",
+    "sha256": "25bda5a724874473638554fb52673390c25c5e5e1a5e0a20c4eab568bcf2c5f3"
+  },
+  {
     "source": "public/assets/pet/glass.webp",
     "destination": "public/assets/pet/glass.webp",
     "sha256": "33d3a0a7a8721f1cbe2cf4a992707dc6582749d961140e0f0a4b1c0cb51b5306"
@@ -1447,7 +1472,7 @@
   {
     "source": "src/backup.js",
     "destination": "src/backup.js",
-    "sha256": "f86d1e2993f9e1f18576d548cf18a29e0b1ae0038f6d6ba0f0df60021d095010"
+    "sha256": "a09958805dfb3729be26a86962a1d96ff45f3d0e4f37be587fcd97d8db04fcfa"
   },
   {
     "source": "src/bird-animation.js",
@@ -1602,17 +1627,22 @@
   {
     "source": "src/pet-audio-catalog.js",
     "destination": "src/pet-audio-catalog.js",
-    "sha256": "3350e055ccb688f74c47ce939cb78baaab4869afb1b5d5dd42f67feaef8eba9b"
+    "sha256": "2939abe0b8369ff5e3c4bab78230d4907a53f82b0c3dd9d47576cd099be42a35"
   },
   {
     "source": "src/pet-controller.js",
     "destination": "src/pet-controller.js",
-    "sha256": "852994f3b1b1b934440733fcb99fc60ca0d1bbc7ba9593d8cb1a967fcc338bba"
+    "sha256": "30e8f5d188145f11328dadaa475b69a003ab1bb4c9935695bf96066ef95779e9"
   },
   {
     "source": "src/pet-domain.js",
     "destination": "src/pet-domain.js",
     "sha256": "4b1198e8cbbaf267303731436400bc9b1e1fd6c948aca39be7da655f01cb639a"
+  },
+  {
+    "source": "src/pet-emotions.js",
+    "destination": "src/pet-emotions.js",
+    "sha256": "00b88f59b5d153d7a8a1a6b557395356f38eb495b0c9e047cb0fc4dce14f7bbf"
   },
   {
     "source": "src/pet-gesture.js",
@@ -1637,7 +1667,7 @@
   {
     "source": "src/pet-rig.js",
     "destination": "src/pet-rig.js",
-    "sha256": "8c17dd64c8bf74f7d07d94dd7cde926d7fe002492d6fb57a7cbf97355493d540"
+    "sha256": "7a62f43ef5a350c1363eae50a35744a7bd81db8be04a397604e3dac8a18a159c"
   },
   {
     "source": "src/pet-sounds.js",
@@ -1650,14 +1680,19 @@
     "sha256": "057700d8d410f3c1a6fcb50637f470257545956ed82f3720e62f41f67bea8906"
   },
   {
+    "source": "src/pet-text.js",
+    "destination": "src/pet-text.js",
+    "sha256": "59a4ab2edec0ce0959f7ea512400fd91f73db1a53e227541ca130e6aa6c39034"
+  },
+  {
     "source": "src/pet-ui.js",
     "destination": "src/pet-ui.js",
-    "sha256": "35a7cec24b9a18d61a325f40354e1045f34d3798197f613d22e29adaa9eb2f05"
+    "sha256": "ed196c3134e1d72f4e2471afcbf2fd5323c1d173228fa4c54c05c280239d50be"
   },
   {
     "source": "src/pet.css",
     "destination": "src/pet.css",
-    "sha256": "c23665945022b45177bb03fcdc0c8eab030b144f1168648f016b71a9d8d2a8ed"
+    "sha256": "11fe01b11e52c0943c180853018897bd988e9da9206b67061a9413e8dc885c59"
   },
   {
     "source": "src/premium-scenes.js",
@@ -1692,7 +1727,7 @@
   {
     "source": "src/refined-tummy-world.js",
     "destination": "src/refined-tummy-world.js",
-    "sha256": "18f8fece66d2a11d3b30096c32386c906a781216ebadceef8a79f5b881239fba"
+    "sha256": "987d1d5db6df2551099d1b1e6e22829a0cb745368bcaa7382f16ae90fd4fe97a"
   },
   {
     "source": "src/rig-parts.json",
@@ -1702,7 +1737,7 @@
   {
     "source": "src/scene-assets.js",
     "destination": "src/scene-assets.js",
-    "sha256": "cf9f379a65083ff2e27bec620fd3520aae41c68d41acaba3242c359bffc2a10b"
+    "sha256": "db1bb91448d871100545c083b0733bea38e6004dc2e73e50fa909c98b8cf7b9b"
   },
   {
     "source": "src/scenes.js",
@@ -1768,6 +1803,11 @@
     "source": "tests/android-beta.test.js",
     "destination": "tests/android-beta.test.js",
     "sha256": "f9f0ca0c2b8305c69f383c3f110ff20c959d8ed43c6a3ff6be23c53ac4f5ecfd"
+  },
+  {
+    "source": "tests/arabic-labels.test.js",
+    "destination": "tests/arabic-labels.test.js",
+    "sha256": "fd66a381863ca35e5a9149182226d6c1460ad290286c6fb7fb72c68f7c83ca91"
   },
   {
     "source": "tests/arm-skinning.test.js",

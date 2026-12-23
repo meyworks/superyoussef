@@ -23,3 +23,7 @@
 
 #shell{overscroll-behavior:contain}.pet-control[data-picked=true] img{opacity:.35}
 
+
+/* Real Arabic strings, shaped by the browser; reserve label height at every phone size. */
+#hud .pet-mic{width:84px;height:88px;font-family:Tahoma,Arial,system-ui,sans-serif}#hud .pet-mic span{font-size:11px;line-height:15px;white-space:normal;direction:rtl;unicode-bidi:isolate}#hud .pet-caption{top:178px}#shell[data-pet-room]:not([data-pet-room=tummy]) .pet-care{width:calc(100% - 120px)}
+.pet-control[data-parent-reaction] img{object-fit:cover;object-position:center 24%}.pet-control[data-parent-reaction]{isolation:isolate}

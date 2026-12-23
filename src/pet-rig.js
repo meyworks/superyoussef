@@ -4,7 +4,7 @@ const FEATHERS={blue:null,teal:[.32,1,.82],violet:[.86,.42,1]},EYES={blue:null,g
 // All masks and mesh regions derive from the SAME approved native-resolution artwork.
 // No newly generated anatomical parts or per-frame PNG switching are needed.
 function texture(scene,key,image,paint){if(scene.textures.exists(key))return key;const c=document.createElement('canvas');c.width=image.width;c.height=image.height;const x=c.getContext('2d');x.drawImage(image,0,0);paint?.(x,c);scene.textures.addCanvas(key,c);return key;}
-function tintPixels(ctx,c,appearance,wholeFeather=false){const im=ctx.getImageData(0,0,c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const x=(i/4)%c.width,y=Math.floor(i/4/c.width),r=d[i],g=d[i+1],b=d[i+2],blue=b-r>85&&b>g*.95;let color;
+export function tintPixels(ctx,c,appearance,wholeFeather=false){const im=ctx.getImageData(0,0,c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const x=(i/4)%c.width,y=Math.floor(i/4/c.width),r=d[i],g=d[i+1],b=d[i+2],blue=b-r>85&&b>g*.95;let color;
  const iris=!wholeFeather&&(((x/c.width-.5575)/.065)**2+((y/c.height-.366)/.065)**2<1||((x/c.width-.7675)/.048)**2+((y/c.height-.343)/.06)**2<1);
  if(blue&&!iris&&appearance.feathers!=='blue')color=FEATHERS[appearance.feathers];
  if(blue&&iris&&appearance.eyes!=='blue')color=EYES[appearance.eyes];
