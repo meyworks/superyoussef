@@ -410,3 +410,6 @@
 !/public/assets/pet/emotions/CREDITS.json
 !/public/assets/pet/emotions/sad-head.png
 !/public/assets/pet/emotions/sad.wav
+
+!/src/bird-gaze.js
+!/tests/bird-gaze.test.js

@@ -7,7 +7,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": ".gitignore",
-    "sha256": "b61372e8be08d11e3d2db7b6757e113122c3dd3fd0a9c547dc2242d9c79fc365"
+    "sha256": "666f0a589915ac643a41f22e630b6d4dd0816c9e078b120ff9dba6f10e6e3766"
   },
   {
     "source": "deploy/github-pages/README.public.md",
@@ -22,7 +22,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": "deploy/github-pages/repository.gitignore",
-    "sha256": "b61372e8be08d11e3d2db7b6757e113122c3dd3fd0a9c547dc2242d9c79fc365"
+    "sha256": "666f0a589915ac643a41f22e630b6d4dd0816c9e078b120ff9dba6f10e6e3766"
   },
   {
     "source": "index.html",
@@ -32,12 +32,12 @@
   {
     "source": "package-lock.json",
     "destination": "package-lock.json",
-    "sha256": "361b0ff2f5d0696af5f3fc95f4bd67041273d4cd720fad8ee0461421402a8d66"
+    "sha256": "b5da300d5894b0853ae90fc2da20e53c4f9d7c5f7b6af7a160a78f7c16ee14e1"
   },
   {
     "source": "package.json",
     "destination": "package.json",
-    "sha256": "d5639a138a60364bd28dfd0b99616ef0a8885b00b21c02593a56bd31572a394f"
+    "sha256": "ae23231df1a7f6250f8cca10aa3f5f5d55ec286fb228e9a41e3a3bd6063ceb07"
   },
   {
     "source": "public/assets/adventure/assist.webp",
@@ -1472,12 +1472,17 @@
   {
     "source": "src/backup.js",
     "destination": "src/backup.js",
-    "sha256": "a09958805dfb3729be26a86962a1d96ff45f3d0e4f37be587fcd97d8db04fcfa"
+    "sha256": "a43124d8d6bc78df6aa7b4933e2cff3f52fc84ea35c61566b2dd47b19ecb5111"
   },
   {
     "source": "src/bird-animation.js",
     "destination": "src/bird-animation.js",
     "sha256": "73bac821a9acd48748cfc22bccbb44946da578d6998935b0b11f5c66dbac0351"
+  },
+  {
+    "source": "src/bird-gaze.js",
+    "destination": "src/bird-gaze.js",
+    "sha256": "b358033dced580281e2aa096144ab6eadc8eed82434a13d7bc7d9e356bc43f64"
   },
   {
     "source": "src/bird-mood.js",
@@ -1667,7 +1672,7 @@
   {
     "source": "src/pet-rig.js",
     "destination": "src/pet-rig.js",
-    "sha256": "7a62f43ef5a350c1363eae50a35744a7bd81db8be04a397604e3dac8a18a159c"
+    "sha256": "bd15aa08b3b628c438e34e0f05d120bdabc1c142ec2b8e25f56920902368ae03"
   },
   {
     "source": "src/pet-sounds.js",
@@ -1813,6 +1818,11 @@
     "source": "tests/arm-skinning.test.js",
     "destination": "tests/arm-skinning.test.js",
     "sha256": "fe04f7d3189ab42bdd6b35d34c2e4e44cc7a9ca44e1bef16552594a28f9dd3ce"
+  },
+  {
+    "source": "tests/bird-gaze.test.js",
+    "destination": "tests/bird-gaze.test.js",
+    "sha256": "0e748e1042e08e609ced9ed4994b83f22e48f2d735636f1fbbb667794a4f7c8f"
   },
   {
     "source": "tests/bird-mood.test.js",

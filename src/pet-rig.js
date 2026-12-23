@@ -1,3 +1,4 @@
+import {BirdGaze} from './bird-gaze.js';
 import Phaser from 'phaser';
 import {petRegion} from './pet-gesture.js';
 const FEATHERS={blue:null,teal:[.32,1,.82],violet:[.86,.42,1]},EYES={blue:null,green:[.35,1,.45],amber:[1,.69,.18]},CAPES={red:null,teal:[.18,.9,.8],violet:[.7,.25,1]};
@@ -24,7 +25,7 @@ this.scene=scene;this.root=scene.bird;this.animator=scene.birdAnimator;this.gaze
   scene.head.setOrigin(.56,.56).setX(10.8);this.animator.headBaseY=11.88;
   const parts=new Set([scene.leftWing,scene.rightWing,scene.body,scene.head,this.tail,...this.feet,this.hat,this.glasses]);
   const ordered=this.root.list.filter(n=>parts.has(n));this.awakeGroup=scene.add.container(0,0);this.root.add(this.awakeGroup);this.awakeGroup.add(ordered);this.root.moveBelow(this.awakeGroup,scene.sleep);this.restPose=0;
-  this.bedMaskShape=scene.make.graphics({x:0,y:0,add:false});this.bedMask=this.bedMaskShape.createGeometryMask();
+  this.bedMaskShape=scene.make.graphics({x:0,y:0,add:false});this.bedMask=this.bedMaskShape.createGeometryMask();this.eyes=new BirdGaze(this);
 
  }
  apply(appearance){
@@ -45,14 +46,7 @@ this.scene=scene;this.root=scene.bird;this.animator=scene.birdAnimator;this.gaze
   const scene=this.scene,head=scene.head,active=options.petAction||{},t=time/1000,calm=scene.app.save.settings.reducedMotion;
   const blink=options.petBlink||active.type==='stroke'||options.sleeping||head.texture.key===this.keys.blink;
   if(blink)head.setTexture(this.keys.blink);
-  const tracking=Math.abs(this.gaze.x)+Math.abs(this.gaze.y)>.08,eyeSignature=this.look+':'+Math.round(this.gaze.x*20)+':'+Math.round(this.gaze.y*20);
-  if(tracking&&!blink&&eyeSignature!==this.lastEyeSignature&&(!this.lastWarp||time-this.lastWarp>80)){
-   this.lastWarp=time;const source=scene.textures.get(this.keys.idle).getSourceImage();this.warpSource=this.keys.idle;
-   if(!this.warpCanvas){this.warpCanvas=document.createElement('canvas');this.warpCanvas.width=source.width;this.warpCanvas.height=source.height;this.warpTexture=scene.textures.addCanvas('pet-live-beak-'+scene.sys.settings.key,this.warpCanvas);}
-   const ctx=this.warpCanvas.getContext('2d'),w=source.width,h=source.height;ctx.clearRect(0,0,w,h);ctx.drawImage(source,0,0);
-   if(tracking&&!blink){const original=source.getContext('2d').getImageData(0,0,w,h).data;for(const[cx,cy,rx,ry]of [[.5575*w,.366*h,.06*w,.06*h],[.7675*w,.343*h,.045*w,.05*h]]){const x0=Math.floor(cx-rx),y0=Math.floor(cy-ry),width=Math.ceil(rx*2),height=Math.ceil(ry*2),patch=ctx.getImageData(x0,y0,width,height);for(let py=0;py<height;py++)for(let px=0;px<width;px++){const dx=(x0+px-cx)/rx,dy=(y0+py-cy)/ry,r=dx*dx+dy*dy;if(r>=1)continue;const weight=(1-r)**2,sx=Math.max(0,Math.min(w-1,Math.round(x0+px-this.gaze.x*3*weight))),sy=Math.max(0,Math.min(h-1,Math.round(y0+py-this.gaze.y*2*weight))),i=(sy*w+sx)*4,j=(py*width+px)*4;for(let k=0;k<4;k++)patch.data[j+k]=original[i+k];}ctx.putImageData(patch,x0,y0);}}
-   this.warpTexture.refresh();this.lastEyeSignature=eyeSignature;head.setTexture(this.warpTexture);
-  }else if(tracking&&!blink&&this.warpTexture&&this.lastEyeSignature===eyeSignature)head.setTexture(this.warpTexture);else if(!blink)head.setTexture(this.keys.idle);
+  this.eyes.update(time,{...options,petBlink:blink});
   if(!scene.textures.exists('pet-water-bead'))texture(scene,'pet-water-bead',scene.textures.get('game-ui-water').getSourceImage(),(ctx,c)=>{const w=c.width,h=c.height;ctx.globalCompositeOperation='destination-in';ctx.beginPath();ctx.moveTo(w*.5,h*.15);ctx.bezierCurveTo(w*.64,h*.36,w*.82,h*.58,w*.78,h*.71);ctx.bezierCurveTo(w*.72,h*.92,w*.28,h*.92,w*.22,h*.71);ctx.bezierCurveTo(w*.18,h*.58,w*.36,h*.36,w*.5,h*.15);ctx.fill();ctx.globalCompositeOperation='source-over';});
   if(!this.wetSheen){this.wetSheen=scene.add.image(0,0,scene.body.texture.key).setTint(0x659eca);this.awakeGroup.add(this.wetSheen);this.awakeGroup.moveBelow(this.wetSheen,head);}
   this.wetSheen.setTexture(scene.body.texture.key).setPosition(scene.body.x,scene.body.y).setDisplaySize(scene.body.displayWidth,scene.body.displayHeight).setAlpha((options.wetness||0)*.24*scene.body.alpha);
@@ -73,5 +67,5 @@ this.scene=scene;this.root=scene.bird;this.animator=scene.birdAnimator;this.gaze
 
  }
  region(x,y){const local=this.awakeGroup.getWorldTransformMatrix().applyInverse(x,y);for(const[i,f]of this.feet.entries())if(((local.x-f.x)/24)**2+((local.y-f.y)/18)**2<=1)return i?'right-foot':'left-foot';const angle=-this.scene.head.rotation,dx=local.x-this.scene.head.x,dy=local.y-this.scene.head.y;const hx=10.8+dx*Math.cos(angle)-dy*Math.sin(angle),hy=11.88+dx*Math.sin(angle)+dy*Math.cos(angle),head=petRegion(hx,hy);if(['head','face'].includes(head))return head;const region=petRegion(local.x-this.scene.body.x,local.y-this.scene.body.y);return region?.endsWith('foot')?null:region;}
- dispose(){this.awakeGroup.clearMask();this.bedMask?.destroy();this.bedMaskShape?.destroy();if(this.warpTexture){if(this.scene.head?.scene)this.scene.head.setTexture('rig-bird-head-idle');this.scene.textures.remove(this.warpTexture.key);this.warpTexture=null;this.warpCanvas=null;}}
+ dispose(){this.eyes.dispose();this.awakeGroup.clearMask();this.bedMask?.destroy();this.bedMaskShape?.destroy();if(this.warpTexture){if(this.scene.head?.scene)this.scene.head.setTexture('rig-bird-head-idle');this.scene.textures.remove(this.warpTexture.key);this.warpTexture=null;this.warpCanvas=null;}}
 }
