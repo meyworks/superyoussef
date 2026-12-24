@@ -7,7 +7,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": ".gitignore",
-    "sha256": "666f0a589915ac643a41f22e630b6d4dd0816c9e078b120ff9dba6f10e6e3766"
+    "sha256": "539e3a1bd2f3bf5d1d826758cc1cfd9c2bb0a9fac8ff8e7a93d25dc2466540f3"
   },
   {
     "source": "deploy/github-pages/README.public.md",
@@ -22,7 +22,7 @@
   {
     "source": "deploy/github-pages/repository.gitignore",
     "destination": "deploy/github-pages/repository.gitignore",
-    "sha256": "666f0a589915ac643a41f22e630b6d4dd0816c9e078b120ff9dba6f10e6e3766"
+    "sha256": "539e3a1bd2f3bf5d1d826758cc1cfd9c2bb0a9fac8ff8e7a93d25dc2466540f3"
   },
   {
     "source": "index.html",
@@ -32,12 +32,12 @@
   {
     "source": "package-lock.json",
     "destination": "package-lock.json",
-    "sha256": "b5da300d5894b0853ae90fc2da20e53c4f9d7c5f7b6af7a160a78f7c16ee14e1"
+    "sha256": "bece84bfd851a25c8fa0bcc3796fd2cd538ab679d14ab61b065e6d282ac8aef7"
   },
   {
     "source": "package.json",
     "destination": "package.json",
-    "sha256": "ae23231df1a7f6250f8cca10aa3f5f5d55ec286fb228e9a41e3a3bd6063ceb07"
+    "sha256": "1f3ed38d0dba383add7b8357cbfb434632f0274db361d38cced5e4338fbef80d"
   },
   {
     "source": "public/assets/adventure/assist.webp",
@@ -1472,7 +1472,7 @@
   {
     "source": "src/backup.js",
     "destination": "src/backup.js",
-    "sha256": "a43124d8d6bc78df6aa7b4933e2cff3f52fc84ea35c61566b2dd47b19ecb5111"
+    "sha256": "7cd25e1d0636593b41c627707f093b1fa4e9ae3e65d3ff4fa50642e190cea135"
   },
   {
     "source": "src/bird-animation.js",
@@ -1482,7 +1482,7 @@
   {
     "source": "src/bird-gaze.js",
     "destination": "src/bird-gaze.js",
-    "sha256": "b358033dced580281e2aa096144ab6eadc8eed82434a13d7bc7d9e356bc43f64"
+    "sha256": "4c9828197b6770f9fdb2496bc836eacb2fd28aa8ec2a6d3a395ae90af93a77f8"
   },
   {
     "source": "src/bird-mood.js",
@@ -1637,7 +1637,7 @@
   {
     "source": "src/pet-controller.js",
     "destination": "src/pet-controller.js",
-    "sha256": "30e8f5d188145f11328dadaa475b69a003ab1bb4c9935695bf96066ef95779e9"
+    "sha256": "cf529dcd119256d343e8ad2af5265f266088f013ada4e83956919cd8984a76fb"
   },
   {
     "source": "src/pet-domain.js",
@@ -1647,7 +1647,7 @@
   {
     "source": "src/pet-emotions.js",
     "destination": "src/pet-emotions.js",
-    "sha256": "00b88f59b5d153d7a8a1a6b557395356f38eb495b0c9e047cb0fc4dce14f7bbf"
+    "sha256": "17121801e8a692600dc0ce85090c900038600cc825701324160bb7520dbfa24c"
   },
   {
     "source": "src/pet-gesture.js",
@@ -1672,7 +1672,7 @@
   {
     "source": "src/pet-rig.js",
     "destination": "src/pet-rig.js",
-    "sha256": "bd15aa08b3b628c438e34e0f05d120bdabc1c142ec2b8e25f56920902368ae03"
+    "sha256": "17fd6806bc836884e3e8cada5936517e7c0fc9ddd9fd6e9048402daa0c7374fc"
   },
   {
     "source": "src/pet-sounds.js",
@@ -1702,7 +1702,7 @@
   {
     "source": "src/premium-scenes.js",
     "destination": "src/premium-scenes.js",
-    "sha256": "f01ceffd8bb50fe5df20713fe2c4556bb6f26f841a6b8e3921e3fc6e8bce3cf0"
+    "sha256": "8debbaada0914c56a0adee4fac893ae62e30036bea91562134b32d108faf5a85"
   },
   {
     "source": "src/premium.css",
@@ -1712,7 +1712,7 @@
   {
     "source": "src/premium.js",
     "destination": "src/premium.js",
-    "sha256": "806eb90ee8f9d5627706522ad0c86bf07dd5a7337a26ecb4f80e1258bc395a0f"
+    "sha256": "2b1d4d64b018d890e6e5c24a4b54cb76570221038fd47892d3f3f6c3b89d84e3"
   },
   {
     "source": "src/pwa.js",
@@ -1743,6 +1743,11 @@
     "source": "src/scene-assets.js",
     "destination": "src/scene-assets.js",
     "sha256": "db1bb91448d871100545c083b0733bea38e6004dc2e73e50fa909c98b8cf7b9b"
+  },
+  {
+    "source": "src/scene-transitions.js",
+    "destination": "src/scene-transitions.js",
+    "sha256": "99c76474bcf2c4d78be290e15ada41e5d566c1f20e273403e0d6650d7d86fdf2"
   },
   {
     "source": "src/scenes.js",
@@ -1893,6 +1898,11 @@
     "source": "tests/pet-polish.test.js",
     "destination": "tests/pet-polish.test.js",
     "sha256": "a2d09e10535fe500a4f3e7cb5aa6e46e1bd825fd2c857c3609cfead8f7f7a3a5"
+  },
+  {
+    "source": "tests/scene-transitions.test.js",
+    "destination": "tests/scene-transitions.test.js",
+    "sha256": "a11c5cd90f041871fc1a2e660ef06f726bbe72afcde9d9fdc23302d312b4bc3e"
   },
   {
     "source": "tests/ui-layout.test.js",

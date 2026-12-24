@@ -413,3 +413,6 @@
 
 !/src/bird-gaze.js
 !/tests/bird-gaze.test.js
+
+!/src/scene-transitions.js
+!/tests/scene-transitions.test.js

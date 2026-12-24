@@ -45,7 +45,7 @@ export class PetEmotions{
   document.getElementById('shell').dataset.parentEmotion=a.kind;
  }
  stop(){
-  if(this.active){this.scene.bird.setPosition(this.origin.x,this.origin.y);this.scene.head.setTexture(this.pet.rig.keys.idle);this.pet.message('المس العصفور ونلعب سوا');}
+  if(this.active){this.scene.bird.setPosition(this.origin.x,this.origin.y);if(this.scene.head?.scene)this.scene.head.setTexture(this.pet.rig.keys.idle);this.pet.message('المس العصفور ونلعب سوا');}
   this.active=null;for(const image of this.nodes)image.destroy();this.nodes=[];this.tears=[];this.particles=[];
   const shell=document.getElementById('shell');if(shell)delete shell.dataset.parentEmotion;
  }

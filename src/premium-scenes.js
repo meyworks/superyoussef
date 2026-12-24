@@ -16,6 +16,7 @@ const frameReview=new URLSearchParams(location.search).get('character')!=='rig';
 export class PremiumBoot extends Phaser.Scene {
  constructor(){super('Boot');}
  preload(){
+  this.load.on('loaderror',file=>this.game.events.emit('scene:loaderror','Boot',file.key));
   const base=import.meta.env.BASE_URL;
   for(const key of ['egg-0','egg-1','egg-2','baby'])this.load.image(`ad-${key}`,`${base}assets/adventure/${key}.webp`);
   frameManifest.files.forEach((file,i)=>this.load.image(`whole-body-${i}`,`${base}assets/frame-character/${file}`));
@@ -31,7 +32,7 @@ export class PremiumBoot extends Phaser.Scene {
   this.load.on('loaderror',file=>this.failures.push(file.key));
  }
  create(){
-  if(this.failures.length){document.querySelector('#loading span').textContent='فيه رسومات مش اتحمّلت. حدّث الصفحة.';return;}
+  if(this.failures.length){const message=document.querySelector('#loading span');if(message)message.textContent='فيه رسومات مش اتحمّلت. حدّث الصفحة.';return;}
   if(this.game.renderer.type===Phaser.WEBGL&&!this.game.renderer.pipelines.has('PetGaze'))this.game.renderer.pipelines.add('PetGaze',new GazePipeline(this.game));
   if(this.game.renderer.type===Phaser.WEBGL&&!this.game.renderer.pipelines.has('PetLids'))this.game.renderer.pipelines.add('PetLids',new LidPipeline(this.game));
   if(!this.textures.exists('magic-glow')){

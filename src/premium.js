@@ -1,3 +1,4 @@
+import {SceneTransitions} from './scene-transitions.js';
 import {PetSounds} from './pet-sounds.js';
 import {birdDailyState,activeBirdSource} from './bird-mood.js';
 import {createPWA,APP_VERSION} from './pwa.js';
@@ -80,20 +81,43 @@ function settings(){
   el.querySelector('#settings-done').onclick=()=>{app.setAudio(el.querySelector('#audio-option').checked);save.settings.reducedMotion=el.querySelector('#motion-option').checked;game.sound.mute=!save.settings.audio;saveNow();closeModal();renderHUD();emit('preferences:change');};
  },true);
 }
-function navigate(next){
- if(screen===next&&!transitionPromise)return Promise.resolve();
- if(transitionPromise)return transitionPromise.then(()=>navigate(next));
- effect('transition');hud.inert=true;shell.dataset.transition='leaving';
- const promise=new Promise(resolve=>{
-  const switchScene=()=>{
-   game.events.once('scene:ready',()=>{hud.inert=!overlay.hidden;shell.dataset.transition='entering';resolve();setTimeout(()=>delete shell.dataset.transition,save.settings.reducedMotion?0:180);});
-   game.scene.stop(screen);screen=next;document.getElementById('scene-loading').hidden=false;renderHUD();game.scene.start(screen);
-  };
-  const camera=game.scene.getScene(screen).cameras.main;
-  if(save.settings.reducedMotion)queueMicrotask(switchScene);else{camera.once('camerafadeoutcomplete',()=>queueMicrotask(switchScene));camera.fadeOut(120,13,28,56);}
- });
- transitionPromise=promise;promise.finally(()=>{if(transitionPromise===promise)transitionPromise=null;});return promise;
+function showSceneRecovery(error){
+ console.error('Scene recovery',error);document.getElementById('loading')?.remove();document.getElementById('scene-loading').hidden=true;delete shell.dataset.transition;shell.dataset.transitionRecovery='reload';hud.inert=true;shell.dataset.modal='true';overlay.hidden=false;overlay.style.zIndex='10000';
+ overlay.innerHTML=`<article class="storybook" role="alertdialog" aria-modal="true" aria-labelledby="recovery-title"><h1 id="recovery-title">نرجع نلعب؟</h1><div class="dialog-interior"><img src="${asset('pwa/icon-192.png')}" alt="" style="width:100px;display:block;margin:auto"><p>الأوضة ما فتحتش المرة دي. تقدمك محفوظ.</p></div><footer class="dialog-footer"><button id="scene-reload" class="game-action" aria-label="نفتح اللعبة تاني">${image('icon-home')}<span>نفتح اللعبة تاني</span></button></footer></article>`;
+ document.getElementById('scene-reload').onclick=()=>{saveNow();location.reload();};
 }
+let bootSceneReady=false,bootDeadline;let lastSceneFrame=performance.now();const sceneAnnouncements=new Set();
+const transitions=new SceneTransitions({
+ current:()=>screen,
+ lock(on){if(on){effect('transition');hud.inert=true;shell.dataset.transition='leaving';delete shell.dataset.transitionRecovery;}else{transitionPromise=null;document.getElementById('scene-loading').hidden=true;delete shell.dataset.transition;hud.inert=!overlay.hidden;}},
+ open(to,from,ready,fail){
+  const incoming=game.scene.getScene(to),previous=game.scene.getScene(from);if(!incoming)throw Error('unknown-scene');
+  let begun=false,timer;const camera=previous?.cameras?.main;
+  const firstFrame=()=>queueMicrotask(()=>ready(to));
+  const created=()=>queueMicrotask(()=>{if(incoming.sys.settings.status===Phaser.Scenes.RUNNING&&incoming.sys.displayList.length>0&&sceneAnnouncements.has(to))game.events.once('poststep',firstFrame);else fail(Error('scene-create-incomplete'));});
+  const loadError=file=>fail(Error('scene-asset-failed:'+file.key));
+  sceneAnnouncements.delete(to);incoming.sys.events.once('create',created);incoming.load?.on('loaderror',loadError);
+  previous?.cancelDrag?.();previous?.pet?.cancel?.();if(previous?.input)previous.input.enabled=false;
+  screen=to;renderHUD();document.getElementById('scene-loading').hidden=false;
+  const begin=()=>{if(begun)return;begun=true;clearTimeout(timer);try{game.scene.start(to);}catch(error){fail(error);}};
+  const faded=()=>queueMicrotask(begin);
+  if(save.settings.reducedMotion||!camera)queueMicrotask(begin);else{camera.once('camerafadeoutcomplete',faded);camera.fadeOut(120,13,28,56);timer=setTimeout(begin,220);}
+  return()=>{begun=true;clearTimeout(timer);camera?.off('camerafadeoutcomplete',faded);incoming.sys.events.off('create',created);game.events.off('poststep',firstFrame);incoming.load?.off('loaderror',loadError);};
+ },
+ commit(to,from){
+  // Incoming CREATE completed before old-scene teardown can fail or clear the screen.
+  screen=to;try{game.scene.stop(from);}catch(error){console.error('Scene shutdown recovered',error);}
+  const active=game.scene.getScene(to);active.cameras.main.resetFX();if(!save.settings.reducedMotion)active.cameras.main.fadeIn(170,13,28,56);renderHUD();if(active.input)active.input.enabled=overlay.hidden;
+ },
+ rollback(to,from,error){
+  const incoming=game.scene.getScene(to);try{incoming.load?.reset();game.scene.stop(to);}catch(cleanupError){console.error('Scene rollback',cleanupError);}
+  screen=from;const prior=game.scene.getScene(from);prior?.cameras?.main?.resetFX();if(prior?.input)prior.input.enabled=overlay.hidden;document.getElementById('scene-loading').hidden=true;delete shell.dataset.transition;shell.dataset.transitionRecovery='restored';renderHUD();
+  if(performance.now()-lastSceneFrame>700||!prior?.sys?.isActive())showSceneRecovery(error);else toast('الأوضة ما فتحتش. نقدر نجرب تاني.');
+  setTimeout(()=>{if(!document.hidden&&!transitions.busy&&screen===from&&performance.now()-lastSceneFrame>700)showSceneRecovery(error);},900);
+ },
+ emergency:showSceneRecovery
+});
+function navigate(next){const result=transitions.go(next);transitionPromise=transitions.busy?result:null;return result;}
 function positionTarget(id,rect){const node=document.getElementById(id);if(!node)return;const r=boundedTarget(rect,shell.clientWidth,shell.clientHeight);Object.assign(node.style,{left:`${Math.round(r.x)}px`,top:`${Math.round(r.y)}px`,width:`${r.width}px`,height:`${r.height}px`});}
 
 function geometry(layout){shell.dataset.heroBounds=JSON.stringify(layout.hero);shell.dataset.tummy=JSON.stringify(layout.tummy);}
@@ -124,19 +148,26 @@ function renderHUD(){
  bind('object-lamp',()=>{save.roomLayout.night=!save.roomLayout.night;saveNow();emit('lamp:change');effect('tap');});
  emit('hud:ready');
 }
-const app={get save(){return save;},adoptRestoredSave(value){save=value;saveAllowed=true;birdCache=null;},asset,effect,voice,birdState,birdVoice,saveNow,inventory,positionTarget,geometry,navigate,modal,closeModal,toast,preview,refreshHUD:renderHUD,getScene(key){return game.scene.getScene(key);},sceneReady(key){document.getElementById('scene-loading').hidden=true;if(!overlay.hidden){const scene=game.scene.getScene(key);if(scene.input)scene.input.enabled=false;scene.setPaused?.(true);}emit('scene:ready',key);},poseGeometry(value){shell.dataset.rig=JSON.stringify(value);},hint(text){const node=document.getElementById('interaction-hint');if(node)node.textContent=text;},emitState(key,state){shell.dataset[`${key}State`]=state;},get screen(){return screen;}};
+const app={get save(){return save;},adoptRestoredSave(value){save=value;saveAllowed=true;birdCache=null;},asset,effect,voice,birdState,birdVoice,saveNow,inventory,positionTarget,geometry,navigate,modal,closeModal,toast,preview,refreshHUD:renderHUD,getScene(key){return game.scene.getScene(key);},sceneReady(key){sceneAnnouncements.add(key);queueMicrotask(()=>{const scene=game.scene.getScene(key);if(scene?.sys.settings.status!==Phaser.Scenes.RUNNING)return;if(!bootSceneReady)game.events.once('poststep',()=>{bootSceneReady=true;clearTimeout(bootDeadline);document.documentElement.dataset.startup='ready';});if(!transitions.busy)document.getElementById('scene-loading').hidden=true;if(!overlay.hidden){if(scene.input)scene.input.enabled=false;scene.setPaused?.(true);}emit('scene:ready',key);});},poseGeometry(value){shell.dataset.rig=JSON.stringify(value);},hint(text){const node=document.getElementById('interaction-hint');if(node)node.textContent=text;},emitState(key,state){shell.dataset[`${key}State`]=state;},get screen(){return screen;}};
 foodUI=new RefinedFoodInterface(app,hud,shell,image);app.food=foodUI;betaUI=new MobileBetaUI(app,pwa);
 adventureUI=new AdventureInterface(app,hud,shell,image);
 app.stopEffects=()=>uiSounds.stopAll();
 app.setAudio=enabled=>{save.settings.audio=enabled;game.sound.mute=!enabled;if(!enabled){uiSounds.stopAll();game.scene.getScene(screen)?.pet?.sounds.stopAll();voice.stop();game.scene.getScene(screen)?.pet?.voice.stop();}saveNow();};
 const game=new Phaser.Game({type:Phaser.AUTO,parent:'stage',backgroundColor:'#213b63',scale:{mode:Phaser.Scale.RESIZE,width:shell.clientWidth,height:shell.clientHeight},resolution:1,loader:{maxParallelDownloads:4},render:{antialias:true,powerPreference:'low-power'},fps:{target:60,min:20},physics:{default:'arcade',arcade:{gravity:{y:0},debug:false}},scene:[PremiumBoot,PremiumHome,PremiumHeroRoom,FoodStation,TummyWorld,NightPortal,DinosaurIsland,IslandReward],callbacks:{postBoot:()=>game.sound.mute=!save.settings.audio}});
 game.registry.set('app',app);
+game.events.on('poststep',()=>lastSceneFrame=performance.now());
+game.events.on('scene:loaderror',(key,file)=>{if(key==='Boot')showSceneRecovery(Error('startup-asset-failed:'+file));});
+const sceneFailure=event=>{const error=event.error||event.reason||Error('scene-runtime-error');if(transitions.active)transitions.active.fail(error);else if(!bootSceneReady)showSceneRecovery(error);};window.addEventListener('error',sceneFailure);window.addEventListener('unhandledrejection',sceneFailure);
+bootDeadline=setTimeout(()=>{if(!bootSceneReady)showSceneRecovery(Error('startup-timeout'));},15000);
+
+if(import.meta.hot)import.meta.hot.dispose(()=>{clearTimeout(bootDeadline);window.removeEventListener('error',sceneFailure);window.removeEventListener('unhandledrejection',sceneFailure);});
+
 if(import.meta.env.DEV)window.__youssefRigReview={pose(action,progress=.5){const rig=game.scene.getScene(screen)?.rig;if(rig){rig.reviewOverride={action,progress};rig.pose=null;}},release(){const rig=game.scene.getScene(screen)?.rig;if(rig){rig.reviewOverride=null;rig.action='idle';rig.pose=null;}}};
-game.events.once('world:ready',()=>{document.getElementById('loading').remove();renderHUD();document.documentElement.dataset.startup='ready';setTimeout(()=>pwa.start(),1200);if(!saveAllowed)toast('الحفظ السابق محفوظ بدون تغيير، لكنه محتاج مراجعة.');});
+game.events.once('world:ready',()=>{document.getElementById('loading')?.remove();renderHUD();document.documentElement.dataset.startup='assets-ready';setTimeout(()=>pwa.start(),1200);if(!saveAllowed)toast('الحفظ السابق محفوظ بدون تغيير، لكنه محتاج مراجعة.');});
 shell.addEventListener('pointermove',event=>{const r=shell.getBoundingClientRect();emit('gaze',{x:event.clientX-r.left,y:event.clientY-r.top});});
 shell.addEventListener('pointerdown',event=>{const r=shell.getBoundingClientRect();emit('gaze',{x:event.clientX-r.left,y:event.clientY-r.top});});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){game.scene.pause(screen);game.sound.stopAll();voice.stop();}else{reconcile(save);game.scene.resume(screen);renderHUD();}});
-window.addEventListener('pagehide',saveNow);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){transitions.cancel();game.scene.pause(screen);game.sound.stopAll();voice.stop();}else{reconcile(save);game.scene.resume(screen);renderHUD();}});
+window.addEventListener('pagehide',()=>{transitions.cancel();saveNow();});
 const dayTimer=setInterval(()=>{const newlyUnlocked=syncAdventure(save);if(newlyUnlocked){saveNow();if(screen==='Portal')renderHUD();}const priorDay=save.currentDay;reconcile(save);if(priorDay!==save.currentDay){saveNow();renderHUD();const active=game.scene.getScene(screen);active.refreshHistory?.();}},1000);
 if(import.meta.hot)import.meta.hot.dispose(()=>{clearInterval(dayTimer);game.destroy(true);});
 
@@ -144,4 +175,4 @@ function syncVisualViewport(){const v=window.visualViewport;document.documentEle
 
 let resizeFrame;const shellObserver=new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{const w=shell.clientWidth,h=shell.clientHeight;if(w>0&&h>0&&(game.scale.width!==w||game.scale.height!==h))game.scale.setParentSize(w,h);});});shellObserver.observe(shell);if(import.meta.hot)import.meta.hot.dispose(()=>{shellObserver.disconnect();cancelAnimationFrame(resizeFrame);});
 
-if(import.meta.env.DEV)window.__petQA=()=>game.scene.getScene(screen);
+if(import.meta.env.DEV){window.__petQA=()=>game.scene.getScene(screen);window.__transitionQA=()=>({game,transitions,screen});}

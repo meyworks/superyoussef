@@ -73,5 +73,14 @@ export class BirdGaze{
   }
   head.setTexture(this.texture);
  }
- dispose(){for(const [name,fn]of this.listeners)document.removeEventListener(name,fn,true);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('blur',this.visibility);if(this.texture){this.scene.head.setTexture(this.rig.keys.idle);this.scene.textures.remove(this.texture.key);}this.focus.reset();}
+ dispose(){
+  if(this.disposed)return;this.disposed=true;
+  for(const [name,fn]of this.listeners)document.removeEventListener(name,fn,true);this.listeners=[];
+  document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('blur',this.visibility);
+  // Phaser destroys the display list BEFORE custom scene shutdown listeners run.
+  // Never restore a texture onto a destroyed Image; only release our global texture.
+  const head=this.scene.head;
+  if(this.texture){if(head?.scene&&head.texture===this.texture)head.setTexture(this.rig.keys.idle);if(this.scene.textures.exists(this.texture.key))this.scene.textures.remove(this.texture.key);}
+  this.texture=null;this.output=null;this.plate=null;this.irises=null;this.source=null;this.focus.reset();
+ }
 }

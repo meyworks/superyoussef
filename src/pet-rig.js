@@ -67,5 +67,5 @@ this.scene=scene;this.root=scene.bird;this.animator=scene.birdAnimator;this.gaze
 
  }
  region(x,y){const local=this.awakeGroup.getWorldTransformMatrix().applyInverse(x,y);for(const[i,f]of this.feet.entries())if(((local.x-f.x)/24)**2+((local.y-f.y)/18)**2<=1)return i?'right-foot':'left-foot';const angle=-this.scene.head.rotation,dx=local.x-this.scene.head.x,dy=local.y-this.scene.head.y;const hx=10.8+dx*Math.cos(angle)-dy*Math.sin(angle),hy=11.88+dx*Math.sin(angle)+dy*Math.cos(angle),head=petRegion(hx,hy);if(['head','face'].includes(head))return head;const region=petRegion(local.x-this.scene.body.x,local.y-this.scene.body.y);return region?.endsWith('foot')?null:region;}
- dispose(){this.eyes.dispose();this.awakeGroup.clearMask();this.bedMask?.destroy();this.bedMaskShape?.destroy();if(this.warpTexture){if(this.scene.head?.scene)this.scene.head.setTexture('rig-bird-head-idle');this.scene.textures.remove(this.warpTexture.key);this.warpTexture=null;this.warpCanvas=null;}}
+ dispose(){if(this.disposed)return;this.disposed=true;this.eyes.dispose();this.awakeGroup.clearMask();this.bedMask?.destroy();this.bedMaskShape?.destroy();if(this.warpTexture){if(this.scene.head?.scene)this.scene.head.setTexture('rig-bird-head-idle');this.scene.textures.remove(this.warpTexture.key);this.warpTexture=null;this.warpCanvas=null;}}
 }
